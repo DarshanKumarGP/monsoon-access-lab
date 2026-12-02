@@ -24,6 +24,18 @@ The pilot compares a fixed trip against one simulated closure at a time. It esti
 
 The optional Google map is an [online geographic reference](https://support.google.com/maps/answer/7101463?hl=en-GB) loaded when selected. The street graph, exercise layers and offline release use bundled data.
 
+## Scheduled transit pilot
+
+The bundled [BMTC GTFS snapshot](https://github.com/Vonter/bmtc-gtfs/tree/a4702664d65bfbb37290a5f75effaa24ead1d9dd) is dated 9 November 2026. It is an unofficial export derived from the Namma BMTC app, with some intermediate stop times interpolated. The [Namma Metro GTFS snapshot](https://github.com/Vonter/bmrcl-gtfs/tree/f402c4c69a5d314320024f84620fa83e909c4188) is dated 17 August 2026. It estimates station-level times from BMRCL published timetables and OpenStreetMap geography. The sources and extract use [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). BMTC retains copyright in some upstream content. Operator and producer attribution and both archive checksums are in `src/data/east-timetables.json`.
+
+The comparison runs eastbound from the KR Puram Metro entrance to the Pattandur Agrahara Metro entrance. It includes direct BMTC 304-K and 304-VB trips between the selected KR Pura Railway Station and ITPL bus stops, and direct Purple Line trips between Krishnarajapura and Pattandur Agrahara. Walking estimates use straight-line distances multiplied by 1.25 at 4 km/h and rounded up. Metro also adds two minutes each for station entry and exit. The boarding switch models a local bus stop suspension for this pilot. It has no effect on the wider corridor model, and the pilot contains no live service updates, bus detour inference, or transfers.
+
+Use the two pinned archives and Python 3.11 or newer to reproduce the extract. The importer checks both archive checksums and retains boardable direct trips, arrival and departure pairs, weekly service and date exceptions. The app accepts dates in the feeds' overlap, 9 November 2026 through 17 August 2027, and treats entered times as IST.
+
+~~~sh
+python scripts/prepare_transit_pilot.py bmtc.zip bmrcl.zip src/data/east-timetables.json
+~~~
+
 ## Build the extracts
 
 The public app and offline release bundle preprocessed data. They make no tile or raster requests at runtime.

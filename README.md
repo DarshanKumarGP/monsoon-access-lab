@@ -23,6 +23,8 @@ Open the local URL printed by Vite. Run `npm run build` to produce the static si
 3. In **Relief**, compare the recommended plan with its alternative. Switch to one team to see what changes.
 4. In **Brief**, choose the intended review team, mark the brief reviewed, simulate dispatch if a site is reachable, and download the brief. Changing the scenario, trip, plan or review team returns it to draft.
 
+For a timetable example, open **Travel → Compare scheduled bus and metro**. On 2 December 2026 at 08:20 IST, the bundled sample estimates arrival near ITPL at 08:52 by BMTC bus 304-K and 09:03 by Purple Line metro. Simulate a bus boarding suspension to compare the remaining option. The timetable is a separate corridor exercise that runs offline.
+
 ## Model and data
 
 The map includes a dated OpenStreetMap street and water extract, community-mapped healthcare facilities, and the WorldPop 2020 population grid. The planning engine still uses simplified exercise links, assumed travel times, demand, capacities, facilities, populations, and transit schedules. The reference layers give geographic context alongside the model. The clinic controls affect both relief comparison scenarios.

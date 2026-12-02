@@ -37,6 +37,12 @@ The split deployment succeeded. A browser refresh then combined the newer HTML w
 - Verified a simulated Varthur Road closure removes the selected way from the detour and changes the sample from 4.9 to 9.8 modeled minutes. Tested no-closure equivalence, a disconnected route, and directional handling against a small graph. [Routing checks](test/street-routing.test.mjs)
 - The first Travel browser run revealed that the shared map legend assumed all maps used the care model. Corrected the legend and retested all three route outcomes, the close button and Escape, and the popup at a 390-pixel viewport.
 
+## Scheduled transit iteration
+
+- Verified two versioned GTFS sources and their ODbL notices before creating a small offline extract. Limited the comparison to a single station-to-station corridor with checked stop pairs, selected direct bus services, and the Purple Line. [Source checks and reproduction](SOURCES.md#scheduled-transit-pilot)
+- Kept the boarding suspension local to this pilot because the timetable alone gives no verified way to infer bus detours from the exercise's modeled road links. The arrival calculation accounts for service days, exceptions, boarding feasibility and station access. [Model](src/timetable.mjs) · [Tests](test/timetable.test.mjs)
+- The first browser pass showed that edits to date and time controls could leave the result stale. Switched to handling the native input event and verified keyboard suspension, changed service dates, a late departure with no results, invalid input, narrow-screen layout and the link back to Travel before committing.
+
 ## Model and reasoning evidence
 
 The initial research and implementation were performed in the Codex desktop session. Record the model and reasoning-effort label visible in the owner's session alongside any independently verified follow-up settings. This entry does not infer a model, invent an effort setting, or claim an unobserved model switch.

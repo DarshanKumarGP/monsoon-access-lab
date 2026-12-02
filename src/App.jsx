@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Activity, CloudRain, FileText, LayoutGrid, LifeBuoy, Route } from "lucide-react";
-import { BriefPage, OverviewPage, ReliefPage, TravelPage } from "./pages.jsx";
+import { BriefPage, OverviewPage, ReliefPage, TimetablePage, TravelPage } from "./pages.jsx";
 import { initialScenario, reliefChoices, scenarioAnalysis, travelChoices } from "./exercise.mjs";
 
 const pages = [
@@ -9,9 +9,10 @@ const pages = [
   { id: "relief", label: "Relief", title: "Plan where to send teams", icon: LifeBuoy, view: ReliefPage },
   { id: "brief", label: "Brief", title: "Prepare an exercise brief", icon: FileText, view: BriefPage }
 ];
+const timetables = { id: "travel/timetables", section: "travel", label: "Timetables", title: "Compare scheduled transit", view: TimetablePage };
 
 function readPage() {
-  return pages.find(page => "#/" + page.id === window.location.hash) ?? pages[0];
+  return [...pages, timetables].find(page => "#/" + page.id === window.location.hash) ?? pages[0];
 }
 
 export function App() {
@@ -62,7 +63,7 @@ export function App() {
         <a className="brand" href="#/overview"><span className="brand-icon"><CloudRain size={21} /></span><span>Monsoon<span className="brand-space"> Access Lab</span></span></a>
         <nav className="main-nav" aria-label="Main navigation">
           {pages.map(({ id, label, icon: Icon }) =>
-            <a key={id} href={"#/" + id} aria-current={id === page.id ? "page" : undefined}>
+            <a key={id} href={"#/" + id} aria-current={id === page.id ? "page" : id === page.section ? "location" : undefined}>
               <Icon size={16} aria-hidden="true" />{label}
             </a>
           )}

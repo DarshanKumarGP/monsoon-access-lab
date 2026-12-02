@@ -136,6 +136,21 @@ tbody th { font-weight: 600; }
 .street-results > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: .65rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); }
 .street-results dt { color: var(--muted); }
 .street-results dd { margin: 0; font-weight: 650; }
+.timetable-link, .timetable-back { margin-bottom: .95rem; }
+.timetable-back { display: inline-block; color: var(--mint); }
+.timetable-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
+.timetable-controls input:not([type=checkbox]) { min-height: 2.65rem; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--field); color: var(--text); }
+.timetable-toggle { display: flex; align-items: center; gap: .5rem; margin: 0; min-height: 2.65rem; }
+.timetable-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: .95rem; }
+.timetable-option-heading { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.timetable-option-heading p, .timetable-steps small, .timetable-arrival span { display: block; color: var(--muted); font-size: .85rem; line-height: 1.45; }
+.timetable-tag { margin-left: auto; color: var(--mint); border: 1px solid #3e5d50; border-radius: 2rem; padding: .24rem .52rem; font-size: .8rem; }
+.timetable-arrival, .timetable-note { margin: 1rem 0; }
+.timetable-arrival strong { font-size: 2rem; font-weight: 730; letter-spacing: -.035em; }
+.timetable-steps { list-style: none; padding: 0; margin: .8rem 0 0; }
+.timetable-steps li { display: flex; justify-content: space-between; gap: .75rem; border-top: 1px solid var(--line); padding: .65rem 0; }
+.timetable-steps li > strong { text-align: right; flex-shrink: 0; }
+.timetable-sources { margin-top: 1rem; }
 .route-list, .relief-list { display: grid; gap: .38rem; }
 .route-choice, .relief-choice { text-align: left; border: 1px solid var(--line); border-radius: .47rem; background: var(--field); color: var(--text); padding: .55rem .56rem; }
 .route-choice { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .45rem; }

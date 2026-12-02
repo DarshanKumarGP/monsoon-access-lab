@@ -3,6 +3,7 @@ import { Activity, BusFront, CarFront, CircleCheck, Clock3, CloudRain, Download,
 import { pilot } from "../site/data/east-bengaluru.mjs";
 import { MapPanel } from "./MapPanel.jsx";
 import { StreetPilot } from "./StreetPilot.jsx";
+import { Timetable } from "./Timetable.jsx";
 import { careMinutes, compareCareTimes, initialScenario, makeBrief, minutes, places, whole } from "./exercise.mjs";
 
 const number = value => whole.format(value);
@@ -17,7 +18,7 @@ function PageHeading({ title, copy, analysis, overview }) {
       <h1 tabIndex={-1} id="page-title">{title}</h1>
       <p>{copy}</p>
     </div>
-    <div className="scenario-chip"><CloudRain size={19} /><div><span>Active scenario</span><strong>{analysis.name}</strong></div></div>
+    {analysis && <div className="scenario-chip"><CloudRain size={19} /><div><span>Active scenario</span><strong>{analysis.name}</strong></div></div>}
   </div>;
 }
 
@@ -123,6 +124,7 @@ export function TravelPage({ title, analysis, settings, updateSettings, journey,
   const active = travel.routes.find(route => route.id === mode && route.path) ?? travel.preference;
   return <>
     <PageHeading title={title} copy="Check a modeled trip and see what happens when more people choose transit." analysis={analysis} />
+    <a className="button-secondary timetable-link" href="#/travel/timetables"><TrainFront size={16} aria-hidden="true" />Compare scheduled bus and metro</a>
     <div className="map-workspace">
       <MapPanel analysis={analysis} layer="traffic" shownRoute={active?.path} />
       <section className="panel inner-panel">
@@ -153,6 +155,14 @@ export function TravelPage({ title, analysis, settings, updateSettings, journey,
       <Stat icon={TrainFront} tone="blue" title="Modeled trips moved to transit" value={number(analysis.disruption.diverted)} help="Assumes enough transit capacity" />
     </div>
     <StreetPilot />
+  </>;
+}
+
+export function TimetablePage({ title }) {
+  return <>
+    <PageHeading title={title} copy="Choose a date and time to compare sampled bus and metro departures. Test what happens if bus boarding is suspended." />
+    <a className="timetable-back" href="#/travel">Back to travel exercise</a>
+    <Timetable />
   </>;
 }
 
