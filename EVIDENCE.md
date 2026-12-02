@@ -13,6 +13,10 @@
 | Ship | Built the static site and standalone HTML. Published the first public version and verified its exercise workflow in a browser. [Live site](https://darshankumargp.github.io/monsoon-access-lab/) · [First tested commit](https://github.com/DarshanKumarGP/monsoon-access-lab/commit/d689eb5018ff71c87bbb0b4cf44b74ba14692110) |
 | Automate | Verified the first GitHub-hosted test and build and Pages deployment. [Check run](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/46870192524) · [Pages run](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/46870253470) |
 
+## Release and deployment
+
+The tagged test and release workflow published the standalone file for [v0.1.0](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/tag/v0.1.0). Its SHA-256 digest matched the local artifact. A subsequent Pages run could not see its newly uploaded artifact, even though GitHub listed it afterward. The workflow now hands the artifact from a completed packaging job to a separate deployment job. [Tagged workflow](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/46870956227) · [Artifact lookup failure](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/46870956304)
+
 ## Model and reasoning evidence
 
 The initial research and implementation were performed in the Codex desktop session. Record the model and reasoning-effort label visible in the owner's session alongside any independently verified follow-up settings. This entry does not infer a model, invent an effort setting, or claim an unobserved model switch.
