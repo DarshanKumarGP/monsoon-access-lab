@@ -1,122 +1,21 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Exercise how road closures affect commutes, care access and relief deployment.">
-  <title>Monsoon Access Lab</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.mjs"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Monsoon Access Lab</title>
+<style>
+  body { padding: 2rem 1rem; color: #edf5f3; background: #10191e; font: 16px/1.6 system-ui; }
+  main { max-width: 38rem; margin: 3rem auto; padding: 1.5rem; border: 1px solid #435963; border-radius: .75rem; background: #172329; }
+  a { color: #91eec3; }
+</style>
 </head>
-<body>
-  <header class="masthead">
-    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Monsoon Access Lab</div>
-    <span class="environment">Planning exercise</span>
-  </header>
-  <main>
-    <section class="intro">
-      <div>
-        <p class="eyebrow">EAST BENGALURU PILOT</p>
-        <h1>Plan for roads<br class="wide-only"> under water.</h1>
-      </div>
-      <p>Rehearse a monsoon disruption. See where access to care worsens, how commutes change, and where limited relief capacity can help.</p>
-    </section>
-    <div class="notice"><strong>Illustrative corridor</strong><span>Road geometry, closures, traffic, schedules, and population in this exercise are modeled. Use verified information for live operations.</span></div>
-    <div class="workspace">
-      <aside class="panel controls" aria-labelledby="scenario-title">
-        <div class="panel-title"><h2 id="scenario-title">Scenario</h2><button type="button" id="reset" class="quiet">Reset</button></div>
-        <label for="scenario">Preset</label>
-        <select id="scenario"></select>
-        <p class="muted small" id="scenario-description"></p>
-        <fieldset>
-          <legend>Closed roads</legend>
-          <p class="muted small">Choose which connections are out of service.</p>
-          <div class="closure-list" id="closure-list"></div>
-          <details id="more-closures"><summary>All modeled roads</summary><div class="closure-list" id="all-closures"></div></details>
-        </fieldset>
-        <label class="range-label" for="shift">Potential transit uptake <output id="shift-value" for="shift">0%</output></label>
-        <input id="shift" type="range" min="0" max="60" step="5" value="0">
-        <p class="muted small">Share of eligible road trips that switch to transit in this exercise.</p>
-        <label class="range-label" for="threshold">Access target <output id="threshold-value" for="threshold">15 min</output></label>
-        <input id="threshold" type="range" min="10" max="60" step="5" value="15">
-      </aside>
-      <section class="panel map-panel" aria-labelledby="network-title">
-        <div class="panel-title map-heading">
-          <div><h2 id="network-title">Network overview</h2><p class="muted small">East Bengaluru · schematic</p></div>
-          <div class="map-mode" aria-label="Map overlay">
-            <button type="button" data-layer="access" aria-pressed="true">Access</button>
-            <button type="button" data-layer="traffic" aria-pressed="false">Traffic</button>
-            <button type="button" data-layer="routes" aria-pressed="false">Routes</button>
-          </div>
-        </div>
-        <div class="map-frame">
-          <canvas id="network" role="img" aria-label="Schematic road and transit network. The access coverage table provides the neighborhood data."></canvas>
-          <div class="compass" aria-hidden="true">N<span>↑</span></div>
-          <div class="map-key" id="map-key"></div>
-        </div>
-        <dl class="metrics" aria-live="polite">
-          <div><dt>Residents newly outside target</dt><dd id="lost-access">—</dd></div>
-          <div><dt>Heavily loaded links</dt><dd id="loaded-roads">—</dd><p class="metric-detail" id="load-comparison"></p></div>
-          <div><dt>Road trips shifted to transit</dt><dd id="shifted">—</dd></div>
-        </dl>
-      </section>
-    </div>
-
-    <div class="two-columns">
-      <section class="panel feature" id="travel" aria-labelledby="travel-title">
-        <div class="panel-title"><h2 id="travel-title">Commute options</h2><span class="tag">Modeled minutes</span></div>
-        <div class="input-pair">
-          <div><label for="origin">From</label><select id="origin"></select></div>
-          <div><label for="destination">To</label><select id="destination"></select></div>
-        </div>
-        <p class="route-recommendation" id="route-recommendation" aria-live="polite"></p>
-        <div id="route-results" aria-live="polite"></div>
-      </section>
-      <section class="panel feature" id="access" aria-labelledby="access-title">
-        <div class="panel-title"><h2 id="access-title">Access to care</h2><span id="coverage-badge" class="tag"></span></div>
-        <p id="coverage-intro" class="muted small"></p>
-        <div class="table-scroll" tabindex="0" aria-label="Neighborhood access table">
-          <table>
-            <thead><tr><th scope="col">Community</th><th scope="col">Normal</th><th scope="col">Scenario</th><th scope="col">Residents</th></tr></thead>
-            <tbody id="coverage-rows"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-    <div class="two-columns">
-      <section class="panel feature" id="relief" aria-labelledby="relief-title">
-        <div class="panel-title"><h2 id="relief-title">Relief deployment</h2><span class="tag">Worst case first</span></div>
-        <label for="budget">Available outreach teams</label>
-        <select id="budget"><option value="1">1 team</option><option value="2">2 teams</option></select>
-        <p class="muted small">Compares the current exercise with a second closure scenario. Sites must be reachable from the staging depot to add coverage.</p>
-        <div id="relief-results" aria-live="polite"></div>
-        <label for="selected-plan" class="plan-label">Plan for the brief</label>
-        <select id="selected-plan"><option value="0">Recommended plan</option><option value="1">Next-best alternative</option></select>
-      </section>
-      <section class="panel feature" id="operations" aria-labelledby="alert-title">
-        <div class="panel-title"><h2 id="alert-title">Alert &amp; dispatch brief</h2><span id="brief-state" class="tag">Draft</span></div>
-        <label for="audience">Intended review team</label>
-        <select id="audience">
-          <option>Municipal incident coordination</option>
-          <option>Transit operations</option>
-          <option>Community relief organization</option>
-        </select>
-        <pre id="brief-preview" tabindex="0"></pre>
-        <div class="actions">
-          <button type="button" id="review" class="primary">Mark reviewed</button>
-          <button type="button" id="export" class="secondary" disabled>Download brief</button>
-          <button type="button" id="dispatch" class="secondary" disabled>Simulate dispatch</button>
-        </div>
-        <p class="muted small" id="export-status" aria-live="polite">Review the exercise brief before downloading it.</p>
-      </section>
-    </div>
-    <details class="panel method">
-      <summary>Model assumptions</summary>
-      <p>Travel estimates use a simplified two-way network and modeled traffic demand. Bus rides use open segments of the sample services. Metro timing and walking access are illustrative. Transit trips use one boarded service per option, with up to 24 minutes walking at each end.</p>
-      <p>Mode shift applies to modeled demand where transit takes at most 135% of the original road time, or where transit remains available after road access is lost. It assumes sufficient transit capacity.</p>
-      <p>Care coverage uses modeled road travel to a site. Population is an illustrative count assigned to community nodes. Coverage excludes care capacity and hours. Relief plans use geographic access and one team per site.</p>
-    </details>
-  </main>
-  <footer><strong>Monsoon Access Lab</strong><span>Tabletop scenario planner · East Bengaluru pilot</span></footer>
-</body>
+<body><main>
+  <h1>Open Monsoon Access Lab</h1>
+  <p>This file is a launch page. Use the live app to run the exercise, or download the offline HTML and open it from your computer.</p>
+  <ul>
+    <li><a href="https://darshankumargp.github.io/monsoon-access-lab/">Open the live app</a></li>
+    <li><a href="https://github.com/DarshanKumarGP/monsoon-access-lab/releases/latest">Get the offline release</a></li>
+  </ul>
+</main></body>
 </html>

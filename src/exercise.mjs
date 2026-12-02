@@ -1,0 +1,78 @@
+import { pilot } from "../site/data/east-bengaluru.mjs";
+import { accessCoverage, analyzeScenario, extractPath, rankReliefPlans, shortestPaths, transitOption, validateNetwork } from "../site/model.mjs";
+
+validateNetwork(pilot);
+export const places = new Map(pilot.nodes.map(place => [place.id, place.name]));
+export const whole = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+export const minutes = value => Number.isFinite(value) ? Math.ceil(value - 1e-10) + " min" : "No route";
+export const namedClosures = ids => pilot.roads.filter(road => ids.includes(road.id)).map(road => road.name);
+const normal = analyzeScenario(pilot, []);
+const heavyLinks = traffic => traffic.roads.filter(road => !road.closed && road.ratio >= .85);
+
+export function initialScenario() {
+  return { preset: "monsoon", closed: [...pilot.scenarios[1].closed], shift: 0, threshold: 15 };
+}
+
+export function scenarioName(settings) {
+  const preset = pilot.scenarios.find(item => item.id === settings.preset);
+  return settings.closed.length === preset.closed.length && preset.closed.every(id => settings.closed.includes(id))
+    ? preset.name : preset.name + " · edited";
+}
+
+export function scenarioAnalysis(settings) {
+  const { closed, shift, threshold } = settings;
+  const disruption = analyzeScenario(pilot, closed, shift);
+  const baseCoverage = accessCoverage(pilot, normal, threshold);
+  const coverage = accessCoverage(pilot, disruption, threshold);
+  const baseline = new Map(baseCoverage.rows.map(row => [row.id, row]));
+  const communities = coverage.rows.map(row => {
+    const previous = baseline.get(row.id);
+    return { ...row, baseline: previous.minutes, lost: previous.covered && !row.covered };
+  });
+  const alternate = pilot.scenarios.find(item => item.id === (settings.preset === "severe" ? "monsoon" : "severe"));
+  const alternateModel = analyzeScenario(pilot, alternate.closed, shift);
+  return {
+    disruption, name: scenarioName(settings), baseCoverage, coverage, communities,
+    lost: communities.filter(place => place.lost).reduce((sum, place) => sum + place.residents, 0),
+    heavy: heavyLinks(disruption),
+    heavyBeforeShift: shift ? heavyLinks(analyzeScenario(pilot, closed)).length : heavyLinks(disruption).length,
+    incidents: [{ name: scenarioName(settings), model: disruption }, { name: alternate.name, model: alternateModel }]
+  };
+}
+
+export function travelChoices(analysis, from, to) {
+  const { graph, closed, times } = analysis.disruption;
+  const road = from === to ? null : extractPath(shortestPaths(graph, from), to);
+  const bus = from === to ? null : transitOption(pilot, closed, times, from, to, "bus");
+  const metro = from === to ? null : transitOption(pilot, closed, times, from, to, "metro");
+  const routes = [
+    { id: "drive", label: "Road", path: road && { ...road, mode: "drive" } },
+    { id: "bus", label: "Bus", path: bus },
+    { id: "metro", label: "Metro", path: metro }
+  ];
+  const orderedTransit = routes.slice(1).filter(route => route.path).sort((a, b) => a.path.minutes - b.path.minutes);
+  const transit = orderedTransit[0];
+  const preference = transit && (!road || transit.path.minutes <= road.minutes + 2) ? transit : road ? routes[0] : null;
+  return { routes, preference };
+}
+
+export function reliefChoices(analysis, threshold, budget) {
+  return rankReliefPlans(pilot, analysis.incidents, threshold, budget).slice(0, 2);
+}
+
+export function makeBrief({ settings, analysis, travel, journey, plan, audience, status }) {
+  const dispatch = plan.results[0].deployments.map(({ site, path }) =>
+    places.get(site) + " · " + minutes(path.minutes) + " from " + places.get(pilot.depot) +
+    " via " + path.nodes.map(id => places.get(id)).join(" / "));
+  const alternative = travel.preference;
+  return [
+    "MONSOON ACCESS LAB / PLANNING EXERCISE", "",
+    "Status: " + status, "Prepared for: " + audience, "Scenario: " + analysis.name, "",
+    "Road closures: " + (namedClosures(settings.closed).join(", ") || "None"),
+    "Care access: " + whole.format(analysis.lost) + " modeled residents newly outside " + settings.threshold + " minutes.",
+    "Trip from " + places.get(journey.from) + " to " + places.get(journey.to) + ": " +
+      (alternative ? alternative.label + " · " + minutes(alternative.path.minutes) : "No modeled route"), "",
+    "Relief deployment", ...(dispatch.length ? dispatch : ["No reachable site selected for this scenario."]), "",
+    "Verify closures, service availability, site capacity, and authority before any operational action."
+  ].join("\n");
+}

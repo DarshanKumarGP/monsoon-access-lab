@@ -30,12 +30,26 @@ Workshop attendance was 29 November 2026. The one-calendar-month submission date
 
 ## Technical decisions
 
-- Use static HTML, CSS and JavaScript modules with Node's built-in tests. Bundle fixtures and data with the release. Use GitHub Pages and standard public GitHub-hosted runners.
+- Use React and Vite for a component-based browser app. Preserve the independently tested JavaScript model and deploy hashed assets to GitHub Pages. Bundle data and scripts into a separate, double-clickable offline HTML release.
 - Keep routing, traffic, access and candidate comparison independent from the UI. Use weighted shortest paths over a small graph. Model road delays from illustrative demand and capacity. Transit trips combine access walks, modeled waits, and onboard travel.
 - Treat closures as exercise inputs. Real geography, facility locations, and population estimates have independent source dates. Clinic hours and capacity, transit status, and traffic require separate verification before real operations.
 - Transit begins with an illustrative service set. Public timetable data enters the bundle after checking provenance, reuse terms and coverage.
 - Implement review and dispatch as local exercise actions with exportable briefs. Connecting live delivery requires a confirmed organization, verified data, and permission to use its channels.
 - Keep an evidence log from the first tested slice. Link concrete decisions, observed model settings and effort, tests, and GitHub commits. Run applicable checks before every feature commit.
+
+## Interface and data iterations
+
+| Iteration | Deliverable | Verify before commit |
+| --- | --- | --- |
+| React workspace | Explain local-file access, provide an offline launch option, and add Overview, Travel, Relief, and Brief pages. Keep one shared scenario across pages. Apply FEMA RAPT's clearly labeled layers and Conveyal's explicit scenario comparisons to our own interface. | Build both entry points. Check navigation and reload, closure and transit changes, relief comparison, and brief review and export. |
+| Sourced map and response | Add versioned East Bengaluru road geography and mapped facilities, with panning, zooming, meaningful tooltips and overlays. Check whether population files can be sourced and parsed. Expand the exercise to include a care-site outage so road, access, relief and briefs can represent compound disruptions. | Review data license, dates, bounds, and completeness. Test clinic outages, updates to relief, and how the UI distinguishes observed geography from modeled inputs. Verify hosted and offline artifacts. |
+
+FEMA RAPT uses a map with explicit layers, Conveyal gives scenario comparisons a clear baseline, and GOV.UK's task journeys keep actions discoverable. This interface borrows those interaction principles. Use tabs with direct links and one active scenario, then show the smallest explanation needed for each decision. Leaflet supports panning and zooming with bundled vector features on browsers without WebGL.
+
+- [FEMA RAPT](https://coast.noaa.gov/digitalcoast/tools/fema-hazards.html)
+- [Conveyal scenario analysis](https://docs.conveyal.com/analysis)
+- [GOV.UK navigation research](https://design-system.service.gov.uk/patterns/step-by-step-navigation/)
+- [Leaflet documentation](https://leafletjs.com/reference.html)
 
 ## Risks and recovery
 

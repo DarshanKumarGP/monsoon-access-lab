@@ -4,24 +4,24 @@ Monsoon Access Lab is a tabletop planning tool for disruptions to roads and esse
 
 ## Run the exercise
 
-Download and open the standalone `monsoon-access-lab.html` from a GitHub Release or from a local build's `releases` directory. It runs entirely in the browser with no network calls.
+Open the [live app](https://darshankumargp.github.io/monsoon-access-lab/), or download the standalone `monsoon-access-lab.html` from a GitHub Release and open it directly. The file includes its scripts, styles, fonts, and map data. In the source checkout, `site/index.html` links to these entry points.
 
 For development, install Node.js 22 or newer and run:
 
 ~~~sh
+npm ci
 npm test
 npm run dev
 ~~~
 
-Open the local URL printed by the server. Run `npm run build` to produce the static site in `dist` and the offline HTML file in `releases`.
+Open the local URL printed by Vite. Run `npm run build` to produce the static site in `dist` and the offline HTML file in `releases`.
 
 ## Demonstration
 
-1. Start in **Monsoon disruption** and compare the Marathahalli to ITPL road, bus and metro options. Select a trip to see its modeled path.
-2. Switch to **Traffic** and move the transit uptake slider. Compare heavily loaded links before and after the modeled shift.
-3. Open **Access to care**. Compare normal and disrupted travel times. With the initial 15-minute target, 6,300 modeled residents move outside the target.
-4. Compare the recommended relief plan and its next-best alternative. Switch to one team to see how the limited deployment affects coverage.
-5. Select a plan and who should review the brief. Mark it reviewed, simulate dispatch if a site is reachable, and download the brief. Editing the scenario, plan or review team returns the brief to draft.
+1. In **Overview**, choose Monsoon disruption. Change a road closure and compare normal and disrupted travel times. At the default 15-minute target, the unedited scenario moves 6,300 modeled residents outside the target.
+2. In **Travel**, compare the Marathahalli to ITPL road, bus and metro options. Select a trip to see its modeled path, then use the transit uptake slider to compare congestion.
+3. In **Relief**, compare the recommended plan with its alternative. Switch to one team to see what changes.
+4. In **Brief**, choose the intended review team, mark the brief reviewed, simulate dispatch if a site is reachable, and download the brief. Changing the scenario, trip, plan or review team returns it to draft.
 
 ## Model and data
 

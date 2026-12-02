@@ -6,7 +6,7 @@
 | --- | --- |
 | Understand | Researched public flood and mobility sources, compared existing tools, and translated the owner's requested expansion into traffic, transit, and relief workflows. [Build plan](PLAN.md) · [Source checks](SOURCES.md) |
 | Plan | Defined a single closed-road state, a browser-only architecture, acceptance criteria, and a recovery path for unavailable source data. [Acceptance criteria](PLAN.md#user-workflow-and-acceptance-criteria) |
-| Build | Implemented a deterministic routing and relief model, schematic network UI, and local brief review and dispatch. [Model](site/model.mjs) · [UI](site/app.mjs) |
+| Build | Implemented a deterministic routing and relief model and local brief review and dispatch. Reused that model in the React workspace. [Model](site/model.mjs) · [UI](src/App.jsx) |
 | Test | Added hand-calculated graph, closure, transit, traffic, and coverage tests. The first run exposed a demo configuration whose 25-minute target masked access loss. Checked other thresholds, changed the default to 15 minutes, and fixed the demo regression to exact expected counts. [Tests](test/model.test.mjs) |
 | Review | Reviewed exercise labeling and verified closure edits, transit uptake, review invalidation, simulated dispatch, and brief download in the deployed browser app. A tied relief-plan result led to adding the maximum deployment time as a visible tie-breaker. [Assumptions](SOURCES.md) |
 | Document | Wrote the demo script, model assumptions and setup instructions. [README](README.md) |

@@ -1,0 +1,95 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { Activity, CloudRain, FileText, LayoutGrid, LifeBuoy, Route } from "lucide-react";
+import { BriefPage, OverviewPage, ReliefPage, TravelPage } from "./pages.jsx";
+import { initialScenario, reliefChoices, scenarioAnalysis, travelChoices } from "./exercise.mjs";
+
+const pages = [
+  { id: "overview", label: "Overview", title: "Plan for flood disruptions", icon: LayoutGrid, view: OverviewPage },
+  { id: "travel", label: "Travel", title: "Compare ways to travel", icon: Route, view: TravelPage },
+  { id: "relief", label: "Relief", title: "Plan where to send teams", icon: LifeBuoy, view: ReliefPage },
+  { id: "brief", label: "Brief", title: "Prepare an exercise brief", icon: FileText, view: BriefPage }
+];
+
+function readPage() {
+  return pages.find(page => "#/" + page.id === window.location.hash) ?? pages[0];
+}
+
+export function App() {
+  const [page, setPage] = useState(readPage);
+  const [settings, setSettings] = useState(initialScenario);
+  const [journey, setJourney] = useState({ from: "mara", to: "itpl" });
+  const [budget, setBudget] = useState(2);
+  const [planIndex, setPlanIndex] = useState(0);
+  const [audience, setAudience] = useState("Municipal incident coordination");
+  const [review, setReview] = useState(null);
+  const [dispatchTime, setDispatchTime] = useState(null);
+
+  useEffect(() => {
+    const navigate = () => {
+      setPage(readPage());
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, []);
+  useEffect(() => {
+    document.title = page.label + " · Monsoon Access Lab";
+    document.getElementById("page-title")?.focus({ preventScroll: true });
+  }, [page]);
+
+  const analysis = useMemo(() => scenarioAnalysis(settings), [settings]);
+  const travel = useMemo(() => travelChoices(analysis, journey.from, journey.to), [analysis, journey]);
+  const plans = useMemo(() => reliefChoices(analysis, settings.threshold, budget), [analysis, settings.threshold, budget]);
+  const plan = plans[planIndex] ?? plans[0];
+  const reviewKey = JSON.stringify([settings, journey, budget, planIndex, audience]);
+  const reviewed = review === reviewKey;
+  const dispatched = reviewed ? dispatchTime : null;
+
+  function resetReview(change) {
+    setReview(null);
+    setDispatchTime(null);
+    change();
+  }
+
+  const Page = page.view;
+  return <>
+    <a className="skip-link" href="#page-title" onClick={event => {
+      event.preventDefault();
+      document.getElementById("page-title").focus();
+    }}>Skip to content</a>
+    <header className="topbar">
+      <div className="header-inner">
+        <a className="brand" href="#/overview"><span className="brand-icon"><CloudRain size={21} /></span><span>Monsoon<span className="brand-space"> Access Lab</span></span></a>
+        <nav className="main-nav" aria-label="Main navigation">
+          {pages.map(({ id, label, icon: Icon }) =>
+            <a key={id} href={"#/" + id} aria-current={id === page.id ? "page" : undefined}>
+              <Icon size={16} aria-hidden="true" />{label}
+            </a>
+          )}
+        </nav>
+        <span className="exercise-pill"><Activity size={14} aria-hidden="true" /> Planning exercise</span>
+      </div>
+    </header>
+    <main className="workspace" id="content">
+      <Page
+        title={page.title} settings={settings} analysis={analysis}
+        updateSettings={change => resetReview(() => setSettings(change))}
+        journey={journey} travel={travel} updateJourney={change => resetReview(() => setJourney(change))}
+        budget={budget} changeBudget={value => resetReview(() => { setBudget(value); setPlanIndex(0); })}
+        plans={plans} plan={plan} planIndex={planIndex}
+        selectPlan={value => resetReview(() => setPlanIndex(value))}
+        audience={audience} changeAudience={value => resetReview(() => setAudience(value))}
+        reviewed={reviewed} dispatched={dispatched}
+        markReviewed={() => { setReview(reviewKey); setDispatchTime(null); }}
+        simulateDispatch={() => {
+          if (reviewed && !dispatched && plan.results[0].deployments.length) setDispatchTime(new Date().toISOString());
+        }}
+      />
+    </main>
+    <footer className="footer">
+      <span>Monsoon Access Lab</span>
+      <span>Road closures and decisions are for planning exercises.</span>
+      <a href="https://github.com/DarshanKumarGP/monsoon-access-lab/blob/main/SOURCES.md">Sources &amp; methods</a>
+    </footer>
+  </>;
+}
