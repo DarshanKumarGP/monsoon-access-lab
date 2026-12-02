@@ -25,7 +25,17 @@ function element(tag, value, className) {
   return node;
 }
 
-function addOverlay(group, analysis, layer, shownRoute, sites) {
+function addOverlay(group, analysis, layer, shownRoute, sites, streetTrip) {
+  if (streetTrip) {
+    const { normal, disruption, closed, endpoints } = streetTrip;
+    if (normal) L.polyline(normal.coordinates, { color: tones.relief, weight: 7, opacity: .8 }).addTo(group);
+    if (disruption && closed.length) L.polyline(disruption.coordinates, { color: tones.drive, weight: 4, dashArray: "5 6" }).addTo(group);
+    if (closed.length) L.polyline(closed, { color: tones.closed, weight: 7 }).addTo(group);
+    endpoints.forEach((point, index) => L.circleMarker(point, {
+      radius: 6, weight: 2, color: "#102327", fillColor: "#fff", fillOpacity: 1
+    }).bindTooltip(index ? "1st Cross Road" : "Doddanekkundi Main Road").addTo(group));
+    return;
+  }
   if (layer === "population" || layer === "facilities") {
     addReferenceLayer(group, layer);
     return;
@@ -76,17 +86,21 @@ function readView(instance) {
   return instance ? { center: instance.getCenter(), offset: instance.getZoom() - instance.getMinZoom() } : null;
 }
 
-function applyView(instance, view) {
+function applyView(instance, view, focusBounds) {
   const { x, y } = instance.getSize();
   if (!x || !y) return;
   const extent = instance.project(bounds.getSouthEast(), 0).subtract(instance.project(bounds.getNorthWest(), 0));
   const minimum = Math.max(10, coverZoom(x, y, extent.x, extent.y) + .015);
   instance.setMinZoom(minimum);
+  if (!view && focusBounds) {
+    instance.fitBounds(focusBounds, { animate: false, padding: [16, 16] });
+    return;
+  }
   instance.setView(view?.center ?? bounds.getCenter(), minimum + Math.max(0, view?.offset ?? 0), { animate: false });
 }
 
 function MapSurface({ analysis, layer, setLayer, shownRoute, sites, map, initialView, expand, close, expandButton, headingId,
-  googleMode, toggleGoogle, showEmbed }) {
+  googleMode, toggleGoogle, showEmbed, streetTrip }) {
   const host = useRef(null);
   const overlay = useRef(null);
   const [googleUrl, setGoogleUrl] = useState(() => googleMapUrl(bounds.getCenter().lat, bounds.getCenter().lng, 13));
@@ -102,13 +116,13 @@ function MapSurface({ analysis, layer, setLayer, shownRoute, sites, map, initial
       setGoogleUrl(googleMapUrl(lat, lng, instance.getZoom()));
     };
     instance.on("moveend zoomend", updateLink);
-    applyView(instance, initialView);
+    applyView(instance, initialView, streetTrip?.bounds);
     map.current = instance;
     overlay.current = L.layerGroup().addTo(instance);
     const resize = new ResizeObserver(() => {
       const view = readView(instance);
       instance.invalidateSize({ pan: false });
-      applyView(instance, view);
+      applyView(instance, view, streetTrip?.bounds);
     });
     resize.observe(host.current);
     return () => {
@@ -121,12 +135,14 @@ function MapSurface({ analysis, layer, setLayer, shownRoute, sites, map, initial
   }, []);
   useEffect(() => {
     overlay.current.clearLayers();
-    addOverlay(overlay.current, analysis, layer, shownRoute, sites);
-  }, [analysis, layer, shownRoute, sites]);
+    addOverlay(overlay.current, analysis, layer, shownRoute, sites, streetTrip);
+  }, [analysis, layer, shownRoute, sites, streetTrip]);
+  const title = streetTrip ? "Marathahalli street map" : "East Bengaluru";
   const legend = {
+    streets: [["Normal route", tones.relief], ["Detour", tones.drive], ["Simulated closure", tones.closed]],
     traffic: [["Closed road", tones.closed], ["Heavy modeled traffic", tones.loss]],
     access: [["Care access lost", tones.loss], ["Exercise care site", tones.access], ["Closed road", tones.closed],
-      ...(analysis.disruption.unavailableCare.size ? [["Care site out of service", tones.closed]] : []),
+      ...(analysis?.disruption.unavailableCare.size ? [["Care site out of service", tones.closed]] : []),
       ...(sites.length ? [["Exercise relief site", tones.relief]] : [])],
     population: [["Under 500", populationColors[0]], ["500–1,499", populationColors[1]],
       ["1,500–3,499", populationColors[2]], ["3,500 or more", populationColors[3]]],
@@ -134,13 +150,14 @@ function MapSurface({ analysis, layer, setLayer, shownRoute, sites, map, initial
   }[layer];
   return <>
     <div className="panel-heading">
-      <div className="title-with-icon"><MapIcon size={18} /><div><h2 id={headingId}>East Bengaluru</h2>
-        <p>{googleMode ? "Google Maps reference · Marathahalli · online" : referenceText[layer] ?? referenceText.exercise}</p></div></div>
+      <div className="title-with-icon"><MapIcon size={18} /><div><h2 id={headingId}>{title}</h2>
+        <p>{googleMode ? "Google Maps reference · Marathahalli · online" : streetTrip ?
+          "OpenStreetMap roads · modeled drive times." : referenceText[layer] ?? referenceText.exercise}</p></div></div>
       <div className="map-actions">
         {setLayer && <select className="map-select" aria-label="Map layer" disabled={googleMode} value={layer} onChange={event => setLayer(event.target.value)}>
           {mapViews.map(([id, label]) => <option value={id} key={id}>{label}</option>)}
         </select>}
-        <button type="button" className="icon-button" aria-label="Reset map view" title="Reset map view" disabled={googleMode} onClick={() => applyView(map.current, null)}><LocateFixed size={16} /></button>
+        <button type="button" className="icon-button" aria-label="Reset map view" title="Reset map view" disabled={googleMode} onClick={() => applyView(map.current, null, streetTrip?.bounds)}><LocateFixed size={16} /></button>
         {expand && <button ref={expandButton} type="button" className="icon-button" aria-label="Expand map" title="Expand map" onClick={expand}><Maximize2 size={16} /></button>}
         {close && <button type="button" className="map-close" onClick={close} autoFocus><X size={16} />Close map</button>}
       </div>
@@ -168,7 +185,7 @@ function MapSurface({ analysis, layer, setLayer, shownRoute, sites, map, initial
   </>;
 }
 
-export function MapPanel({ analysis, layer, setLayer, shownRoute, sites = [] }) {
+export function MapPanel({ analysis, layer, setLayer, shownRoute, sites = [], streetTrip }) {
   const [expanded, setExpanded] = useState(false);
   const [googleMode, setGoogleMode] = useState(false);
   const inlineMap = useRef(null);
@@ -177,7 +194,7 @@ export function MapPanel({ analysis, layer, setLayer, shownRoute, sites = [] }) 
   const expandButton = useRef(null);
   const expandedFrom = useRef(null);
   const heading = useId();
-  const props = { analysis, layer, setLayer, shownRoute, sites, googleMode, toggleGoogle: () => setGoogleMode(value => !value) };
+  const props = { analysis, layer, setLayer, shownRoute, sites, streetTrip, googleMode, toggleGoogle: () => setGoogleMode(value => !value) };
 
   useLayoutEffect(() => {
     if (expanded) dialog.current.showModal();
@@ -192,7 +209,7 @@ export function MapPanel({ analysis, layer, setLayer, shownRoute, sites = [] }) 
   }
 
   return <>
-    <section className="panel map-panel" aria-label="East Bengaluru map">
+    <section className="panel map-panel" aria-label={streetTrip ? "Marathahalli street map" : "East Bengaluru map"}>
       <MapSurface {...props} map={inlineMap} showEmbed={!expanded} expandButton={expandButton} expand={() => {
         expandedFrom.current = readView(inlineMap.current);
         setExpanded(true);

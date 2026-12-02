@@ -132,6 +132,10 @@ tbody th { font-weight: 600; }
 .input-pair > div { min-width: 0; }
 .callout, .muted { font-size: .88rem; color: var(--muted); line-height: 1.45; margin: .7rem 0; }
 .callout { color: var(--mint); }
+.street-results { display: grid; gap: .65rem; margin: 1rem 0; }
+.street-results > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: .65rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); }
+.street-results dt { color: var(--muted); }
+.street-results dd { margin: 0; font-weight: 650; }
 .route-list, .relief-list { display: grid; gap: .38rem; }
 .route-choice, .relief-choice { text-align: left; border: 1px solid var(--line); border-radius: .47rem; background: var(--field); color: var(--text); padding: .55rem .56rem; }
 .route-choice { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .45rem; }

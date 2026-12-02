@@ -31,6 +31,12 @@ The split deployment succeeded. A browser refresh then combined the newer HTML w
 - Audited the reported matching values against the routing model. The default Bellandur estimate rises from 19.093 to 19.268 minutes while the old whole-minute display showed 20 for both. Tested improved precision, unchanged routes, and lost access. [Regression checks](test/exercise.test.mjs)
 - Reframed the map to cover the container and tested layer and camera continuity, immediate close after zoom, Escape, and focus return in the browser. Verified the optional Google embed showed Google map data. [Viewport checks](test/map-viewport.test.mjs)
 
+## Mapped street routing iteration
+
+- Used a dated OpenStreetMap XML extract for actual street connectivity and direction of travel. Reused the tested shortest-path implementation with edge lengths and documented assumed speeds. [Source and assumptions](SOURCES.md#marathahalli-street-routing-pilot)
+- Verified a simulated Varthur Road closure removes the selected way from the detour and changes the sample from 4.9 to 9.8 modeled minutes. Tested no-closure equivalence, a disconnected route, and directional handling against a small graph. [Routing checks](test/street-routing.test.mjs)
+- The first Travel browser run revealed that the shared map legend assumed all maps used the care model. Corrected the legend and retested all three route outcomes, the close button and Escape, and the popup at a 390-pixel viewport.
+
 ## Model and reasoning evidence
 
 The initial research and implementation were performed in the Codex desktop session. Record the model and reasoning-effort label visible in the owner's session alongside any independently verified follow-up settings. This entry does not infer a model, invent an effort setting, or claim an unobserved model switch.

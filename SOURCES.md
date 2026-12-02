@@ -10,6 +10,20 @@
 
 Road, water, locality and mapped care derivatives in `src/data/openstreetmap-east.json` are distributed under ODbL 1.0. WorldPop data remain in their own file under the source terms. The repository MIT license covers the application code.
 
+## Marathahalli street routing pilot
+
+The [OpenStreetMap API map extract](https://api.openstreetmap.org/api/0.6/map?bbox=77.688,12.948,77.705,12.963) was retrieved on 2 December 2026. The resulting graph contains 500 mapped ways and 1,600 coordinates under [ODbL 1.0](https://www.openstreetmap.org/copyright). The snapshot checksum is stored in `src/data/marathahalli-streets.json`. Source versions change over time.
+
+Run the following with the downloaded OSM XML to reproduce the extract. The script retains public driving links inside the box, preserves shared node connectivity and one-way directions, and assigns an assumed speed for each road class.
+
+~~~sh
+python scripts/prepare_street_graph.py marathahalli.osm src/data/marathahalli-streets.json --retrieved-on 2026-12-02
+~~~
+
+The pilot compares a fixed trip against one simulated closure at a time. It estimates free-flow travel times using geometric length. Local turn restrictions, time-based access, barriers, current traffic and flood depth are outside this pilot. A detour may exist beyond the extract even when the pilot shows no route.
+
+The optional Google map is an [online geographic reference](https://support.google.com/maps/answer/7101463?hl=en-GB) loaded when selected. The street graph, exercise layers and offline release use bundled data.
+
 ## Build the extracts
 
 The public app and offline release bundle preprocessed data. They make no tile or raster requests at runtime.
@@ -26,4 +40,4 @@ python scripts/prepare_layers.py --tiles ./tiles --snapshot 20261122_124456_pt -
 
 The exercise retains a small illustrative topology. Most endpoints use mapped locality coordinates, with approximate anchors for a few endpoints. The road and transit lines between them are model connections. Road closures, traffic, care-site outages, schedules, capacities, resident totals, and relief sites are assumptions. The app keeps modeled residents in its coverage calculations and displays historical WorldPop estimates separately.
 
-The OpenCity clinic and flooding API requests returned HTTP 403, and the first public Overpass endpoints rejected or timed out on the extract. The dated OpenFreeMap tiles supplied the bundled geographic layers. The [Bengaluru Climate Action Plan](https://apps.bbmpgov.in/bcap/PDF/BCAP%20Summary%20Doc_13thJune.pdf#page=23) provides flood susceptibility context. Future sourced routing requires a routable graph and verification of connected streets, public facility classifications, and transit data.
+The OpenCity clinic and flooding API requests returned HTTP 403, and the first public Overpass endpoints rejected or timed out on the extract. The dated OpenFreeMap tiles supplied the bundled geographic layers. The [Bengaluru Climate Action Plan](https://apps.bbmpgov.in/bcap/PDF/BCAP%20Summary%20Doc_13thJune.pdf#page=23) provides flood susceptibility context. Expanding sourced routing beyond the street pilot requires verifying connected streets, facility classifications, and transit data.

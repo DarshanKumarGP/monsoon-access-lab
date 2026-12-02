@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Activity, BusFront, CarFront, CircleCheck, Clock3, CloudRain, Download, FileText, GitCompareArrows, HeartPulse, Layers3, Radio, Route, ShieldCheck, TrainFront, TriangleAlert } from "lucide-react";
 import { pilot } from "../site/data/east-bengaluru.mjs";
 import { MapPanel } from "./MapPanel.jsx";
+import { StreetPilot } from "./StreetPilot.jsx";
 import { careMinutes, compareCareTimes, initialScenario, makeBrief, minutes, places, whole } from "./exercise.mjs";
 
 const number = value => whole.format(value);
@@ -151,6 +152,7 @@ export function TravelPage({ title, analysis, settings, updateSettings, journey,
       <Stat icon={GitCompareArrows} tone="mint" title="Heavy roads after switch" value={number(analysis.heavy.length)} help="At least 85% modeled capacity" />
       <Stat icon={TrainFront} tone="blue" title="Modeled trips moved to transit" value={number(analysis.disruption.diverted)} help="Assumes enough transit capacity" />
     </div>
+    <StreetPilot />
   </>;
 }
 
