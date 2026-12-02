@@ -4,7 +4,9 @@
 
 When monsoon road closures disrupt a city, incident coordinators need to know which trips still work, which communities lose access to essential services, and where a limited relief team could help. The same closures can shift congestion onto alternate roads and break bus services while leaving reachable metro connections intact.
 
-The first release is a tabletop planning tool for coordinators and community organizations. It brings road closures, traffic assumptions, transit options, access to care, and relief staging into one exercise. The first demonstration uses an East Bengaluru-inspired fixture with explicitly modeled inputs. A parallel workstream validates and bundles licensed, dated public geography for an East Bengaluru case study. The workshop date is pending. Day ranges are relative to build kickoff.
+The first release is a tabletop planning tool for coordinators and community organizations. It brings road closures, traffic assumptions, transit options, access to care, and relief staging into one exercise. The first demonstration uses an East Bengaluru-inspired fixture with explicitly modeled inputs. A parallel workstream validates and bundles licensed, dated public geography for an East Bengaluru case study.
+
+Workshop attendance was 29 November 2026. The one-calendar-month submission date is 29 December 2026. Build kickoff was 2 December, putting the 18-day target on 19 December and the build buffer through 21 December. Plan to finish the submission handoff before the deadline.
 
 ## Plan
 

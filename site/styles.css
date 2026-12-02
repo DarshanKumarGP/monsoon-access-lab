@@ -82,6 +82,7 @@ input[type="range"] { width: 100%; accent-color: var(--teal); margin: .12rem 0 .
 .two-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin-top: 1.1rem; }
 .tag { border-radius: 1rem; padding: .29rem .62rem; background: #263c35; color: var(--teal); font-size: .81rem; white-space: nowrap; }
 .input-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.route-recommendation { margin: .65rem 0 0; color: var(--teal); font-size: .875rem; line-height: 1.5; }
 .route, .relief-card { border: 1px solid var(--edge); background: #13201f; padding: .64rem .72rem; margin-top: .6rem; border-radius: .52rem; }
 .route { width: 100%; color: var(--text); text-align: left; display: grid; gap: .25rem; }
 .route[aria-pressed="true"] { border-color: #609f8c; }

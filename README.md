@@ -29,7 +29,7 @@ The included scenario is a schematic exercise inspired by East Bengaluru. The pl
 
 The road model assigns a fixed set of trip volumes to shortest-time paths and recomputes link travel times over 12 rounds. A link is marked heavily loaded at 85% of its assumed capacity. Bus ride times include road delays and a one-minute stop allowance per segment. Metro rail times are fixed, and closures can still affect station access walks. Each transit option boards one service and adds half its modeled headway.
 
-The relief planner enumerates every combination within the one- or two-site limit. It includes each site only in scenarios where the depot can reach it. It ranks plans by population within the target in the worst case, then by average coverage, then by fewer teams. Each community's population is counted once. A site's hours and service capacity are outside this geographic model.
+The relief planner enumerates every combination within the one- or two-site limit. It includes each site only in scenarios where the depot can reach it. It ranks plans by worst-case population coverage, average coverage, fewer teams, and then shorter maximum dispatch time. Each community's population is counted once. A site's hours and service capacity are outside this geographic model.
 
 Review and dispatch actions are local exercise states. The brief is an export for a human coordinator and always carries the exercise label.
 

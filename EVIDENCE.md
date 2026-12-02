@@ -8,10 +8,10 @@
 | Plan | Defined a single closed-road state, a browser-only architecture, acceptance criteria, and a recovery path for unavailable source data. [Acceptance criteria](PLAN.md#user-workflow-and-acceptance-criteria) |
 | Build | Implemented a deterministic routing and relief model, schematic network UI, and local brief review and dispatch. [Model](site/model.mjs) · [UI](site/app.mjs) |
 | Test | Added hand-calculated graph, closure, transit, traffic, and coverage tests. The first run exposed a demo configuration whose 25-minute target masked access loss. Checked other thresholds, changed the default to 15 minutes, and fixed the demo regression to exact expected counts. [Tests](test/model.test.mjs) |
-| Review | Reviewed provenance and exercise wording so synthetic assumptions remain visible, and checked that edits invalidate local review state in the application flow. [Assumptions](SOURCES.md) |
+| Review | Reviewed exercise labeling and verified closure edits, transit uptake, review invalidation, simulated dispatch, and brief download in the deployed browser app. A tied relief-plan result led to adding the maximum deployment time as a visible tie-breaker. [Assumptions](SOURCES.md) |
 | Document | Wrote the demo script, model assumptions and setup instructions. [README](README.md) |
-| Ship | Built the static site and a dependency-free standalone HTML artifact. Public release and Pages verification are tracked separately. [Build script](scripts/build.mjs) |
-| Automate | Added workflow definitions for test, package and deployment. GitHub-hosted execution must be verified on the public repo. [Checks](.github/workflows/checks.yml) · [Pages](.github/workflows/pages.yml) |
+| Ship | Built the static site and standalone HTML. Published the first public version and verified its exercise workflow in a browser. [Live site](https://darshankumargp.github.io/monsoon-access-lab/) · [First tested commit](https://github.com/DarshanKumarGP/monsoon-access-lab/commit/d689eb5018ff71c87bbb0b4cf44b74ba14692110) |
+| Automate | Verified the first GitHub-hosted test and build and Pages deployment. [Check run](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/46870192524) · [Pages run](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/46870253470) |
 
 ## Model and reasoning evidence
 

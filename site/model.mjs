@@ -235,12 +235,14 @@ export function rankReliefPlans(network, incidents, threshold, budget) {
       return { name: incident.name, covered: coverage.covered, restored, reachable,
         deployments: reachable.map(site => ({ site, path: extractPath(incident.deploymentPaths, site) })) };
     });
+    const dispatchTimes = results.flatMap(result => result.deployments.map(deployment => deployment.path.minutes));
     return {
       sites, results,
       worstCovered: Math.min(...results.map(result => result.covered)),
-      averageCovered: results.reduce((sum, result) => sum + result.covered, 0) / results.length
+      averageCovered: results.reduce((sum, result) => sum + result.covered, 0) / results.length,
+      longestDispatch: dispatchTimes.length ? Math.max(...dispatchTimes) : null
     };
   });
   return plans.sort((a, b) => b.worstCovered - a.worstCovered || b.averageCovered - a.averageCovered ||
-    a.sites.length - b.sites.length);
+    a.sites.length - b.sites.length || (a.longestDispatch ?? Infinity) - (b.longestDispatch ?? Infinity));
 }

@@ -102,6 +102,18 @@ function paint() {
 }
 
 function showRoutes(routes) {
+  const road = routes[0].route;
+  const transit = routes.slice(1).filter(item => item.route).sort((a, b) => a.route.minutes - b.route.minutes)[0];
+  let guidance = road ? "Road is the quickest modeled option for this trip."
+    : "There is no modeled trip between the selected locations.";
+  if (transit && !road) guidance = transit.title + " remains available when this road trip is unavailable.";
+  if (transit && road) {
+    const difference = transit.route.minutes - road.minutes;
+    if (difference < -2) guidance = transit.title + " is the quickest modeled option for this trip.";
+    else if (difference <= 2) guidance = transit.title + " takes a similar time and avoids another car trip.";
+  }
+  el("route-recommendation").textContent = guidance;
+
   const rows = routes.map(({ mode, title, route, summary }) => {
     const item = node("button", undefined, "route");
     item.type = "button";
@@ -153,6 +165,9 @@ function showRelief(plan, comparison) {
     card.append(node("h3", title + " · " + places));
     card.append(node("p", "Worst case " + count(resultPlan.worstCovered) +
       " within target · Average " + count(resultPlan.averageCovered), "muted small"));
+    if (resultPlan.longestDispatch !== null) {
+      card.append(node("p", "Longest modeled dispatch · " + minutes(resultPlan.longestDispatch), "muted small"));
+    }
     for (const result of resultPlan.results) {
       const unreachable = resultPlan.sites.filter(id => !result.reachable.includes(id)).map(id => names.get(id));
       const note = unreachable.length ? " · Unreachable from depot: " + unreachable.join(", ") : "";

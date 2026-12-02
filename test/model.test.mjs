@@ -77,6 +77,7 @@ test("coverage does not double count neighborhoods and excludes disconnected sit
   assert.deepEqual(plans[0].results[1].deployments, []);
   assert.equal(plans[0].results[1].restored, 0);
   assert.equal(plans[0].results[0].restored, 400);
+  assert.equal(plans[0].longestDispatch, 10);
 });
 
 test("baseline and disruption exercise deliver different computed results", () => {
@@ -89,6 +90,15 @@ test("baseline and disruption exercise deliver different computed results", () =
   const plan = rankReliefPlans(pilot, [{ name: "disruption", model: disruption }, { name: "severe", model: severe }], 15, 2)[0];
   assert.ok(plan.results.every(result => result.restored > 0));
   assert.ok(plan.sites.length <= 2);
+});
+
+test("coverage ties favor the shorter deployment when the number of sites is the same", () => {
+  const equalCoverage = { ...example, roads: example.roads.map(road => ({ ...road, drive: road.id === "ad" ? 7 : road.drive })) };
+  const baseline = analyzeScenario(equalCoverage, []);
+  const plans = rankReliefPlans(equalCoverage, [{ name: "normal", model: baseline }], 6, 1);
+  assert.equal(plans[0].worstCovered, plans[1].worstCovered);
+  assert.deepEqual(plans[0].sites, ["d"]);
+  assert.equal(plans[0].longestDispatch, 7);
 });
 
 test("rejects unknown closure IDs and invalid mode-shift percentages", () => {
