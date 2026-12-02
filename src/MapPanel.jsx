@@ -7,7 +7,8 @@ import { addReferenceLayer, facilityColor, locationOf, populationColors, streetC
 import { googleMapUrl } from "./map-viewport.mjs";
 import { positionMapLabels } from "./map-labels.mjs";
 
-const tones = { road: "#526c6a", closed: "#f38480", access: "#87edc1", loss: "#ffd18f", outside: "#8aa6a7", drive: "#76e0c7", bus: "#f9c77d", metro: "#bb9cf5", relief: "#a4c6ff", walk: "#9aeafb", detour: "#57a5ff" };
+const tones = { road: "#526c6a", closed: "#f38480", access: "#87edc1", loss: "#ffd18f", outside: "#8aa6a7",
+  drive: "#76e0c7", bus: "#f9c77d", metro: "#bb9cf5", relief: "#a4c6ff", restored: "#aef28c", walk: "#9aeafb", detour: "#57a5ff" };
 const rail = pilot.services.find(service => service.mode === "metro");
 const careSites = new Set(pilot.clinics.map(clinic => clinic.node));
 const bounds = L.latLngBounds(studyBounds);
@@ -62,7 +63,7 @@ function layoutLabels(instance, group) {
   });
 }
 
-function addOverlay(group, analysis, layer, shownRoute, sites, streetTrip, streetView) {
+function addOverlay(group, analysis, layer, shownRoute, relief, streetTrip, streetView) {
   if (streetTrip) {
     const { normal, disruption, closed, endpoints } = streetTrip;
     const route = streetView === "normal" ? normal : disruption;
@@ -108,15 +109,21 @@ function addOverlay(group, analysis, layer, shownRoute, sites, streetTrip, stree
     }
   }
 
-  for (const place of analysis.communities) {
+  for (const place of relief?.communities ?? analysis.communities) {
     const clinic = careSites.has(place.id);
     const closed = analysis.disruption.unavailableCare.has(place.id);
-    const relief = sites.includes(place.id);
-    const tone = closed ? tones.closed : relief ? tones.relief : clinic || place.covered ? tones.access : place.lost ? tones.loss : tones.outside;
-    const marker = addPoint(group, locationOf(place.id), place.name, tone, closed ? "×" : clinic ? "+" : relief ? "•" : "");
+    const outreach = relief?.reachable.includes(place.id);
+    const tone = closed ? tones.closed : outreach ? tones.relief : place.restored ? tones.restored :
+      clinic || place.covered ? tones.access : place.lost ? tones.loss : tones.outside;
+    const marker = addPoint(group, locationOf(place.id), place.name, tone, closed ? "×" : outreach ? "•" : clinic ? "+" : place.restored ? "✓" : "");
     const popup = document.createElement("div");
     popup.append(element("strong", place.name), element("p", whole.format(place.residents) + " modeled residents"),
       element("p", "Modeled access to care: " + minutes(place.minutes)));
+    if (relief) {
+      popup.append(element("p", "Without this plan: " + minutes(place.before)));
+      if (place.restored) popup.append(element("p", "Newly within the travel-time target."));
+      if (outreach) popup.append(element("p", "Reachable outreach site in this scenario."));
+    }
     if (closed) popup.append(element("p", "Care site out of service in this exercise."));
     marker.bindPopup(popup);
   }
@@ -144,7 +151,7 @@ function applyView(map, view) {
   else instance.fitBounds(target, { animate: false, padding });
 }
 
-function MapSurface({ analysis, layer, setLayer, shownRoute, sites, map, initialView, expand, close, expandButton, headingId,
+function MapSurface({ analysis, layer, setLayer, shownRoute, relief, map, initialView, expand, close, expandButton, headingId,
   googleMode, toggleGoogle, showEmbed, streetTrip, streetView, setStreetView }) {
   const host = useRef(null);
   const overlay = useRef(null);
@@ -188,9 +195,9 @@ function MapSurface({ analysis, layer, setLayer, shownRoute, sites, map, initial
       applyView(handle, null);
     }
     overlay.current.clearLayers();
-    addOverlay(overlay.current, analysis, layer, shownRoute, sites, streetTrip, streetView);
+    addOverlay(overlay.current, analysis, layer, shownRoute, relief, streetTrip, streetView);
     layoutLabels(handle.instance, overlay.current);
-  }, [analysis, layer, shownRoute, sites, streetTrip, streetView]);
+  }, [analysis, layer, shownRoute, relief, streetTrip, streetView]);
   const title = streetTrip ? "Marathahalli street map" : "East Bengaluru";
   const legend = {
     streets: [
@@ -201,8 +208,10 @@ function MapSurface({ analysis, layer, setLayer, shownRoute, sites, map, initial
     traffic: [["Closed road", tones.closed], ["Heavy modeled traffic", tones.loss],
       ...(shownRoute?.mode === "walk" ? [["Walking route", tones.walk]] : [])],
     access: [["Care access lost", tones.loss], ["Exercise care site", tones.access], ["Closed road", tones.closed],
-      ...(analysis?.disruption.unavailableCare.size ? [["Care site out of service", tones.closed]] : []),
-      ...(sites.length ? [["Exercise relief site", tones.relief]] : [])],
+      ...(analysis?.disruption.unavailableCare.size ? [["Care site out of service", tones.closed]] : [])],
+    relief: [["Reachable outreach site", tones.relief], ["Newly within target", tones.restored], ["Already within target", tones.access],
+      ["Outside target", tones.outside], ["Closed road", tones.closed],
+      ...(analysis?.disruption.unavailableCare.size ? [["Care site out of service", tones.closed]] : [])],
     population: [["Under 500", populationColors[0]], ["500–1,499", populationColors[1]],
       ["1,500–3,499", populationColors[2]], ["3,500 or more", populationColors[3]]],
     facilities: [["Mapped healthcare facility", facilityColor]]
@@ -211,7 +220,8 @@ function MapSurface({ analysis, layer, setLayer, shownRoute, sites, map, initial
     <div className="panel-heading">
       <div className="title-with-icon"><MapIcon size={18} /><div><h2 id={headingId}>{title}</h2>
         <p>{googleMode ? "Google Maps reference · Marathahalli · online" : streetTrip ?
-          "OpenStreetMap roads · modeled drive times." : referenceText[layer] ?? referenceText.exercise}</p></div></div>
+          "OpenStreetMap roads · modeled drive times." : relief ? relief.name + " · access after deployment." :
+          referenceText[layer] ?? referenceText.exercise}</p></div></div>
       <div className="map-actions">
         {setLayer && <select className="map-select" aria-label="Map layer" disabled={googleMode} value={layer} onChange={event => setLayer(event.target.value)}>
           {mapViews.map(([id, label]) => <option value={id} key={id}>{label}</option>)}
@@ -250,7 +260,7 @@ function MapSurface({ analysis, layer, setLayer, shownRoute, sites, map, initial
   </>;
 }
 
-export function MapPanel({ analysis, layer, setLayer, shownRoute, sites = [], streetTrip }) {
+export function MapPanel({ analysis, layer, setLayer, shownRoute, relief, streetTrip }) {
   const [expanded, setExpanded] = useState(false);
   const [googleMode, setGoogleMode] = useState(false);
   const [streetView, setStreetView] = useState("disrupted");
@@ -260,7 +270,7 @@ export function MapPanel({ analysis, layer, setLayer, shownRoute, sites = [], st
   const expandButton = useRef(null);
   const expandedFrom = useRef(null);
   const heading = useId();
-  const props = { analysis, layer, setLayer, shownRoute, sites, streetTrip, streetView, setStreetView,
+  const props = { analysis, layer, setLayer, shownRoute, relief, streetTrip, streetView, setStreetView,
     googleMode, toggleGoogle: () => setGoogleMode(value => !value) };
 
   useLayoutEffect(() => {

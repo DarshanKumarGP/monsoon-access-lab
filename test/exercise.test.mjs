@@ -24,11 +24,16 @@ test("overview, travel, and brief use the same edited exercise", () => {
   const journey = { from: "mara", to: "itpl" };
   const travel = travelChoices(analysis, journey.from, journey.to);
   const [plan] = reliefChoices(analysis, settings.threshold, 2);
+  const outcome = plan.results[0];
   const brief = makeBrief({ settings, analysis, travel, journey, plan, audience: "Transit operations", status: "Draft" });
   assert.match(analysis.name, /edited/);
   assert.ok(analysis.disruption.diverted > 0);
   assert.ok(travel.preference);
   assert.match(brief, /Marathahalli Underpass/);
+  const restored = outcome.communities.filter(place => place.restored);
+  assert.equal(restored.reduce((sum, place) => sum + place.residents, 0), outcome.restored);
+  assert.ok(restored.length > 0);
+  assert.ok(brief.includes("Communities newly within target: " + restored.map(place => place.name).join(", ")));
   assert.doesNotMatch(brief, /Varthur Lake Road/);
   assert.match(brief, /Transit operations/);
 });

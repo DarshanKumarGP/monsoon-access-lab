@@ -77,6 +77,10 @@ test("coverage does not double count neighborhoods and excludes disconnected sit
   assert.deepEqual(plans[0].results[1].deployments, []);
   assert.equal(plans[0].results[1].restored, 0);
   assert.equal(plans[0].results[0].restored, 400);
+  assert.equal(plans[0].results[0].baselineCovered, 600);
+  assert.deepEqual(plans[0].results[0].communities.filter(place => place.restored).map(place => [place.id, place.before, place.minutes]),
+    [["d", 15, 5]]);
+  assert.ok(plans[0].results[1].communities.every(place => !place.restored && place.before === place.minutes));
   assert.equal(plans[0].longestDispatch, 10);
 });
 

@@ -49,6 +49,11 @@ The split deployment succeeded. A browser refresh then combined the newer HTML w
 - Reused shortest-path routing with pedestrian weights and the active closures. Retained the existing road estimate for motor vehicle trips. Tested the Marathahalli to Kadubeesanahalli walk and its detour with the direct link closed. [Walking tests](test/exercise.test.mjs)
 - Compared normal and disrupted street routes separately, with editable endpoints inside the sourced pilot. Checked map names, expansion, zoom, active route, and endpoint changes in the browser. [Street routing tests](test/street-routing.test.mjs)
 
+## Relief coverage iteration
+
+- Closed the plan's community reporting gap by carrying each community's before and after estimates through the existing relief solver. The map, comparison table and brief now derive outcomes from those same estimates. [Relief model](site/model.mjs) · [Browser workspace](src/pages.jsx)
+- Rechecked the hand-calculated disconnected-site fixture and matched the population of newly covered communities to the scenario total and brief. Also checked both team limits and switching the inspected scenario in the browser. [Model checks](test/model.test.mjs) · [Brief checks](test/exercise.test.mjs)
+
 ## Model and reasoning evidence
 
 The initial research and implementation were performed in the Codex desktop session. Record the model and reasoning-effort label visible in the owner's session alongside any independently verified follow-up settings. This entry does not infer a model, invent an effort setting, or claim an unobserved model switch.

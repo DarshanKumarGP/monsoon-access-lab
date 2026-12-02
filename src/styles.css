@@ -164,6 +164,7 @@ tbody th { font-weight: 600; }
 .route-choice[aria-pressed=true], .relief-choice[aria-pressed=true] { border-color: #78cba7; background: #1d332e; }
 .relief-choice { display: grid; gap: .28rem; }
 .relief-choice > span { font-size: .76rem; color: var(--mint); }
+.relief-gained { color: #aef28c; font-weight: 650; }
 .button-primary, .button-secondary { display: inline-flex; justify-content: center; align-items: center; gap: .45rem; padding: .58rem .7rem; border: 1px solid #618e80; border-radius: .43rem; font-size: .88rem; font-weight: 675; text-decoration: none; min-height: 2.5rem; }
 .button-primary { background: var(--mint); color: #10291f; }
 .button-secondary { background: #203832; color: var(--mint); }

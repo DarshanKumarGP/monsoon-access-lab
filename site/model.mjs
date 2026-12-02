@@ -232,8 +232,13 @@ export function rankReliefPlans(network, incidents, threshold, budget) {
     const results = cases.map(incident => {
       const reachable = sites.filter(site => incident.deploymentPaths.times.has(site));
       const coverage = accessCoverage(network, incident.model, threshold, reachable);
+      const communities = coverage.rows.map((row, index) => {
+        const before = incident.coverage.rows[index];
+        return { ...row, before: before.minutes, restored: row.covered && !before.covered };
+      });
       const restored = coverage.covered - incident.coverage.covered;
-      return { name: incident.name, covered: coverage.covered, restored, reachable,
+      return { name: incident.name, covered: coverage.covered, baselineCovered: incident.coverage.covered,
+        total: coverage.total, restored, reachable, communities,
         deployments: reachable.map(site => ({ site, path: extractPath(incident.deploymentPaths, site) })) };
     });
     const dispatchTimes = results.flatMap(result => result.deployments.map(deployment => deployment.path.minutes));

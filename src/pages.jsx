@@ -167,11 +167,16 @@ export function TimetablePage({ title }) {
   </>;
 }
 
-export function ReliefPage({ title, analysis, budget, changeBudget, plans, plan, planIndex, selectPlan }) {
+export function ReliefPage({ title, settings, analysis, budget, changeBudget, plans, plan, planIndex, selectPlan }) {
+  const [inspection, setInspection] = useState(0);
+  const outcome = plan.results[inspection];
+  const mapAnalysis = { ...analysis, disruption: analysis.incidents[inspection].model };
+  const ordered = [...outcome.communities].sort((a, b) =>
+    Number(b.restored) - Number(a.restored) || Number(a.covered) - Number(b.covered) || a.name.localeCompare(b.name));
   return <>
     <PageHeading title={title} copy="Choose how many teams are available and compare how many people each plan brings within reach of care." analysis={analysis} />
     <div className="map-workspace">
-      <MapPanel analysis={analysis} layer="access" sites={plan.sites} />
+      <MapPanel analysis={mapAnalysis} layer="relief" relief={outcome} />
       <section className="panel inner-panel">
         <div className="panel-heading tight title-with-icon"><HeartPulse size={18} /><h2>Compare relief plans</h2></div>
         <label htmlFor="budget">Available teams</label>
@@ -181,17 +186,38 @@ export function ReliefPage({ title, analysis, budget, changeBudget, plans, plan,
           aria-pressed={planIndex === index} onClick={() => selectPlan(index)}>
           <span>{index === 0 ? "Recommended plan" : "Alternative plan"}</span>
           <strong>{option.sites.map(id => places.get(id)).join(" + ") || "Existing care sites"}</strong>
-          <small>Worst case {number(option.worstCovered)} within reach{option.longestDispatch !== null && " · " + minutes(option.longestDispatch) + " longest dispatch"}</small>
+          <small>{number(option.worstCovered)} within reach in worst case · {number(option.averageCovered)} on average</small>
+          {option.longestDispatch !== null && <small>{minutes(option.longestDispatch)} longest dispatch</small>}
         </button>)}</div>
+        <div className="section-gap">
+          <label htmlFor="relief-scenario">Inspect scenario on map</label>
+          <select id="relief-scenario" value={inspection} onChange={event => setInspection(Number(event.target.value))}>
+            {plan.results.map((result, index) => <option key={result.name} value={index}>{result.name}</option>)}
+          </select>
+        </div>
         <a className="button-primary wide-button" href="#/brief">Prepare brief for this plan</a>
       </section>
     </div>
     <section className="panel inner-panel section-gap">
-      <div className="panel-heading tight"><div><h2>How the selected plan performs</h2><p>People can be within reach of one or more sites and are counted once.</p></div></div>
+      <div className="panel-heading tight"><div><h2>How the selected plan performs</h2><p>Modeled residents within {settings.threshold} minutes of care. Each community is counted once.</p></div></div>
       <div className="table-scroll" tabIndex={0} aria-label="Scrollable relief outcomes">
-        <table><thead><tr><th scope="col">Scenario</th><th scope="col">Additional people reached</th><th scope="col">Reachable outreach sites</th></tr></thead>
-          <tbody>{plan.results.map(result => <tr key={result.name}><th scope="row">{result.name}</th><td>+{number(result.restored)}</td>
+        <table><thead><tr><th scope="col">Scenario</th><th scope="col">Without plan</th><th scope="col">With plan</th>
+          <th scope="col">Additional people reached</th><th scope="col">Reachable outreach sites</th></tr></thead>
+          <tbody>{plan.results.map(result => <tr key={result.name}><th scope="row">{result.name}</th>
+            <td>{number(result.baselineCovered)}</td><td>{number(result.covered)}</td><td>+{number(result.restored)}</td>
             <td>{result.reachable.map(id => places.get(id)).join(", ") || "None"}</td></tr>)}</tbody></table>
+      </div>
+    </section>
+    <section className="panel inner-panel section-gap" aria-labelledby="relief-communities-heading">
+      <div className="panel-heading tight"><div><h2 id="relief-communities-heading">Community access with the selected plan</h2>
+        <p aria-live="polite">{outcome.name} · {number(outcome.total - outcome.covered)} modeled residents still outside the target</p></div></div>
+      <div className="table-scroll" tabIndex={0} aria-label="Scrollable community relief outcomes">
+        <table><thead><tr><th scope="col">Community</th><th scope="col">Without plan</th><th scope="col">With plan</th>
+          <th scope="col">Result</th><th scope="col">Modeled residents</th></tr></thead>
+          <tbody>{ordered.map(place => <tr key={place.id}><th scope="row">{place.name}</th>
+            <td>{careMinutes(place.before)}</td><td>{careMinutes(place.minutes)}</td>
+            <td className={place.restored ? "relief-gained" : undefined}>{place.restored ? "Newly within target" :
+              place.covered ? "Already within target" : "Outside target"}</td><td>{number(place.residents)}</td></tr>)}</tbody></table>
       </div>
     </section>
   </>;

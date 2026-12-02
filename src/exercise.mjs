@@ -79,10 +79,12 @@ export function reliefChoices(analysis, threshold, budget) {
 }
 
 export function makeBrief({ settings, analysis, travel, journey, plan, audience, status }) {
-  const dispatch = plan.results[0].deployments.map(({ site, path }) =>
+  const outcome = plan.results[0];
+  const dispatch = outcome.deployments.map(({ site, path }) =>
     places.get(site) + " · " + minutes(path.minutes) + " from " + places.get(pilot.depot) +
     " via " + path.nodes.map(id => places.get(id)).join(" / "));
   const alternative = travel.preference;
+  const restored = outcome.communities.filter(place => place.restored).map(place => place.name);
   return [
     "MONSOON ACCESS LAB / PLANNING EXERCISE", "",
     "Status: " + status, "Prepared for: " + audience, "Scenario: " + analysis.name, "",
@@ -92,7 +94,10 @@ export function makeBrief({ settings, analysis, travel, journey, plan, audience,
     "Care access: " + whole.format(analysis.lost) + " modeled residents newly outside " + settings.threshold + " minutes.",
     "Trip from " + places.get(journey.from) + " to " + places.get(journey.to) + ": " +
       (alternative ? alternative.label + " · " + minutes(alternative.path.minutes) : "No modeled route"), "",
-    "Relief deployment", ...(dispatch.length ? dispatch : ["No reachable site selected for this scenario."]), "",
+    "Relief deployment", ...(dispatch.length ? dispatch : ["No reachable site selected for this scenario."]),
+    "Additional modeled residents within target: " + whole.format(outcome.restored),
+    "Communities newly within target: " + (restored.join(", ") || "None"),
+    "Modeled residents still outside target: " + whole.format(outcome.total - outcome.covered), "",
     "Verify closures, service availability, site capacity, and authority before any operational action."
   ].join("\n");
 }
