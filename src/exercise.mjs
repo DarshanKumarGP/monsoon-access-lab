@@ -5,6 +5,19 @@ validateNetwork(pilot);
 export const places = new Map(pilot.nodes.map(place => [place.id, place.name]));
 export const whole = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
 export const minutes = value => Number.isFinite(value) ? Math.ceil(value - 1e-10) + " min" : "No route";
+const decimalMinutes = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 1 });
+export const careMinutes = value => Number.isFinite(value) ? decimalMinutes.format(value) + " min" : "No route";
+
+export function compareCareTimes(baseline, current) {
+  if (!Number.isFinite(baseline)) return Number.isFinite(current)
+    ? { label: "Access restored", severity: -Infinity } : { label: "No route in either case", severity: 0 };
+  if (!Number.isFinite(current)) return { label: "Access lost", severity: Infinity };
+  const difference = current - baseline;
+  if (Math.abs(difference) < 1e-8) return { label: "Unchanged", severity: 0 };
+  const amount = Math.abs(difference);
+  const sign = difference > 0 ? "+" : "−";
+  return { label: sign + (amount < .1 ? "<0.1" : decimalMinutes.format(amount)) + " min", severity: difference };
+}
 export const namedClosures = ids => pilot.roads.filter(road => ids.includes(road.id)).map(road => road.name);
 const normal = analyzeScenario(pilot, []);
 const heavyLinks = traffic => traffic.roads.filter(road => !road.closed && road.ratio >= .85);

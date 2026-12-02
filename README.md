@@ -18,7 +18,7 @@ Open the local URL printed by Vite. Run `npm run build` to produce the static si
 
 ## Demonstration
 
-1. In **Overview**, choose Monsoon disruption. Change a road closure or take an exercise care site out of service. At the default 15-minute target, the unedited scenario moves 6,300 modeled residents outside the target. In the map layer menu, open **Population** or **Mapped care** to inspect sourced reference data.
+1. In **Overview**, choose Monsoon disruption. Change a road closure or take an exercise care site out of service. At the default 15-minute target, the unedited scenario moves 6,300 modeled residents outside the target. Use the table’s **Change** column to see small travel-time differences or lost access. Open **Population** or **Mapped care** to inspect sourced reference data. Use **Expand map** for a larger exercise view, or **Google map reference** for the online view provided by Google.
 2. In **Travel**, compare the Marathahalli to ITPL road, bus and metro options. Select a trip to see its modeled path, then use the transit uptake slider to compare congestion.
 3. In **Relief**, compare the recommended plan with its alternative. Switch to one team to see what changes.
 4. In **Brief**, choose the intended review team, mark the brief reviewed, simulate dispatch if a site is reachable, and download the brief. Changing the scenario, trip, plan or review team returns it to draft.

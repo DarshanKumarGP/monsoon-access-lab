@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Activity, BusFront, CarFront, CircleCheck, Clock3, CloudRain, Download, FileText, GitCompareArrows, HeartPulse, Layers3, Radio, Route, ShieldCheck, TrainFront, TriangleAlert } from "lucide-react";
 import { pilot } from "../site/data/east-bengaluru.mjs";
 import { MapPanel } from "./MapPanel.jsx";
-import { initialScenario, makeBrief, minutes, places, whole } from "./exercise.mjs";
+import { careMinutes, compareCareTimes, initialScenario, makeBrief, minutes, places, whole } from "./exercise.mjs";
 
 const number = value => whole.format(value);
 const primaryRoads = new Set(pilot.scenarios.at(-1).closed);
@@ -75,13 +75,15 @@ function ScenarioPanel({ settings, updateSettings }) {
 }
 
 function CoverageTable({ analysis, threshold }) {
-  const rows = [...analysis.communities].sort((a, b) => Number(b.lost) - Number(a.lost) || a.name.localeCompare(b.name));
+  const rows = analysis.communities.map(row => ({ ...row, change: compareCareTimes(row.baseline, row.minutes) }))
+    .sort((a, b) => Number(b.lost) - Number(a.lost) || b.change.severity - a.change.severity || a.name.localeCompare(b.name));
   return <section className="panel inner-panel" aria-label="Access to care by community">
-    <div className="panel-heading tight"><div><h2>Access to care by community</h2><p>Modeled road travel to the nearest care site. Target {threshold} minutes.</p></div></div>
+    <div className="panel-heading tight"><div><h2>Access to care by community</h2><p>Modeled road travel to the nearest care site. Target {threshold} minutes. Use Change to see differences hidden by rounding.</p></div></div>
     <div className="table-scroll" tabIndex={0} aria-label="Scrollable care access results">
-      <table><thead><tr><th scope="col">Community</th><th scope="col">Normal</th><th scope="col">With disruption</th><th scope="col">Modeled residents</th></tr></thead><tbody>
-        {rows.map(row => <tr key={row.id}><th scope="row">{row.name}</th><td>{minutes(row.baseline)}</td>
-          <td className={row.lost ? "warning-text" : undefined}>{minutes(row.minutes)}{row.lost && " · outside target"}</td><td>{number(row.residents)}</td></tr>)}
+      <table><thead><tr><th scope="col">Community</th><th scope="col">Normal</th><th scope="col">With disruption</th><th scope="col">Change</th><th scope="col">Modeled residents</th></tr></thead><tbody>
+        {rows.map(row => <tr key={row.id}><th scope="row">{row.name}</th><td>{careMinutes(row.baseline)}</td>
+          <td className={row.lost ? "warning-text" : undefined}>{careMinutes(row.minutes)}{row.lost && " · outside target"}</td>
+          <td className={row.change.severity > 0 ? "warning-text" : row.change.severity < 0 ? "positive-text" : undefined}>{row.change.label}</td><td>{number(row.residents)}</td></tr>)}
       </tbody></table>
     </div>
   </section>;

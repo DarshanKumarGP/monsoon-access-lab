@@ -1,21 +1,22 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import L from "leaflet";
-import { LocateFixed, Map as MapIcon } from "lucide-react";
+import { ExternalLink, LocateFixed, Map as MapIcon, Maximize2, X } from "lucide-react";
 import { pilot } from "../site/data/east-bengaluru.mjs";
 import { minutes, whole } from "./exercise.mjs";
 import { addReferenceLayer, facilityColor, locationOf, populationColors, streetContext, studyBounds } from "./map-data.mjs";
+import { coverZoom, googleMapUrl } from "./map-viewport.mjs";
 
 const tones = { road: "#526c6a", closed: "#f38480", access: "#87edc1", loss: "#ffd18f", outside: "#8aa6a7", drive: "#76e0c7", bus: "#f9c77d", metro: "#bb9cf5", relief: "#a4c6ff" };
 const rail = pilot.services.find(service => service.mode === "metro");
 const careSites = new Set(pilot.clinics.map(clinic => clinic.node));
 const bounds = L.latLngBounds(studyBounds);
-const focusBounds = L.latLngBounds([[12.919, 77.664], [13.012, 77.757]]);
 const mapViews = [["access", "Care access"], ["traffic", "Traffic"], ["population", "Population"], ["facilities", "Mapped care"]];
 const referenceText = {
   population: "WorldPop · 2020 population estimates by grid cell.",
   facilities: "Mapped hospitals and clinics · OpenStreetMap reference.",
   exercise: "OpenStreetMap base · simplified exercise routes and sites."
 };
+const googleEmbed = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15552.922368910591!2d77.6930085!3d12.957091249999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae13b4551d0957%3A0x597894d77e1e4919!2sMarathahalli%2C%20Bengaluru%2C%20Karnataka%20560037!5e0!3m2!1sen!2sin!4v1796221408604!5m2!1sen!2sin";
 
 function element(tag, value, className) {
   const node = document.createElement(tag);
@@ -71,23 +72,52 @@ function addOverlay(group, analysis, layer, shownRoute, sites) {
   }
 }
 
-export function MapPanel({ analysis, layer, setLayer, shownRoute, sites = [] }) {
+function readView(instance) {
+  return instance ? { center: instance.getCenter(), offset: instance.getZoom() - instance.getMinZoom() } : null;
+}
+
+function applyView(instance, view) {
+  const { x, y } = instance.getSize();
+  if (!x || !y) return;
+  const extent = instance.project(bounds.getSouthEast(), 0).subtract(instance.project(bounds.getNorthWest(), 0));
+  const minimum = Math.max(10, coverZoom(x, y, extent.x, extent.y) + .015);
+  instance.setMinZoom(minimum);
+  instance.setView(view?.center ?? bounds.getCenter(), minimum + Math.max(0, view?.offset ?? 0), { animate: false });
+}
+
+function MapSurface({ analysis, layer, setLayer, shownRoute, sites, map, initialView, expand, close, expandButton, headingId,
+  googleMode, toggleGoogle, showEmbed }) {
   const host = useRef(null);
-  const map = useRef(null);
   const overlay = useRef(null);
+  const [googleUrl, setGoogleUrl] = useState(() => googleMapUrl(bounds.getCenter().lat, bounds.getCenter().lng, 13));
   useEffect(() => {
     const instance = L.map(host.current, {
-      preferCanvas: true, scrollWheelZoom: false, zoomSnap: .5, minZoom: 10, maxZoom: 18,
-      attributionControl: false, maxBounds: bounds.pad(.35), maxBoundsViscosity: .8
+      preferCanvas: true, scrollWheelZoom: false, zoomSnap: 0, minZoom: 10, maxZoom: 18,
+      attributionControl: false, maxBounds: bounds, maxBoundsViscosity: 1, zoomAnimation: false, inertia: false
     });
     L.control.attribution({ prefix: false }).addTo(instance);
     streetContext(instance);
-    instance.fitBounds(focusBounds, { padding: [12, 16] });
+    const updateLink = () => {
+      const { lat, lng } = instance.getCenter();
+      setGoogleUrl(googleMapUrl(lat, lng, instance.getZoom()));
+    };
+    instance.on("moveend zoomend", updateLink);
+    applyView(instance, initialView);
     map.current = instance;
     overlay.current = L.layerGroup().addTo(instance);
-    const resize = new ResizeObserver(() => instance.invalidateSize({ pan: false }));
+    const resize = new ResizeObserver(() => {
+      const view = readView(instance);
+      instance.invalidateSize({ pan: false });
+      applyView(instance, view);
+    });
     resize.observe(host.current);
-    return () => { resize.disconnect(); instance.remove(); };
+    return () => {
+      resize.disconnect();
+      instance.off("moveend zoomend", updateLink);
+      instance.stop();
+      instance.remove();
+      map.current = null;
+    };
   }, []);
   useEffect(() => {
     overlay.current.clearLayers();
@@ -102,19 +132,77 @@ export function MapPanel({ analysis, layer, setLayer, shownRoute, sites = [] }) 
       ["1,500–3,499", populationColors[2]], ["3,500 or more", populationColors[3]]],
     facilities: [["Mapped healthcare facility", facilityColor]]
   }[layer];
-  return <section className="panel map-panel" aria-label="East Bengaluru map">
+  return <>
     <div className="panel-heading">
-      <div className="title-with-icon"><MapIcon size={18} /><div><h2>East Bengaluru</h2><p>{referenceText[layer] ?? referenceText.exercise}</p></div></div>
+      <div className="title-with-icon"><MapIcon size={18} /><div><h2 id={headingId}>East Bengaluru</h2>
+        <p>{googleMode ? "Google Maps reference · Marathahalli · online" : referenceText[layer] ?? referenceText.exercise}</p></div></div>
       <div className="map-actions">
-        {setLayer && <select className="map-select" aria-label="Map layer" value={layer} onChange={event => setLayer(event.target.value)}>
+        {setLayer && <select className="map-select" aria-label="Map layer" disabled={googleMode} value={layer} onChange={event => setLayer(event.target.value)}>
           {mapViews.map(([id, label]) => <option value={id} key={id}>{label}</option>)}
         </select>}
-        <button type="button" className="icon-button" aria-label="Reset map view" onClick={() => map.current.fitBounds(focusBounds, { padding: [12, 16] })}><LocateFixed size={16} /></button>
+        <button type="button" className="icon-button" aria-label="Reset map view" title="Reset map view" disabled={googleMode} onClick={() => applyView(map.current, null)}><LocateFixed size={16} /></button>
+        {expand && <button ref={expandButton} type="button" className="icon-button" aria-label="Expand map" title="Expand map" onClick={expand}><Maximize2 size={16} /></button>}
+        {close && <button type="button" className="map-close" onClick={close} autoFocus><X size={16} />Close map</button>}
       </div>
     </div>
-    <div className="map-canvas" ref={host} aria-label="Interactive East Bengaluru street map. Drag to pan or use the zoom controls." />
-    <div className="map-key" aria-label="Map legend">{legend.map(([label, tone]) =>
-      <span key={label}><i style={{ "--swatch": tone }} />{label}</span>)}
+    <div className={"map-frame" + (googleMode ? " google-active" : "")}>
+      <div className="map-canvas" ref={host} inert={googleMode} aria-label="Interactive East Bengaluru street map. Drag to pan or use the zoom controls." />
+      {googleMode && showEmbed && <iframe src={googleEmbed} className="google-iframe"
+        title="Google Maps reference for Marathahalli, Bengaluru" loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />}
     </div>
-  </section>;
+    <div className="map-footer">
+      {googleMode ? <span className="map-key">Google’s public map reference. Exercise layers are available in the exercise map.</span> :
+        <div className="map-key" aria-label="Map legend">{legend.map(([label, tone]) =>
+        <span key={label}><i style={{ "--swatch": tone }} />{label}</span>)}
+      </div>}
+      <div className="map-actions">
+        <button className="text-button" type="button" aria-pressed={googleMode} onClick={toggleGoogle}>
+          {googleMode ? "Back to exercise map" : "Google map reference"}
+        </button>
+        <a className="google-map-link" href={googleUrl} target="_blank" rel="noreferrer" title="Open the exercise map area in a new tab for geographic reference">
+          Open in Google Maps <ExternalLink size={13} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </>;
+}
+
+export function MapPanel({ analysis, layer, setLayer, shownRoute, sites = [] }) {
+  const [expanded, setExpanded] = useState(false);
+  const [googleMode, setGoogleMode] = useState(false);
+  const inlineMap = useRef(null);
+  const largeMap = useRef(null);
+  const dialog = useRef(null);
+  const expandButton = useRef(null);
+  const expandedFrom = useRef(null);
+  const heading = useId();
+  const props = { analysis, layer, setLayer, shownRoute, sites, googleMode, toggleGoogle: () => setGoogleMode(value => !value) };
+
+  useLayoutEffect(() => {
+    if (expanded) dialog.current.showModal();
+  }, [expanded]);
+
+  function close() {
+    const view = readView(largeMap.current);
+    if (view) applyView(inlineMap.current, view);
+    dialog.current.close();
+    setExpanded(false);
+    expandButton.current?.focus();
+  }
+
+  return <>
+    <section className="panel map-panel" aria-label="East Bengaluru map">
+      <MapSurface {...props} map={inlineMap} showEmbed={!expanded} expandButton={expandButton} expand={() => {
+        expandedFrom.current = readView(inlineMap.current);
+        setExpanded(true);
+      }} />
+    </section>
+    {expanded && <dialog className="map-dialog panel map-panel" ref={dialog} aria-labelledby={heading} onCancel={event => {
+      event.preventDefault();
+      close();
+    }}>
+      <MapSurface {...props} map={largeMap} showEmbed initialView={expandedFrom.current} headingId={heading} close={close} />
+    </dialog>}
+  </>;
 }

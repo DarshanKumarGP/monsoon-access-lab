@@ -26,6 +26,11 @@ The split deployment succeeded. A browser refresh then combined the newer HTML w
 - Tested the React navigation, closure and transit changes, one-team relief planning, dispatch simulation, and review invalidation in the browser before committing the first iteration. [React workspace commit](https://github.com/DarshanKumarGP/monsoon-access-lab/commit/4209303) · [GitHub Actions](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/46877600841)
 - Acquired a bounded OpenFreeMap snapshot and a WorldPop raster, produced separate licensed layers, and added a care-site outage test across coverage, deployment, and the brief. [Data provenance](SOURCES.md) · [Preparation script](scripts/prepare_layers.py)
 
+## Map and care comparison iteration
+
+- Audited the reported matching values against the routing model. The default Bellandur estimate rises from 19.093 to 19.268 minutes while the old whole-minute display showed 20 for both. Tested improved precision, unchanged routes, and lost access. [Regression checks](test/exercise.test.mjs)
+- Reframed the map to cover the container and tested layer and camera continuity, immediate close after zoom, Escape, and focus return in the browser. Verified the optional Google embed showed Google map data. [Viewport checks](test/map-viewport.test.mjs)
+
 ## Model and reasoning evidence
 
 The initial research and implementation were performed in the Codex desktop session. Record the model and reasoning-effort label visible in the owner's session alongside any independently verified follow-up settings. This entry does not infer a model, invent an effort setting, or claim an unobserved model switch.

@@ -1,6 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { initialScenario, makeBrief, reliefChoices, scenarioAnalysis, travelChoices } from "../src/exercise.mjs";
+import { careMinutes, compareCareTimes, initialScenario, makeBrief, reliefChoices, scenarioAnalysis, travelChoices } from "../src/exercise.mjs";
+
+test("rounded care estimates distinguish equal routes from small disruptions", () => {
+  const analysis = scenarioAnalysis(initialScenario());
+  const find = id => analysis.communities.find(community => community.id === id);
+  const bellandur = find("bell");
+  assert.equal(careMinutes(bellandur.baseline), "19.1 min");
+  assert.equal(careMinutes(bellandur.minutes), "19.3 min");
+  assert.equal(compareCareTimes(bellandur.baseline, bellandur.minutes).label, "+0.2 min");
+  const itpl = find("itpl");
+  assert.equal(careMinutes(itpl.baseline), careMinutes(itpl.minutes));
+  assert.equal(compareCareTimes(itpl.baseline, itpl.minutes).label, "+<0.1 min");
+  assert.equal(compareCareTimes(0, 0).label, "Unchanged");
+  assert.equal(compareCareTimes(7, Infinity).label, "Access lost");
+  assert.equal(compareCareTimes(Infinity, 7).label, "Access restored");
+  assert.equal(compareCareTimes(Infinity, Infinity).label, "No route in either case");
+});
 
 test("overview, travel, and brief use the same edited exercise", () => {
   const settings = { ...initialScenario(), closed: ["mara-kund", "kad-mun"], shift: 30 };
