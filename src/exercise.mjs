@@ -10,18 +10,20 @@ const normal = analyzeScenario(pilot, []);
 const heavyLinks = traffic => traffic.roads.filter(road => !road.closed && road.ratio >= .85);
 
 export function initialScenario() {
-  return { preset: "monsoon", closed: [...pilot.scenarios[1].closed], shift: 0, threshold: 15 };
+  return { preset: "monsoon", closed: [...pilot.scenarios[1].closed], unavailableCare: [], shift: 0, threshold: 15 };
 }
 
 export function scenarioName(settings) {
   const preset = pilot.scenarios.find(item => item.id === settings.preset);
-  return settings.closed.length === preset.closed.length && preset.closed.every(id => settings.closed.includes(id))
+  return settings.unavailableCare.length === 0 &&
+    settings.closed.length === preset.closed.length && preset.closed.every(id => settings.closed.includes(id))
     ? preset.name : preset.name + " · edited";
 }
 
 export function scenarioAnalysis(settings) {
   const { closed, shift, threshold } = settings;
-  const disruption = analyzeScenario(pilot, closed, shift);
+  const unavailableCare = new Set(settings.unavailableCare);
+  const disruption = { ...analyzeScenario(pilot, closed, shift), unavailableCare };
   const baseCoverage = accessCoverage(pilot, normal, threshold);
   const coverage = accessCoverage(pilot, disruption, threshold);
   const baseline = new Map(baseCoverage.rows.map(row => [row.id, row]));
@@ -30,7 +32,7 @@ export function scenarioAnalysis(settings) {
     return { ...row, baseline: previous.minutes, lost: previous.covered && !row.covered };
   });
   const alternate = pilot.scenarios.find(item => item.id === (settings.preset === "severe" ? "monsoon" : "severe"));
-  const alternateModel = analyzeScenario(pilot, alternate.closed, shift);
+  const alternateModel = { ...analyzeScenario(pilot, alternate.closed, shift), unavailableCare };
   return {
     disruption, name: scenarioName(settings), baseCoverage, coverage, communities,
     lost: communities.filter(place => place.lost).reduce((sum, place) => sum + place.residents, 0),
@@ -69,6 +71,8 @@ export function makeBrief({ settings, analysis, travel, journey, plan, audience,
     "MONSOON ACCESS LAB / PLANNING EXERCISE", "",
     "Status: " + status, "Prepared for: " + audience, "Scenario: " + analysis.name, "",
     "Road closures: " + (namedClosures(settings.closed).join(", ") || "None"),
+    "Care sites out of service in this exercise: " + (pilot.clinics.filter(site =>
+      settings.unavailableCare.includes(site.node)).map(site => site.name).join(", ") || "None"),
     "Care access: " + whole.format(analysis.lost) + " modeled residents newly outside " + settings.threshold + " minutes.",
     "Trip from " + places.get(journey.from) + " to " + places.get(journey.to) + ": " +
       (alternative ? alternative.label + " · " + minutes(alternative.path.minutes) : "No modeled route"), "",

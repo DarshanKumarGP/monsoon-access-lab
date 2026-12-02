@@ -202,7 +202,8 @@ function timeFromSites(network, graph, sites) {
 }
 
 export function accessCoverage(network, scenario, threshold, sites = []) {
-  const times = timeFromSites(network, scenario.graph, [...network.clinics.map(clinic => clinic.node), ...sites]);
+  const activeClinics = network.clinics.filter(clinic => !scenario.unavailableCare?.has(clinic.node));
+  const times = timeFromSites(network, scenario.graph, [...activeClinics.map(clinic => clinic.node), ...sites]);
   const rows = network.nodes.map(node => ({
     ...node, minutes: times.get(node.id), covered: times.get(node.id) <= threshold
   }));

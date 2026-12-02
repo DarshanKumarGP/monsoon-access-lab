@@ -18,14 +18,14 @@ Open the local URL printed by Vite. Run `npm run build` to produce the static si
 
 ## Demonstration
 
-1. In **Overview**, choose Monsoon disruption. Change a road closure and compare normal and disrupted travel times. At the default 15-minute target, the unedited scenario moves 6,300 modeled residents outside the target.
+1. In **Overview**, choose Monsoon disruption. Change a road closure or take an exercise care site out of service. At the default 15-minute target, the unedited scenario moves 6,300 modeled residents outside the target. In the map layer menu, open **Population** or **Mapped care** to inspect sourced reference data.
 2. In **Travel**, compare the Marathahalli to ITPL road, bus and metro options. Select a trip to see its modeled path, then use the transit uptake slider to compare congestion.
 3. In **Relief**, compare the recommended plan with its alternative. Switch to one team to see what changes.
 4. In **Brief**, choose the intended review team, mark the brief reviewed, simulate dispatch if a site is reachable, and download the brief. Changing the scenario, trip, plan or review team returns it to draft.
 
 ## Model and data
 
-The included scenario is a schematic exercise inspired by East Bengaluru. The places orient the exercise. The topology, closure sets, travel times, road capacities, population, transit services, clinics, and candidate relief sites are illustrative.
+The map includes a dated OpenStreetMap street and water extract, community-mapped healthcare facilities, and the WorldPop 2020 population grid. The planning engine still uses simplified exercise links, assumed travel times, demand, capacities, facilities, populations, and transit schedules. The reference layers give geographic context alongside the model. The clinic controls affect both relief comparison scenarios.
 
 The road model assigns a fixed set of trip volumes to shortest-time paths and recomputes link travel times over 12 rounds. A link is marked heavily loaded at 85% of its assumed capacity. Bus ride times include road delays and a one-minute stop allowance per segment. Metro rail times are fixed, and closures can still affect station access walks. Each transit option boards one service and adds half its modeled headway.
 

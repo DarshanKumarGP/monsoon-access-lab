@@ -19,6 +19,13 @@ The tagged test and release workflow published the standalone file for [v0.1.0](
 
 The split deployment succeeded. A browser refresh then combined the newer HTML with earlier cached scripts. The build now gives linked assets and module imports a shared content fingerprint so they refresh together. [Split deployment run](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/46871314475)
 
+## Interface and geographic data iteration
+
+- The user's screenshot showed a local HTML launch with an uninitialized module script. The React upgrade leaves a launch page at that path and builds a self-contained offline artifact.
+- Compared FEMA RAPT's layer presentation, Conveyal's scenario baseline, and GOV.UK's task journey patterns. Applied them to four routes carrying one shared scenario. [Interface plan](PLAN.md#interface-and-data-iterations)
+- Tested the React navigation, closure and transit changes, one-team relief planning, dispatch simulation, and review invalidation in the browser before committing the first iteration. [React workspace commit](https://github.com/DarshanKumarGP/monsoon-access-lab/commit/4209303) · [GitHub Actions](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/46877600841)
+- Acquired a bounded OpenFreeMap snapshot and a WorldPop raster, produced separate licensed layers, and added a care-site outage test across coverage, deployment, and the brief. [Data provenance](SOURCES.md) · [Preparation script](scripts/prepare_layers.py)
+
 ## Model and reasoning evidence
 
 The initial research and implementation were performed in the Codex desktop session. Record the model and reasoning-effort label visible in the owner's session alongside any independently verified follow-up settings. This entry does not infer a model, invent an effort setting, or claim an unobserved model switch.

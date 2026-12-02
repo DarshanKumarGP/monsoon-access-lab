@@ -59,6 +59,16 @@ function ScenarioPanel({ settings, updateSettings }) {
         <div className="check-list more-list">{pilot.roads.filter(road => !primaryRoads.has(road.id)).map(roadCheckbox)}</div>
       </details>
     </fieldset>
+    <fieldset>
+      <legend>Care sites out of service</legend>
+      <div className="check-list">{pilot.clinics.map(site => <label key={site.node} className="check-row">
+        <input type="checkbox" checked={settings.unavailableCare.includes(site.node)} onChange={() => updateSettings(previous => ({
+          ...previous, unavailableCare: previous.unavailableCare.includes(site.node)
+            ? previous.unavailableCare.filter(id => id !== site.node) : [...previous.unavailableCare, site.node]
+        }))} />
+        <span>{site.name}</span>
+      </label>)}</div>
+    </fieldset>
     <Range id="threshold" label="Time to reach care" value={settings.threshold} min={10} max={60} step={5} unit=" min"
       onChange={threshold => updateSettings(previous => ({ ...previous, threshold }))} />
   </section>;
@@ -151,7 +161,7 @@ export function ReliefPage({ title, analysis, budget, changeBudget, plans, plan,
         <div className="panel-heading tight title-with-icon"><HeartPulse size={18} /><h2>Compare relief plans</h2></div>
         <label htmlFor="budget">Available teams</label>
         <select id="budget" value={budget} onChange={event => changeBudget(+event.target.value)}><option value="1">1 team</option><option value="2">2 teams</option></select>
-        <p className="muted">Plans favor reaching more people in the worst scenario tested.</p>
+        <p className="muted">Plans favor reaching more people in the worst scenario tested. Both scenarios use the selected care-site outages.</p>
         <div className="relief-list" aria-live="polite">{plans.map((option, index) => <button type="button" key={option.sites.join(",")} className="relief-choice"
           aria-pressed={planIndex === index} onClick={() => selectPlan(index)}>
           <span>{index === 0 ? "Recommended plan" : "Alternative plan"}</span>

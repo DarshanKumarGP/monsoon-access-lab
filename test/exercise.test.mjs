@@ -23,3 +23,20 @@ test("the trip chooser treats matching stops as a form state instead of a route"
   assert.equal(choices.preference, null);
   assert.ok(choices.routes.every(route => route.path === null));
 });
+
+test("care-site outages affect regional coverage, relief comparisons, and the exported brief", () => {
+  const normalExercise = initialScenario();
+  const before = scenarioAnalysis(normalExercise);
+  const settings = { ...normalExercise, unavailableCare: ["mah", "white"] };
+  const analysis = scenarioAnalysis(settings);
+  assert.ok(before.coverage.covered > 0);
+  assert.equal(analysis.coverage.covered, 0);
+  assert.equal(analysis.baseCoverage.covered, before.baseCoverage.covered);
+  assert.ok(analysis.incidents.every(incident => incident.model.unavailableCare.size === 2));
+  const [plan] = reliefChoices(analysis, settings.threshold, 2);
+  assert.ok(plan.results.every(result => result.restored === result.covered && result.restored > 0));
+  const journey = { from: "mara", to: "itpl" };
+  const travel = travelChoices(analysis, journey.from, journey.to);
+  const brief = makeBrief({ settings, analysis, travel, journey, plan, audience: "Municipal coordination", status: "Draft" });
+  assert.match(brief, /Care sites out of service.*Mahadevapura.*Whitefield/);
+});

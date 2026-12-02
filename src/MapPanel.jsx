@@ -3,12 +3,19 @@ import L from "leaflet";
 import { LocateFixed, Map as MapIcon } from "lucide-react";
 import { pilot } from "../site/data/east-bengaluru.mjs";
 import { minutes, whole } from "./exercise.mjs";
-import { locationOf, streetContext } from "./map-data.mjs";
+import { addReferenceLayer, facilityColor, locationOf, populationColors, streetContext, studyBounds } from "./map-data.mjs";
 
 const tones = { road: "#526c6a", closed: "#f38480", access: "#87edc1", loss: "#ffd18f", outside: "#8aa6a7", drive: "#76e0c7", bus: "#f9c77d", metro: "#bb9cf5", relief: "#a4c6ff" };
 const rail = pilot.services.find(service => service.mode === "metro");
 const careSites = new Set(pilot.clinics.map(clinic => clinic.node));
-const bounds = L.latLngBounds([[12.906, 77.646], [13.025, 77.782]]);
+const bounds = L.latLngBounds(studyBounds);
+const focusBounds = L.latLngBounds([[12.919, 77.664], [13.012, 77.757]]);
+const mapViews = [["access", "Care access"], ["traffic", "Traffic"], ["population", "Population"], ["facilities", "Mapped care"]];
+const referenceText = {
+  population: "WorldPop · 2020 population estimates by grid cell.",
+  facilities: "Mapped hospitals and clinics · OpenStreetMap reference.",
+  exercise: "OpenStreetMap base · simplified exercise routes and sites."
+};
 
 function element(tag, value, className) {
   const node = document.createElement(tag);
@@ -18,6 +25,10 @@ function element(tag, value, className) {
 }
 
 function addOverlay(group, analysis, layer, shownRoute, sites) {
+  if (layer === "population" || layer === "facilities") {
+    addReferenceLayer(group, layer);
+    return;
+  }
   const line = (ids, options) => L.polyline(ids.map(locationOf), options).addTo(group);
   for (const road of analysis.disruption.roads) {
     const heavy = layer === "traffic" && road.ratio >= .85;
@@ -40,17 +51,19 @@ function addOverlay(group, analysis, layer, shownRoute, sites) {
 
   for (const place of analysis.communities) {
     const clinic = careSites.has(place.id);
+    const closed = analysis.disruption.unavailableCare.has(place.id);
     const relief = sites.includes(place.id);
-    const tone = relief ? tones.relief : clinic || place.covered ? tones.access : place.lost ? tones.loss : tones.outside;
-    const pin = element("span", clinic ? "+" : relief ? "•" : "", "place-pin");
+    const tone = closed ? tones.closed : relief ? tones.relief : clinic || place.covered ? tones.access : place.lost ? tones.loss : tones.outside;
+    const pin = element("span", closed ? "×" : clinic ? "+" : relief ? "•" : "", "place-pin");
     pin.style.setProperty("--pin", tone);
     const marker = L.marker(locationOf(place.id), {
       icon: L.divIcon({ html: pin, className: "place-icon", iconSize: [19, 19], iconAnchor: [9, 9] }),
-      alt: place.name, title: place.name
+      alt: place.name, title: place.name + (closed ? " · exercise care site out of service" : "")
     }).addTo(group);
     const popup = document.createElement("div");
     popup.append(element("strong", place.name), element("p", whole.format(place.residents) + " modeled residents"),
       element("p", "Modeled access to care: " + minutes(place.minutes)));
+    if (closed) popup.append(element("p", "Care site out of service in this exercise."));
     marker.bindPopup(popup);
     if (["krp", "white", "mara", "bell", "var", "itpl"].includes(place.id)) {
       marker.bindTooltip(element("span", place.name), { permanent: true, direction: "top", className: "place-label", offset: [0, -9] });
@@ -65,11 +78,11 @@ export function MapPanel({ analysis, layer, setLayer, shownRoute, sites = [] }) 
   useEffect(() => {
     const instance = L.map(host.current, {
       preferCanvas: true, scrollWheelZoom: false, zoomSnap: .5, minZoom: 10, maxZoom: 18,
-      attributionControl: false
+      attributionControl: false, maxBounds: bounds.pad(.35), maxBoundsViscosity: .8
     });
     L.control.attribution({ prefix: false }).addTo(instance);
     streetContext(instance);
-    instance.fitBounds(bounds, { padding: [14, 20] });
+    instance.fitBounds(focusBounds, { padding: [12, 16] });
     map.current = instance;
     overlay.current = L.layerGroup().addTo(instance);
     const resize = new ResizeObserver(() => instance.invalidateSize({ pan: false }));
@@ -80,21 +93,26 @@ export function MapPanel({ analysis, layer, setLayer, shownRoute, sites = [] }) 
     overlay.current.clearLayers();
     addOverlay(overlay.current, analysis, layer, shownRoute, sites);
   }, [analysis, layer, shownRoute, sites]);
-  const legend = layer === "traffic"
-    ? [["Closed road", tones.closed], ["Heavy modeled traffic", tones.loss]]
-    : [["Care access lost", tones.loss], ["Care site", tones.access], ["Closed road", tones.closed], ...(sites.length ? [["Relief site", tones.relief]] : [])];
+  const legend = {
+    traffic: [["Closed road", tones.closed], ["Heavy modeled traffic", tones.loss]],
+    access: [["Care access lost", tones.loss], ["Exercise care site", tones.access], ["Closed road", tones.closed],
+      ...(analysis.disruption.unavailableCare.size ? [["Care site out of service", tones.closed]] : []),
+      ...(sites.length ? [["Exercise relief site", tones.relief]] : [])],
+    population: [["Under 500", populationColors[0]], ["500–1,499", populationColors[1]],
+      ["1,500–3,499", populationColors[2]], ["3,500 or more", populationColors[3]]],
+    facilities: [["Mapped healthcare facility", facilityColor]]
+  }[layer];
   return <section className="panel map-panel" aria-label="East Bengaluru map">
     <div className="panel-heading">
-      <div className="title-with-icon"><MapIcon size={18} /><div><h2>East Bengaluru</h2><p>Drag to pan. Use + or − to zoom.</p></div></div>
+      <div className="title-with-icon"><MapIcon size={18} /><div><h2>East Bengaluru</h2><p>{referenceText[layer] ?? referenceText.exercise}</p></div></div>
       <div className="map-actions">
-        {setLayer && <div className="segmented" aria-label="Map view">
-          <button type="button" aria-pressed={layer === "access"} onClick={() => setLayer("access")}>Access</button>
-          <button type="button" aria-pressed={layer === "traffic"} onClick={() => setLayer("traffic")}>Traffic</button>
-        </div>}
-        <button type="button" className="icon-button" aria-label="Reset map view" onClick={() => map.current.fitBounds(bounds, { padding: [14, 20] })}><LocateFixed size={16} /></button>
+        {setLayer && <select className="map-select" aria-label="Map layer" value={layer} onChange={event => setLayer(event.target.value)}>
+          {mapViews.map(([id, label]) => <option value={id} key={id}>{label}</option>)}
+        </select>}
+        <button type="button" className="icon-button" aria-label="Reset map view" onClick={() => map.current.fitBounds(focusBounds, { padding: [12, 16] })}><LocateFixed size={16} /></button>
       </div>
     </div>
-    <div className="map-canvas" ref={host} aria-label="Interactive map with modeled road and care overlays" />
+    <div className="map-canvas" ref={host} aria-label="Interactive East Bengaluru street map. Drag to pan or use the zoom controls." />
     <div className="map-key" aria-label="Map legend">{legend.map(([label, tone]) =>
       <span key={label}><i style={{ "--swatch": tone }} />{label}</span>)}
     </div>
