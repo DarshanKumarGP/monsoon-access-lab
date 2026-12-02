@@ -1,5 +1,5 @@
 import { pilot } from "../site/data/east-bengaluru.mjs";
-import { accessCoverage, analyzeScenario, extractPath, rankReliefPlans, shortestPaths, transitOption, validateNetwork } from "../site/model.mjs";
+import { accessCoverage, analyzeScenario, extractPath, rankReliefPlans, roadGraph, shortestPaths, transitOption, validateNetwork } from "../site/model.mjs";
 
 validateNetwork(pilot);
 export const places = new Map(pilot.nodes.map(place => [place.id, place.name]));
@@ -58,16 +58,19 @@ export function scenarioAnalysis(settings) {
 export function travelChoices(analysis, from, to) {
   const { graph, closed, times } = analysis.disruption;
   const road = from === to ? null : extractPath(shortestPaths(graph, from), to);
+  const walk = from === to ? null : extractPath(shortestPaths(roadGraph(pilot, closed, "walk"), from), to);
   const bus = from === to ? null : transitOption(pilot, closed, times, from, to, "bus");
   const metro = from === to ? null : transitOption(pilot, closed, times, from, to, "metro");
   const routes = [
     { id: "drive", label: "Road", path: road && { ...road, mode: "drive" } },
     { id: "bus", label: "Bus", path: bus },
-    { id: "metro", label: "Metro", path: metro }
+    { id: "metro", label: "Metro", path: metro },
+    { id: "walk", label: "Walk", path: walk && { ...walk, mode: "walk" } }
   ];
-  const orderedTransit = routes.slice(1).filter(route => route.path).sort((a, b) => a.path.minutes - b.path.minutes);
+  const orderedTransit = routes.slice(1, 3).filter(route => route.path).sort((a, b) => a.path.minutes - b.path.minutes);
   const transit = orderedTransit[0];
-  const preference = transit && (!road || transit.path.minutes <= road.minutes + 2) ? transit : road ? routes[0] : null;
+  const motorized = transit && (!road || transit.path.minutes <= road.minutes + 2) ? transit : road ? routes[0] : null;
+  const preference = walk && (!motorized || walk.minutes <= motorized.path.minutes) ? routes[3] : motorized;
   return { routes, preference };
 }
 

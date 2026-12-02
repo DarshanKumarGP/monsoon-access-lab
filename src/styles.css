@@ -53,6 +53,7 @@ h1:focus { outline: none; }
 .stat-icon.mint, .mode-icon.drive { color: var(--mint); background: #203d34; }
 .stat-icon.amber, .mode-icon.bus { color: var(--amber); background: #422f27; }
 .stat-icon.blue, .mode-icon.metro { color: var(--blue); background: #26384e; }
+.mode-icon.walk { color: #9aeafb; background: #203840; }
 .stat p { color: var(--muted); font-size: .88rem; }
 .stat strong { display: block; margin: .13rem 0 .12rem; font-size: clamp(1.48rem, 2.5vw, 2.25rem); font-weight: 720; font-variant-numeric: tabular-nums; letter-spacing: -.047em; }
 .stat small { display: block; color: var(--muted); font-size: .8rem; line-height: 1.35; }
@@ -82,10 +83,11 @@ h2 { font-size: 1.05rem; font-weight: 695; letter-spacing: -.02em; }
 .map-canvas .leaflet-control-attribution { color: #c5d6d5; background: #112024ed; font-size: 11px; }
 .map-canvas .leaflet-control-attribution a { color: var(--mint); }
 .map-canvas .leaflet-tooltip { background: #14252a; color: var(--text); border: 1px solid #527170; box-shadow: 0 1px 4px #0b1718; }
-.map-canvas .leaflet-tooltip.place-label { font-size: .78rem; font-weight: 630; }
+.map-canvas .place-label { position: absolute; left: 9px; top: 9px; padding: .18rem .28rem; font-size: .67rem; font-weight: 680; line-height: 1.15; color: var(--text); background: #13272ee8; border: 1px solid #52717080; border-radius: .25rem; white-space: nowrap; pointer-events: none; }
+.map-canvas .place-label-line { position: absolute; left: 9px; top: 9px; height: 1px; background: #93b8b3; transform-origin: left center; pointer-events: none; }
 .map-canvas .leaflet-tooltip-top::before { border-top-color: #527170; }
 .map-canvas .leaflet-popup-content p { margin: .28rem 0; }
-.place-pin { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--pin); color: #132e2a; border: 2px solid #172e33; box-shadow: 0 0 0 3px color-mix(in srgb, var(--pin) 28%, transparent); font-weight: 800; line-height: 1; font-size: 14px; }
+.place-pin { position: relative; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--pin); color: #132e2a; border: 2px solid #172e33; box-shadow: 0 0 0 3px color-mix(in srgb, var(--pin) 28%, transparent); font-weight: 800; line-height: 1; font-size: 14px; }
 .map-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .42rem .85rem; padding: .62rem .85rem; border-top: 1px solid var(--line); }
 .map-key { display: flex; flex-wrap: wrap; gap: .42rem .85rem; color: var(--muted); font-size: .81rem; }
 .google-map-link { color: var(--mint); font-size: .84rem; display: inline-flex; align-items: center; gap: .3rem; text-underline-offset: .17rem; }
@@ -97,6 +99,10 @@ h2 { font-size: 1.05rem; font-weight: 695; letter-spacing: -.02em; }
 body:has(.map-dialog[open]) { overflow: hidden; }
 .map-key span { display: inline-flex; align-items: center; gap: .3rem; }
 .map-key i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--swatch); }
+.map-route-switch { display: flex; flex-wrap: wrap; gap: .38rem; align-items: center; padding: 0 .85rem .65rem; }
+.map-route-switch button { padding: .37rem .55rem; background: var(--field); border: 1px solid var(--line); border-radius: .35rem; color: var(--muted); font-size: .82rem; }
+.map-route-switch button[aria-pressed=true] { color: var(--blue); background: #22384f; border-color: #6086ba; }
+.map-route-switch span { font-size: .82rem; color: var(--muted); }
 label, legend { color: #d8e5e5; font-size: .88rem; font-weight: 645; }
 label { display: block; margin-bottom: .38rem; }
 select { color: var(--text); width: 100%; min-height: 2.55rem; border: 1px solid #43585e; background: var(--field); padding: .43rem 1.7rem .43rem .55rem; border-radius: .48rem; font-size: .92rem; }
@@ -178,7 +184,7 @@ tbody th { font-weight: 600; }
 @media (max-width: 650px) {
   .map-workspace, .brief-grid { grid-template-columns: minmax(0, 1fr); }
   .map-panel { min-height: 386px; }
-  .map-canvas { min-height: 300px; }
+  .map-canvas { min-height: 355px; }
   .map-panel .panel-heading { flex-wrap: wrap; }
   .scenario-controls { grid-row: 1; }
   .page-heading { align-items: start; flex-direction: column; }

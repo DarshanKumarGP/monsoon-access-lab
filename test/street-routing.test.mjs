@@ -39,3 +39,10 @@ test("the pilot preserves unchanged and disconnected routes as distinct outcomes
   assert.deepEqual(open.closed, []);
   assert.equal(streetPilotTrip(data, closureOptions[2].id).disruption, null);
 });
+
+test("changing the street origin recalculates the route on the same extract", () => {
+  const trip = streetPilotTrip(data, 0, "varthur", "cross");
+  assert.deepEqual(trip.endpointNames, ["Varthur Road", "1st Cross Road"]);
+  assert.equal(trip.normal.minutes.toFixed(1), "2.8");
+  assert.equal(streetPilotTrip(data, 0, "cross", "cross").normal, null);
+});

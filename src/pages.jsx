@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Activity, BusFront, CarFront, CircleCheck, Clock3, CloudRain, Download, FileText, GitCompareArrows, HeartPulse, Layers3, Radio, Route, ShieldCheck, TrainFront, TriangleAlert } from "lucide-react";
+import { Activity, BusFront, CarFront, CircleCheck, Clock3, CloudRain, Download, FileText, Footprints, GitCompareArrows, HeartPulse, Layers3, Radio, Route, ShieldCheck, TrainFront, TriangleAlert } from "lucide-react";
 import { pilot } from "../site/data/east-bengaluru.mjs";
 import { MapPanel } from "./MapPanel.jsx";
 import { StreetPilot } from "./StreetPilot.jsx";
@@ -8,7 +8,7 @@ import { careMinutes, compareCareTimes, initialScenario, makeBrief, minutes, pla
 
 const number = value => whole.format(value);
 const primaryRoads = new Set(pilot.scenarios.at(-1).closed);
-const modeIcons = { drive: CarFront, bus: BusFront, metro: TrainFront };
+const modeIcons = { drive: CarFront, bus: BusFront, metro: TrainFront, walk: Footprints };
 const audiences = ["Municipal incident coordination", "Transit operations", "Community relief organization"];
 
 function PageHeading({ title, copy, analysis, overview }) {
@@ -137,7 +137,7 @@ export function TravelPage({ title, analysis, settings, updateSettings, journey,
           travel.preference ? travel.preference.label + " is the suggested option in this exercise." : "The model found no route for this trip."}</p>
         <div className="route-list">{travel.routes.map(({ id, label, path }) => {
           const Icon = modeIcons[id];
-          const info = path && (id === "drive" ? path.nodes.map(place => places.get(place)).join(" · ") :
+          const info = path && (id === "drive" || id === "walk" ? path.nodes.map(place => places.get(place)).join(" · ") :
             path.service + " · " + minutes(path.access.minutes + path.egress.minutes) + " walking · " + minutes(path.wait) + " wait");
           return <button type="button" className="route-choice" key={id} disabled={!path} aria-pressed={active?.id === id} onClick={() => setMode(id)}>
             <span className={"mode-icon " + id}><Icon size={18} /></span>
@@ -145,6 +145,7 @@ export function TravelPage({ title, analysis, settings, updateSettings, journey,
             <b>{path ? minutes(path.minutes) : "—"}</b>
           </button>;
         })}</div>
+        <p className="muted">Road is a shared estimate for cars, cabs, autos and motorbikes. Walk uses open links in the exercise network.</p>
         <Range id="shift" label="Eligible trips switching to transit" value={settings.shift} min={0} max={60} step={5} unit="%"
           onChange={shift => updateSettings(previous => ({ ...previous, shift }))} />
       </section>

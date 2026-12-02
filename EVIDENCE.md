@@ -43,6 +43,12 @@ The split deployment succeeded. A browser refresh then combined the newer HTML w
 - Kept the boarding suspension local to this pilot because the timetable alone gives no verified way to infer bus detours from the exercise's modeled road links. The arrival calculation accounts for service days, exceptions, boarding feasibility and station access. [Model](src/timetable.mjs) · [Tests](test/timetable.test.mjs)
 - The first browser pass showed that edits to date and time controls could leave the result stale. Switched to handling the native input event and verified keyboard suspension, changed service dates, a late departure with no results, invalid input, narrow-screen layout and the link back to Travel before committing.
 
+## Map and walking iteration
+
+- Traced the clipped markers to the old cover-based minimum zoom. Shared map views now fit their points with padding, allow zooming out, and position community labels around each other. [Map labels](src/map-labels.mjs)
+- Reused shortest-path routing with pedestrian weights and the active closures. Retained the existing road estimate for motor vehicle trips. Tested the Marathahalli to Kadubeesanahalli walk and its detour with the direct link closed. [Walking tests](test/exercise.test.mjs)
+- Compared normal and disrupted street routes separately, with editable endpoints inside the sourced pilot. Checked map names, expansion, zoom, active route, and endpoint changes in the browser. [Street routing tests](test/street-routing.test.mjs)
+
 ## Model and reasoning evidence
 
 The initial research and implementation were performed in the Codex desktop session. Record the model and reasoning-effort label visible in the owner's session alongside any independently verified follow-up settings. This entry does not infer a model, invent an effort setting, or claim an unobserved model switch.

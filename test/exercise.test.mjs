@@ -40,6 +40,18 @@ test("the trip chooser treats matching stops as a form state instead of a route"
   assert.ok(choices.routes.every(route => route.path === null));
 });
 
+test("walking follows the shortest open pedestrian links and shows unavailable trips", () => {
+  const settings = initialScenario();
+  const walk = closed => travelChoices(scenarioAnalysis({ ...settings, closed }), "mara", "kad")
+    .routes.find(route => route.id === "walk").path;
+  assert.equal(walk([]).minutes, 15);
+  const detour = walk(["mara-kad"]);
+  assert.equal(detour.minutes, 29);
+  assert.deepEqual(detour.nodes, ["mara", "mun", "kad"]);
+  assert.ok(detour.steps.every(step => step.road !== "mara-kad"));
+  assert.equal(walk(["mara-kad", "outer-mara", "mara-kund", "mara-mun", "hal-mara"]), null);
+});
+
 test("care-site outages affect regional coverage, relief comparisons, and the exported brief", () => {
   const normalExercise = initialScenario();
   const before = scenarioAnalysis(normalExercise);

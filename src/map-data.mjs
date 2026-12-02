@@ -53,9 +53,12 @@ export function addReferenceLayer(group, kind) {
   }
   if (kind === "facilities") {
     for (const [lat, lon, name, type] of streets.care) {
+      const label = document.createElement("span");
+      label.textContent = name;
       L.circleMarker([lat, lon], { radius: type === "hospital" ? 4.3 : 3,
         color: facilityColor, weight: .9, fillOpacity: .55
-      }).bindPopup(tooltip(name, "Mapped as " + (type === "doctors" ? "a doctor's office" : "a " + type) + " in OpenStreetMap. Current service and hours are unverified.")).addTo(group);
+      }).bindTooltip(label)
+        .bindPopup(tooltip(name, "Mapped as " + (type === "doctors" ? "a doctor's office" : "a " + type) + " in OpenStreetMap. Current service and hours are unverified.")).addTo(group);
     }
   }
 }

@@ -23,7 +23,7 @@ Workshop attendance was 29 November 2026. The one-calendar-month submission date
 ## User workflow and acceptance criteria
 
 1. Pick a scenario, then change closures. The network, trip options, coverage estimates, relief results, and drafts use the same inputs.
-2. Select an origin and destination. Compare modeled road, bus and metro trips including access walks and waits. Show unavailable modes. Exclude closed roads from every relevant calculation.
+2. Select an origin and destination. Compare modeled road, walking, bus and metro trips including access walks and waits. Show unavailable modes. Exclude closed roads from every relevant calculation.
 3. Compare typical and scenario access to care sites. Show estimated residents outside a configurable travel-time target. Count each group once even when several facilities cover it.
 4. Compare relief candidates under a one- or two-site limit. A candidate must be reachable from the staging depot in the modeled incident. Report average and worst-case continuity across scenarios and show communities covered.
 5. Preview an alert and a dispatch brief with closures, impact, candidate sites and review state. Review the draft locally and export it for use in authorized channels. Each export carries the exercise status and assumptions.
@@ -46,6 +46,7 @@ Workshop attendance was 29 November 2026. The one-calendar-month submission date
 | Map usability and travel audit | Fill the map viewport, add an accessible expanded view, and label actual differences in modeled care times. Provide access to Google Maps without introducing a required billing account or API key. | Check wide and narrow viewports, map state and focus on close, unchanged and sub-minute times, and the no-connection offline case. |
 | Sourced routing pilot | Use a dated OpenStreetMap street extract for a small, directed road-routing exercise. Compare open versus closed connections using mapped street geometry and transparent assumed speeds. | Check topology, one-way streets, detours, disconnected trips and source boundaries. Keep drive times separate from both live navigation and the wider illustrative relief exercise. |
 | Scheduled transit pilot | Verify the source and terms for static BMTC and Namma Metro timetable extracts. Use one shared origin and destination, a selectable service date and time, and a simulated bus boarding suspension to compare scheduled options. | Check service calendars, late and unavailable departures, both walks, and a separately labeled simulation. Keep the extract reproducible and bundle it for offline use. |
+| Map and walking | Fit the exercise points in inline and expanded maps, label the markers, and compare one street route at a time. Add walking to the main Travel comparison and let users change the street pilot endpoints. | Check names and controls at narrow and wide widths, route switching, matching endpoints, and walking around closed or disconnected links. |
 
 FEMA RAPT uses a map with explicit layers, Conveyal gives scenario comparisons a clear baseline, and GOV.UK's task journeys keep actions discoverable. This interface borrows those interaction principles. Use tabs with direct links and one active scenario, then show the smallest explanation needed for each decision. Leaflet supports panning and zooming with bundled vector features on browsers without WebGL.
 
