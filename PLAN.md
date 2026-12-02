@@ -1,0 +1,45 @@
+# Monsoon Access Lab build plan
+
+## Understand
+
+When monsoon road closures disrupt a city, incident coordinators need to know which trips still work, which communities lose access to essential services, and where a limited relief team could help. The same closures can shift congestion onto alternate roads and break bus services while leaving reachable metro connections intact.
+
+The first release is a tabletop planning tool for coordinators and community organizations. It brings road closures, traffic assumptions, transit options, access to care, and relief staging into one exercise. The first demonstration uses an East Bengaluru-inspired fixture with explicitly modeled inputs. A parallel workstream validates and bundles licensed, dated public geography for an East Bengaluru case study. The workshop date is pending. Day ranges are relative to build kickoff.
+
+## Plan
+
+| Days | Stage | Deliverable and exit check |
+| --- | --- | --- |
+| 1–3 | Understand, Plan | Define a reproducible walkthrough, document source terms and assumptions, and verify a hand-calculated example for each engine. Verify files and redistribution terms before labeling data sourced. |
+| 4–7 | Build | Model closures, road routes and congestion, and closure-aware bus and metro options. Verify closure filtering, headways, connections, and unreachable cases. |
+| 8–10 | Build | Add access comparisons, a relief-site shortlist under a resource limit, and a reviewable alert and dispatch brief from the same scenario state. |
+| 11–13 | Test, Review | Test rerouting, unavailable transit, double-count prevention, unreachable relief sites, and invalid inputs. Review source wording and mobile and keyboard workflows. |
+| 14–16 | Document, Ship | Publish setup instructions, provenance, a quick-start demo, and a public repository with tested commits, a runnable release, and a public Evidence Pack link. |
+| 17–18 | Automate | Run deterministic checks and release packaging in GitHub Actions. Verify the published URL and release artifact from a clean session. |
+| 19–20 | Buffer | Fix acceptance failures and complete the submission handoff. |
+
+## User workflow and acceptance criteria
+
+1. Pick a scenario, then change closures. The network, trip options, coverage estimates, relief results, and drafts use the same inputs.
+2. Select an origin and destination. Compare modeled road, bus and metro trips including access walks and waits. Show unavailable modes. Exclude closed roads from every relevant calculation.
+3. Compare typical and scenario access to care sites. Show estimated residents outside a configurable travel-time target. Count each group once even when several facilities cover it.
+4. Compare relief candidates under a one- or two-site limit. A candidate must be reachable from the staging depot in the modeled incident. Report average and worst-case continuity across scenarios and show communities covered.
+5. Preview an alert and a dispatch brief with closures, impact, candidate sites and review state. Review the draft locally and export it for use in authorized channels. Each export carries the exercise status and assumptions.
+
+## Technical decisions
+
+- Use static HTML, CSS and JavaScript modules with Node's built-in tests. Bundle fixtures and data with the release. Use GitHub Pages and standard public GitHub-hosted runners.
+- Keep routing, traffic, access and candidate comparison independent from the UI. Use weighted shortest paths over a small graph. Model road delays from illustrative demand and capacity. Transit trips combine access walks, modeled waits, and onboard travel.
+- Treat closures as exercise inputs. Real geography, facility locations, and population estimates have independent source dates. Clinic hours and capacity, transit status, and traffic require separate verification before real operations.
+- Transit begins with an illustrative service set. Public timetable data enters the bundle after checking provenance, reuse terms and coverage.
+- Implement review and dispatch as local exercise actions with exportable briefs. Connecting live delivery requires a confirmed organization, verified data, and permission to use its channels.
+- Keep an evidence log from the first tested slice. Link concrete decisions, observed model settings and effort, tests, and GitHub commits. Run applicable checks before every feature commit.
+
+## Risks and recovery
+
+| Risk | Recovery |
+| --- | --- |
+| A feed is unavailable, too large, or unsuitable for reuse | Check inputs separately, derive a small licensed sample, and label any modeled substitutes. Keep the exercise runnable while sources are checked. |
+| Routing scope delays delivery | Ship one corridor and fixed scenarios first. Verify the full workflow before adding more routes or districts. |
+| Layers disagree or imply false precision | Display dates, scope, and assumptions around results. Check scenarios against hand-calculated examples. |
+| GitHub or paid services become a dependency | Provide a standalone release from the same source. Verify public repository and Pages links after owner access is established. |
