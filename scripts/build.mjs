@@ -1,13 +1,21 @@
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { Script } from "node:vm";
 
 const output = new URL("../dist/", import.meta.url);
-await mkdir(output, { recursive: true });
-await cp(new URL("../site/", import.meta.url), output, { recursive: true });
 const source = name => readFile(new URL("../site/" + name, import.meta.url), "utf8");
 const [html, css, ...modules] = await Promise.all([
   "index.html", "styles.css", "data/east-bengaluru.mjs", "model.mjs", "map.mjs", "app.mjs"
 ].map(source));
+const version = createHash("sha256").update(JSON.stringify([html, css, ...modules])).digest("hex").slice(0, 12);
+const stamp = (text, pattern) => text.replace(pattern, (_, path) => path + "?v=" + version + '"');
+await mkdir(output, { recursive: true });
+await cp(new URL("../site/", import.meta.url), output, { recursive: true });
+await Promise.all([
+  writeFile(new URL("index.html", output), stamp(html, /((?:href|src)="\.\/(?:styles\.css|app\.mjs))"/g)),
+  writeFile(new URL("app.mjs", output), stamp(modules.at(-1), /(from "\.\/[^"]+\.mjs)"/g))
+]);
+
 const script = '"use strict";\n' + modules.map(module =>
   module.replace(/^import .*;\r?$/gm, "").replace(/^export /gm, "")
 ).join("\n");

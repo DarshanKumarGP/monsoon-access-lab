@@ -17,6 +17,8 @@
 
 The tagged test and release workflow published the standalone file for [v0.1.0](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/tag/v0.1.0). Its SHA-256 digest matched the local artifact. A subsequent Pages run could not see its newly uploaded artifact, even though GitHub listed it afterward. The workflow now hands the artifact from a completed packaging job to a separate deployment job. [Tagged workflow](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/46870956227) · [Artifact lookup failure](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/46870956304)
 
+The split deployment succeeded. A browser refresh then combined the newer HTML with earlier cached scripts. The build now gives linked assets and module imports a shared content fingerprint so they refresh together. [Split deployment run](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/46871314475)
+
 ## Model and reasoning evidence
 
 The initial research and implementation were performed in the Codex desktop session. Record the model and reasoning-effort label visible in the owner's session alongside any independently verified follow-up settings. This entry does not infer a model, invent an effort setting, or claim an unobserved model switch.
