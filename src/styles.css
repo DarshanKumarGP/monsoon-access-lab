@@ -151,6 +151,9 @@ tbody th { font-weight: 600; }
 .impact-track i.proposed { background: var(--mint); }
 .impact-net { margin: .8rem 0; color: var(--muted); font-size: .86rem; }
 .impact-net strong { color: var(--text); }
+.trip-details { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: .95rem; }
+.trip-affected { display: block; white-space: normal; color: var(--muted); font-size: .8rem; line-height: 1.45; }
+.trip-total { color: var(--mint); font-weight: 680; }
 .timetable-link, .timetable-back { margin-bottom: .95rem; }
 .timetable-back { display: inline-block; color: var(--mint); }
 .timetable-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
@@ -197,7 +200,7 @@ tbody th { font-weight: 600; }
   .map-workspace { grid-template-columns: minmax(0, 1fr) minmax(235px, .62fr); }
 }
 @media (max-width: 650px) {
-  .map-workspace, .brief-grid, .impact-workspace { grid-template-columns: minmax(0, 1fr); }
+  .map-workspace, .brief-grid, .impact-workspace, .trip-details { grid-template-columns: minmax(0, 1fr); }
   .map-panel { min-height: 386px; }
   .map-canvas { min-height: 355px; }
   .map-panel .panel-heading { flex-wrap: wrap; }

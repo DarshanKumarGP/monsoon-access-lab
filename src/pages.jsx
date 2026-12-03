@@ -5,6 +5,7 @@ import { MapPanel } from "./MapPanel.jsx";
 import { StreetPilot } from "./StreetPilot.jsx";
 import { Timetable } from "./Timetable.jsx";
 import { Impact } from "./Impact.jsx";
+import { TripDetails } from "./TripDetails.jsx";
 import { audiences, careMinutes, compareCareTimes, exerciseLimits, initialScenario, makeAlert, makeBrief, minutes, places, whole } from "./exercise.mjs";
 import { maxScenarioFileSize, serializeScenario } from "./scenario-file.mjs";
 
@@ -152,7 +153,7 @@ export function TravelPage({ title, analysis, settings, updateSettings, journey,
           return <button type="button" className="route-choice" key={id} disabled={!path} aria-pressed={active?.id === id} onClick={() => setMode(id)}>
             <span className={"mode-icon " + id}><Icon size={18} /></span>
             <span><strong>{label}</strong><small>{info ?? "Unavailable in this scenario"}</small></span>
-            <b>{path ? minutes(path.minutes) : "—"}</b>
+            <b>{path ? careMinutes(path.minutes) : "—"}</b>
           </button>;
         })}</div>
         <p className="muted">Road is a shared estimate for cars, cabs, autos and motorbikes. Walk uses open links in the exercise network.</p>
@@ -165,6 +166,7 @@ export function TravelPage({ title, analysis, settings, updateSettings, journey,
       <Stat icon={GitCompareArrows} tone="mint" title="Heavy roads after switch" value={number(analysis.heavy.length)} help="At least 85% modeled capacity" />
       <Stat icon={TrainFront} tone="blue" title="Modeled trips moved to transit" value={number(analysis.disruption.diverted)} help="Assumes enough transit capacity" />
     </div>
+    <TripDetails analysis={analysis} travel={travel} journey={journey} active={active} />
     <StreetPilot />
   </>;
 }

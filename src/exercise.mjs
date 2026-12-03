@@ -81,6 +81,10 @@ export function travelChoices(analysis, from, to) {
   return { routes, preference };
 }
 
+export function normalTravelChoices(from, to) {
+  return travelChoices({ disruption: normal }, from, to);
+}
+
 export function reliefChoices(analysis, threshold, budget) {
   return rankReliefPlans(pilot, analysis.incidents, threshold, budget).slice(0, 2);
 }

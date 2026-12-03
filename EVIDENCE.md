@@ -65,6 +65,11 @@ The split deployment succeeded. A browser refresh then combined the newer HTML w
 - Used [Conveyal's baseline comparison method](https://docs.conveyal.com/analysis/regional) as a reference and reused the existing traffic and care-access solver. Ranked one-change alternatives by care reach or disconnected modeled road trips, with threshold-crossing communities explaining the net change. [Comparison model](src/impact.mjs)
 - Cross-checked the default Monsoon reopening, a care-site outage, ranking ties, and the no-recovery-options case. Verified the selected change reproduced the overview count, cleared a review, and fit a 390-pixel browser viewport. [Tests](test/impact.test.mjs)
 
+## Trip explanation iteration
+
+- Compared each mode against normal conditions using the same routing engine. Identified closed links on the normal itinerary and exposed the selected mode's leg times and the exercise's transit preference rule. [Trip explanation functions](src/trip-explanation.mjs)
+- Verified road and walking detours, no-route outcomes, and a metro itinerary of 24 minutes walking, 3 waiting, and 5 riding. Checked the Travel comparison, mode switch and same-location handling on desktop and at a 390-pixel viewport. [Tests](test/trip-explanation.test.mjs)
+
 ## Model and reasoning evidence
 
 The initial research and implementation were performed in the Codex desktop session. Record the model and reasoning-effort label visible in the owner's session alongside any independently verified follow-up settings. This entry does not infer a model, invent an effort setting, or claim an unobserved model switch.
