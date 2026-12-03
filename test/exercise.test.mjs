@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { careMinutes, compareCareTimes, initialScenario, makeBrief, reliefChoices, scenarioAnalysis, travelChoices } from "../src/exercise.mjs";
+import { careMinutes, compareCareTimes, formatDispatchTime, initialScenario, makeBrief, reliefChoices, scenarioAnalysis, travelChoices } from "../src/exercise.mjs";
+
+test("dispatch timestamps use Bengaluru time including a change of date", () => {
+  assert.equal(formatDispatchTime("2026-12-02T18:45:55.000Z"), "3 Dec 2026, 00:15 IST");
+});
 
 test("rounded care estimates distinguish equal routes from small disruptions", () => {
   const analysis = scenarioAnalysis(initialScenario());

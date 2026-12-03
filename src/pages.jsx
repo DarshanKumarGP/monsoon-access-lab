@@ -6,7 +6,7 @@ import { StreetPilot } from "./StreetPilot.jsx";
 import { Timetable } from "./Timetable.jsx";
 import { Impact } from "./Impact.jsx";
 import { TripDetails } from "./TripDetails.jsx";
-import { audiences, careMinutes, compareCareTimes, exerciseLimits, initialScenario, makeAlert, makeBrief, minutes, places, whole } from "./exercise.mjs";
+import { audiences, careMinutes, compareCareTimes, exerciseLimits, formatDispatchTime, initialScenario, makeAlert, makeBrief, minutes, places, whole } from "./exercise.mjs";
 import { maxScenarioFileSize, serializeScenario } from "./scenario-file.mjs";
 
 const number = value => whole.format(value);
@@ -289,7 +289,7 @@ export function BriefPage({ title, analysis, settings, travel, journey, plan, bu
   const [preview, setPreview] = useState("brief");
   const [downloaded, setDownloaded] = useState(null);
   const reviewStatus = reviewed ? "Reviewed in this session" : "Draft for review";
-  const status = dispatched ? "Dispatch simulated at " + dispatched : reviewStatus;
+  const status = dispatched ? "Dispatch simulated at " + formatDispatchTime(dispatched) : reviewStatus;
   const details = { settings, analysis, travel, journey, plan, audience };
   const brief = makeBrief({ ...details, status });
   const alert = makeAlert({ ...details, status: reviewStatus });

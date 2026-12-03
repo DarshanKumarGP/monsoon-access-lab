@@ -70,6 +70,12 @@ The split deployment succeeded. A browser refresh then combined the newer HTML w
 - Compared each mode against normal conditions using the same routing engine. Identified closed links on the normal itinerary and exposed the selected mode's leg times and the exercise's transit preference rule. [Trip explanation functions](src/trip-explanation.mjs)
 - Verified road and walking detours, no-route outcomes, and a metro itinerary of 24 minutes walking, 3 waiting, and 5 riding. Checked the Travel comparison, mode switch and same-location handling on desktop and at a 390-pixel viewport. [Tests](test/trip-explanation.test.mjs)
 
+## Release acceptance
+
+- Ran a clean GitHub Pages walkthrough from Overview through Travel, Relief, and Brief. Checked keyboard map expansion and focus return, the one-team relief outcome, review gating, simulated dispatch, and whether applying the recovery action updated Overview and reset the brief. [Reviewer walkthrough](DEMO.md)
+- Downloaded the tagged standalone HTML and verified the published SHA-256. Served the same bytes on loopback with external scripts, styles, fonts, frames, and connections blocked. Checked the map, trip breakdown, timetable, what-if comparison, relief, and a save-and-load round trip using the downloaded JSON.
+- The 320-pixel browser check exposed overflow in the navigation and scenario file field. Corrected both and rechecked the four main pages at 320 and 390 pixels. Verified both text downloads and added a regression test for the IST date change in dispatch timestamps. [Timestamp test](test/exercise.test.mjs)
+
 ## Model and reasoning evidence
 
 The initial research and implementation were performed in the Codex desktop session. Record the model and reasoning-effort label visible in the owner's session alongside any independently verified follow-up settings. This entry does not infer a model, invent an effort setting, or claim an unobserved model switch.

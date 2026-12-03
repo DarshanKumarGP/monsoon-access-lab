@@ -9,6 +9,10 @@ export const whole = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }
 export const minutes = value => Number.isFinite(value) ? Math.ceil(value - 1e-10) + " min" : "No route";
 const decimalMinutes = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 1 });
 export const careMinutes = value => Number.isFinite(value) ? decimalMinutes.format(value) + " min" : "No route";
+const dispatchTimeFormat = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short", hourCycle: "h23"
+});
+export const formatDispatchTime = timestamp => dispatchTimeFormat.format(new Date(timestamp)) + " IST";
 
 export function compareCareTimes(baseline, current) {
   if (!Number.isFinite(baseline)) return Number.isFinite(current)

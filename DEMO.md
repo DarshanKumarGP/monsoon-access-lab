@@ -1,0 +1,19 @@
+# Reviewer walkthrough
+
+Allow about four minutes. Start in a fresh tab with the default **Monsoon disruption** scenario, a 15-minute care target, and zero modeled transit uptake. [Open Monsoon Access Lab](https://darshankumargp.github.io/monsoon-access-lab/)
+
+| Step | Action | Expected result |
+| --- | --- | --- |
+| 1. See the impact | In **Overview**, read the care access cards and open **Expand map**. Switch to **Population**, then press **Esc**. | **35,900** modeled residents are within the care target. **6,300** move outside it compared with normal conditions. The chosen layer stays selected and focus returns to **Expand map**. |
+| 2. Compare a trip | Open **Travel** with the default Marathahalli to ITPL trip. Check the normal and disrupted comparison, then inspect the Metro breakdown. | Road time rises from **20.3** to **31.9 minutes**. The normal road route uses Marathahalli Underpass. The **32-minute** Metro option includes 24 minutes walking, 3 waiting and 5 riding. |
+| 3. Allocate one team | Open **Relief** and set **Available teams** to **1 team**. | The recommended outreach site is **Bellandur**. In the active scenario, **7,600** more modeled residents in Bellandur and Haralur are within the care target. |
+| 4. Review and save | Open **Brief**. Preview **Exercise alert** and **Dispatch brief**, then select **Mark reviewed** and **Simulate dispatch**. Select **Save scenario file** if you want to replay it. | The brief names the same communities and displays the simulated dispatch time in IST. Loading the saved JSON restores the inputs and starts a fresh review. |
+| 5. Test recovery | Return to **Overview**, select **Test what-if changes**, then apply **Reopen Marathahalli Underpass**. Open **Brief** again. | Care coverage rises to **42,200** modeled residents. The edited scenario starts with the alert and brief back in draft. |
+
+## Repeat offline
+
+Download the standalone HTML and open it in your browser. The exercise, datasets, and interface are bundled in the file. The map's optional Google reference uses an internet connection. To replay saved inputs, open **Brief** and choose **Load scenario file**. [Offline release](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/latest)
+
+## How to interpret the results
+
+The default exercise uses modeled roads, demand, care sites, and population. The map also offers dated reference layers, a mapped street-routing pilot, and an unofficial timetable sample on separate parts of the app. Use the exercises to compare plausible scenarios with a coordinator. Confirm current conditions with responsible agencies before operational use. [Data sources and assumptions](SOURCES.md) · [Codex Evidence Pack](EVIDENCE.md)

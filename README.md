@@ -18,6 +18,8 @@ Open the local URL printed by Vite. Run `npm run build` to produce the static si
 
 ## Demonstration
 
+For a four-minute path with expected results, use the [reviewer walkthrough](DEMO.md).
+
 1. In **Overview**, choose Monsoon disruption. Change a road closure or take an exercise care site out of service. At the default 15-minute target, the unedited scenario moves 6,300 modeled residents outside the target. Use the table’s **Change** column to see small travel-time differences or lost access. Open **Population** or **Mapped care** to inspect sourced reference data. Use **Expand map** for a larger exercise view and **Fit all points** to reset the framing. **Open this area in Google Maps** opens the current viewport in Google.
 2. In **Travel**, compare road, walking, bus and metro options. The comparison shows normal and active times and names closed links that the normal route used. Select a mode to see its path and how its minutes break down. In **Test a street closure**, choose two streets in Marathahalli, then switch between **Normal route** and **With closure** on the map.
 3. In **Relief**, compare worst-case and average coverage for the recommended plan and its alternative. Use **Inspect scenario on map** to see where each plan restores access and which communities remain outside the target. Switch to one team to see what changes.
