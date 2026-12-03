@@ -4,12 +4,12 @@ import { pilot } from "../site/data/east-bengaluru.mjs";
 import { MapPanel } from "./MapPanel.jsx";
 import { StreetPilot } from "./StreetPilot.jsx";
 import { Timetable } from "./Timetable.jsx";
-import { careMinutes, compareCareTimes, initialScenario, makeBrief, minutes, places, whole } from "./exercise.mjs";
+import { audiences, careMinutes, compareCareTimes, exerciseLimits, initialScenario, makeAlert, makeBrief, minutes, places, whole } from "./exercise.mjs";
+import { maxScenarioFileSize, serializeScenario } from "./scenario-file.mjs";
 
 const number = value => whole.format(value);
 const primaryRoads = new Set(pilot.scenarios.at(-1).closed);
 const modeIcons = { drive: CarFront, bus: BusFront, metro: TrainFront, walk: Footprints };
-const audiences = ["Municipal incident coordination", "Transit operations", "Community relief organization"];
 
 function PageHeading({ title, copy, analysis, overview }) {
   return <div className={"page-heading" + (overview ? " home-heading" : "")}>
@@ -71,7 +71,7 @@ function ScenarioPanel({ settings, updateSettings }) {
         <span>{site.name}</span>
       </label>)}</div>
     </fieldset>
-    <Range id="threshold" label="Time to reach care" value={settings.threshold} min={10} max={60} step={5} unit=" min"
+    <Range id="threshold" label="Time to reach care" value={settings.threshold} {...exerciseLimits.threshold} unit=" min"
       onChange={threshold => updateSettings(previous => ({ ...previous, threshold }))} />
   </section>;
 }
@@ -146,7 +146,7 @@ export function TravelPage({ title, analysis, settings, updateSettings, journey,
           </button>;
         })}</div>
         <p className="muted">Road is a shared estimate for cars, cabs, autos and motorbikes. Walk uses open links in the exercise network.</p>
-        <Range id="shift" label="Eligible trips switching to transit" value={settings.shift} min={0} max={60} step={5} unit="%"
+        <Range id="shift" label="Eligible trips switching to transit" value={settings.shift} {...exerciseLimits.shift} unit="%"
           onChange={shift => updateSettings(previous => ({ ...previous, shift }))} />
       </section>
     </div>
@@ -223,23 +223,70 @@ export function ReliefPage({ title, settings, analysis, budget, changeBudget, pl
   </>;
 }
 
-export function BriefPage({ title, analysis, settings, travel, journey, plan, audience, changeAudience, reviewed, dispatched, markReviewed, simulateDispatch }) {
-  const [downloaded, setDownloaded] = useState(null);
-  const status = dispatched ? "Dispatch simulated at " + dispatched : reviewed ? "Reviewed in this session" : "Draft for review";
-  const brief = makeBrief({ settings, analysis, travel, journey, plan, audience, status });
-  function download() {
-    const url = URL.createObjectURL(new Blob([brief + "\n"], { type: "text/plain;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "monsoon-exercise-brief.txt";
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setDownloaded(brief);
+function downloadFile(name, type, text) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function ScenarioHandoff({ snapshot, loadScenario }) {
+  const [notice, setNotice] = useState(null);
+  const [reading, setReading] = useState(false);
+  async function load(event) {
+    const input = event.currentTarget;
+    const file = input.files[0];
+    input.value = "";
+    if (!file) return;
+    if (file.size > maxScenarioFileSize) {
+      setNotice({ error: true, text: "Choose a scenario file smaller than 16 KB." });
+      return;
+    }
+    setReading(true);
+    setNotice(null);
+    try {
+      loadScenario(await file.text());
+      setNotice({ text: "Scenario loaded. The alert and brief are ready for a fresh review." });
+    } catch (error) {
+      setNotice({ error: true, text: error.message });
+    } finally {
+      setReading(false);
+    }
   }
+  return <section className="panel inner-panel section-gap" aria-labelledby="handoff-heading">
+    <div className="panel-heading tight"><div><h2 id="handoff-heading">Save or reopen this exercise</h2>
+      <p>A scenario file carries the closures, trip, team budget, and selected relief plan. Loading a file replaces the active exercise and starts a fresh review.</p></div></div>
+    <div className="handoff-actions">
+      <button className="button-secondary" type="button" onClick={() => {
+        downloadFile("monsoon-exercise-scenario.json", "application/json", snapshot);
+        setNotice({ text: "Scenario file downloaded." });
+      }}><Download size={16} />Save scenario file</button>
+      <div><label htmlFor="load-scenario">Load scenario file</label>
+        <input type="file" id="load-scenario" accept=".json,application/json" disabled={reading} onChange={load} /></div>
+    </div>
+    {notice && <p className={"muted" + (notice.error ? " warning-text" : "")} role={notice.error ? "alert" : "status"}>{notice.text}</p>}
+  </section>;
+}
+
+export function BriefPage({ title, analysis, settings, travel, journey, plan, budget, audience, changeAudience, reviewed,
+  dispatched, markReviewed, simulateDispatch, loadScenario }) {
+  const [preview, setPreview] = useState("brief");
+  const [downloaded, setDownloaded] = useState(null);
+  const reviewStatus = reviewed ? "Reviewed in this session" : "Draft for review";
+  const status = dispatched ? "Dispatch simulated at " + dispatched : reviewStatus;
+  const details = { settings, analysis, travel, journey, plan, audience };
+  const brief = makeBrief({ ...details, status });
+  const alert = makeAlert({ ...details, status: reviewStatus });
+  const isAlert = preview === "alert";
+  const activePreview = isAlert ? alert : brief;
+  const exportLabel = isAlert ? "Download alert" : "Download brief";
+  const snapshot = serializeScenario({ settings, journey, budget, plan, audience });
   return <>
-    <PageHeading title={title} copy="Review the changes, travel option, and proposed relief deployment before exporting a tabletop exercise brief." analysis={analysis} />
+    <PageHeading title={title} copy="Review an exercise alert and a dispatch brief for the selected scenario." analysis={analysis} />
     <div className="brief-grid">
       <section className="panel inner-panel">
         <div className="panel-heading tight title-with-icon"><Radio size={18} /><h2>Review &amp; export</h2></div>
@@ -248,19 +295,27 @@ export function BriefPage({ title, analysis, settings, travel, journey, plan, au
           {audiences.map(name => <option key={name}>{name}</option>)}
         </select>
         <div className="review-state" aria-live="polite"><ShieldCheck size={19} /><div><strong>{status}</strong>
-          <p>{reviewed ? "This review applies to the current scenario and selected plan." : "Changes to the scenario, trip, plan, or team require a fresh review."}</p>
+          <p>{reviewed ? "This review applies to both previews for the current exercise." : "Review both previews to enable their downloads."}</p>
         </div></div>
         <div className="brief-actions">
           <button className="button-primary" type="button" disabled={reviewed} onClick={markReviewed}><CircleCheck size={16} />Mark reviewed</button>
           <button className="button-secondary" type="button" disabled={!reviewed || !!dispatched || !plan.results[0].deployments.length} onClick={simulateDispatch}><Clock3 size={16} />Simulate dispatch</button>
-          <button className="button-secondary" type="button" disabled={!reviewed} onClick={download}><Download size={16} />Download brief</button>
+          <button className="button-secondary" type="button" disabled={!reviewed} onClick={() => {
+            downloadFile(isAlert ? "monsoon-exercise-alert.txt" : "monsoon-exercise-brief.txt", "text/plain;charset=utf-8", activePreview + "\n");
+            setDownloaded(activePreview);
+          }}><Download size={16} />{exportLabel}</button>
         </div>
-        {reviewed && downloaded === brief && <p className="muted" role="status">Brief downloaded.</p>}
+        {reviewed && downloaded === activePreview && <p className="muted" role="status">{isAlert ? "Alert" : "Brief"} downloaded.</p>}
       </section>
       <section className="panel inner-panel brief-paper">
-        <div className="panel-heading tight title-with-icon"><FileText size={18} /><h2>Brief preview</h2></div>
-        <pre tabIndex={0}>{brief}</pre>
+        <div className="panel-heading tight title-with-icon"><FileText size={18} /><h2>Preview</h2></div>
+        <div className="brief-actions brief-preview-switch" role="group" aria-label="Choose document to preview">
+          <button className="button-secondary" type="button" aria-pressed={!isAlert} onClick={() => setPreview("brief")}>Dispatch brief</button>
+          <button className="button-secondary" type="button" aria-pressed={isAlert} onClick={() => setPreview("alert")}>Exercise alert</button>
+        </div>
+        <pre tabIndex={0} aria-label={isAlert ? "Exercise alert preview" : "Dispatch brief preview"}>{activePreview}</pre>
       </section>
     </div>
+    <ScenarioHandoff snapshot={snapshot} loadScenario={loadScenario} />
   </>;
 }

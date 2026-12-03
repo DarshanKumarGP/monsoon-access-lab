@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Activity, CloudRain, FileText, LayoutGrid, LifeBuoy, Route } from "lucide-react";
 import { BriefPage, OverviewPage, ReliefPage, TimetablePage, TravelPage } from "./pages.jsx";
-import { initialScenario, reliefChoices, scenarioAnalysis, travelChoices } from "./exercise.mjs";
+import { audiences, initialScenario, reliefChoices, scenarioAnalysis, travelChoices } from "./exercise.mjs";
+import { readScenarioFile } from "./scenario-file.mjs";
 
 const pages = [
   { id: "overview", label: "Overview", title: "Plan for flood disruptions", icon: LayoutGrid, view: OverviewPage },
@@ -21,7 +22,7 @@ export function App() {
   const [journey, setJourney] = useState({ from: "mara", to: "itpl" });
   const [budget, setBudget] = useState(2);
   const [planIndex, setPlanIndex] = useState(0);
-  const [audience, setAudience] = useState("Municipal incident coordination");
+  const [audience, setAudience] = useState(audiences[0]);
   const [review, setReview] = useState(null);
   const [dispatchTime, setDispatchTime] = useState(null);
 
@@ -50,6 +51,17 @@ export function App() {
     setReview(null);
     setDispatchTime(null);
     change();
+  }
+
+  function loadScenario(source) {
+    const next = readScenarioFile(source);
+    resetReview(() => {
+      setSettings(next.settings);
+      setJourney(next.journey);
+      setBudget(next.budget);
+      setPlanIndex(next.planIndex);
+      setAudience(next.audience);
+    });
   }
 
   const Page = page.view;
@@ -81,6 +93,7 @@ export function App() {
         selectPlan={value => resetReview(() => setPlanIndex(value))}
         audience={audience} changeAudience={value => resetReview(() => setAudience(value))}
         reviewed={reviewed} dispatched={dispatched}
+        loadScenario={loadScenario}
         markReviewed={() => { setReview(reviewKey); setDispatchTime(null); }}
         simulateDispatch={() => {
           if (reviewed && !dispatched && plan.results[0].deployments.length) setDispatchTime(new Date().toISOString());

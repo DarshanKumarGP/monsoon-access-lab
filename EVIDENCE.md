@@ -54,6 +54,12 @@ The split deployment succeeded. A browser refresh then combined the newer HTML w
 - Closed the plan's community reporting gap by carrying each community's before and after estimates through the existing relief solver. The map, comparison table and brief now derive outcomes from those same estimates. [Relief model](site/model.mjs) · [Browser workspace](src/pages.jsx)
 - Rechecked the hand-calculated disconnected-site fixture and matched the population of newly covered communities to the scenario total and brief. Also checked both team limits and switching the inspected scenario in the browser. [Model checks](test/model.test.mjs) · [Brief checks](test/exercise.test.mjs)
 
+## Exercise handoff iteration
+
+- Added an exercise alert beside the dispatch brief. Both derive their closures, trip and care impact from the shared scenario. The dispatch brief also carries the selected outreach plan. [Alert and brief generation](src/exercise.mjs)
+- Built a versioned offline scenario file that stores the inputs and identifies the chosen relief plan by its sites. The reader validates inputs before the app changes state. Verified identical generated documents after a round trip and rejection of incompatible files. [Scenario file](src/scenario-file.mjs) · [Tests](test/scenario-file.test.mjs)
+- Checked keyboard preview switching, the review gate, loading an edited scenario, rejection with the previous scenario intact, local dispatch simulation, export controls and the 390-pixel layout in the browser.
+
 ## Model and reasoning evidence
 
 The initial research and implementation were performed in the Codex desktop session. Record the model and reasoning-effort label visible in the owner's session alongside any independently verified follow-up settings. This entry does not infer a model, invent an effort setting, or claim an unobserved model switch.

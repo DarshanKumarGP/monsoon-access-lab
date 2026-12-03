@@ -3,6 +3,8 @@ import { accessCoverage, analyzeScenario, extractPath, rankReliefPlans, roadGrap
 
 validateNetwork(pilot);
 export const places = new Map(pilot.nodes.map(place => [place.id, place.name]));
+export const audiences = ["Municipal incident coordination", "Transit operations", "Community relief organization"];
+export const exerciseLimits = { shift: { min: 0, max: 60, step: 5 }, threshold: { min: 10, max: 60, step: 5 } };
 export const whole = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
 export const minutes = value => Number.isFinite(value) ? Math.ceil(value - 1e-10) + " min" : "No route";
 const decimalMinutes = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 1 });
@@ -78,6 +80,24 @@ export function reliefChoices(analysis, threshold, budget) {
   return rankReliefPlans(pilot, analysis.incidents, threshold, budget).slice(0, 2);
 }
 
+function careOutages(settings) {
+  return pilot.clinics.filter(site => settings.unavailableCare.includes(site.node)).map(site => site.name);
+}
+
+export function makeAlert({ settings, analysis, travel, journey, audience, status }) {
+  const trip = travel.preference;
+  const alternative = trip ? trip.label + " · " + minutes(trip.path.minutes) : "No modeled option available";
+  return [
+    "MONSOON ACCESS LAB / PLANNING EXERCISE ALERT", "",
+    "Status: " + status, "For review by: " + audience, "Scenario: " + analysis.name, "",
+    "Road closures in the exercise: " + (namedClosures(settings.closed).join(", ") || "None"),
+    "Care sites out of service in the exercise: " + (careOutages(settings).join(", ") || "None"),
+    "Care impact: " + whole.format(analysis.lost) + " modeled residents newly outside the " + settings.threshold + "-minute target.",
+    "Modeled travel alternative from " + places.get(journey.from) + " to " + places.get(journey.to) + ": " + alternative, "",
+    "Coordinator check: Confirm current closures and service availability with the responsible teams before issuing any real alert."
+  ].join("\n");
+}
+
 export function makeBrief({ settings, analysis, travel, journey, plan, audience, status }) {
   const outcome = plan.results[0];
   const dispatch = outcome.deployments.map(({ site, path }) =>
@@ -89,8 +109,7 @@ export function makeBrief({ settings, analysis, travel, journey, plan, audience,
     "MONSOON ACCESS LAB / PLANNING EXERCISE", "",
     "Status: " + status, "Prepared for: " + audience, "Scenario: " + analysis.name, "",
     "Road closures: " + (namedClosures(settings.closed).join(", ") || "None"),
-    "Care sites out of service in this exercise: " + (pilot.clinics.filter(site =>
-      settings.unavailableCare.includes(site.node)).map(site => site.name).join(", ") || "None"),
+    "Care sites out of service in this exercise: " + (careOutages(settings).join(", ") || "None"),
     "Care access: " + whole.format(analysis.lost) + " modeled residents newly outside " + settings.threshold + " minutes.",
     "Trip from " + places.get(journey.from) + " to " + places.get(journey.to) + ": " +
       (alternative ? alternative.label + " · " + minutes(alternative.path.minutes) : "No modeled route"), "",
