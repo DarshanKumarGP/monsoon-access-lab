@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Activity, CloudRain, FileText, LayoutGrid, LifeBuoy, Route } from "lucide-react";
-import { BriefPage, OverviewPage, ReliefPage, TimetablePage, TravelPage } from "./pages.jsx";
+import { BriefPage, ImpactPage, OverviewPage, ReliefPage, TimetablePage, TravelPage } from "./pages.jsx";
 import { audiences, initialScenario, reliefChoices, scenarioAnalysis, travelChoices } from "./exercise.mjs";
 import { readScenarioFile } from "./scenario-file.mjs";
 
@@ -11,9 +11,10 @@ const pages = [
   { id: "brief", label: "Brief", title: "Prepare an exercise brief", icon: FileText, view: BriefPage }
 ];
 const timetables = { id: "travel/timetables", section: "travel", label: "Timetables", title: "Compare scheduled transit", view: TimetablePage };
+const impact = { id: "overview/impact", section: "overview", label: "What-if", title: "Test what-if changes", view: ImpactPage };
 
 function readPage() {
-  return [...pages, timetables].find(page => "#/" + page.id === window.location.hash) ?? pages[0];
+  return [...pages, timetables, impact].find(page => "#/" + page.id === window.location.hash) ?? pages[0];
 }
 
 export function App() {

@@ -4,6 +4,7 @@ import { pilot } from "../site/data/east-bengaluru.mjs";
 import { MapPanel } from "./MapPanel.jsx";
 import { StreetPilot } from "./StreetPilot.jsx";
 import { Timetable } from "./Timetable.jsx";
+import { Impact } from "./Impact.jsx";
 import { audiences, careMinutes, compareCareTimes, exerciseLimits, initialScenario, makeAlert, makeBrief, minutes, places, whole } from "./exercise.mjs";
 import { maxScenarioFileSize, serializeScenario } from "./scenario-file.mjs";
 
@@ -95,6 +96,7 @@ export function OverviewPage({ title, analysis, settings, updateSettings }) {
   const [layer, setLayer] = useState("access");
   return <>
     <PageHeading title={title} copy="Choose a scenario to see which trips still work, who loses access to care, and where relief can help." analysis={analysis} overview />
+    <a className="button-secondary timetable-link" href="#/overview/impact"><GitCompareArrows size={16} aria-hidden="true" />Test what-if changes</a>
     <div className="stats" aria-live="polite">
       <Stat icon={HeartPulse} tone="mint" title="Within reach of care" value={number(analysis.coverage.covered)} help={"Of " + number(analysis.coverage.total) + " modeled residents"} />
       <Stat icon={TriangleAlert} tone="amber" title="Newly outside the care target" value={number(analysis.lost)} help={"More than " + settings.threshold + " minutes to care"} />
@@ -110,6 +112,14 @@ export function OverviewPage({ title, analysis, settings, updateSettings }) {
       <a className="panel jump" href="#/brief"><FileText size={20} /><span><strong>Prepare a brief</strong><small>Summarize findings for review.</small></span></a>
     </div>
     <CoverageTable analysis={analysis} threshold={settings.threshold} />
+  </>;
+}
+
+export function ImpactPage({ title, analysis, settings, updateSettings }) {
+  return <>
+    <PageHeading title={title} copy="Compare recovery options or test how another disruption would affect this exercise." analysis={analysis} />
+    <a className="timetable-back" href="#/overview">Back to overview</a>
+    <Impact settings={settings} analysis={analysis} updateSettings={updateSettings} />
   </>;
 }
 

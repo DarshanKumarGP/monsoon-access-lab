@@ -142,6 +142,15 @@ tbody th { font-weight: 600; }
 .street-results > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: .65rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); }
 .street-results dt { color: var(--muted); }
 .street-results dd { margin: 0; font-weight: 650; }
+.impact-workspace { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: .95rem; }
+.impact-controls select { margin-bottom: .75rem; }
+.impact-bars { display: grid; gap: .8rem; }
+.impact-bars > div { display: grid; grid-template-columns: 1fr auto; gap: .35rem .7rem; align-items: baseline; font-size: .9rem; }
+.impact-track { grid-column: 1 / -1; height: .55rem; background: var(--field); overflow: hidden; border-radius: 1rem; }
+.impact-track i { display: block; height: 100%; background: var(--blue); border-radius: 1rem; }
+.impact-track i.proposed { background: var(--mint); }
+.impact-net { margin: .8rem 0; color: var(--muted); font-size: .86rem; }
+.impact-net strong { color: var(--text); }
 .timetable-link, .timetable-back { margin-bottom: .95rem; }
 .timetable-back { display: inline-block; color: var(--mint); }
 .timetable-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
@@ -188,7 +197,7 @@ tbody th { font-weight: 600; }
   .map-workspace { grid-template-columns: minmax(0, 1fr) minmax(235px, .62fr); }
 }
 @media (max-width: 650px) {
-  .map-workspace, .brief-grid { grid-template-columns: minmax(0, 1fr); }
+  .map-workspace, .brief-grid, .impact-workspace { grid-template-columns: minmax(0, 1fr); }
   .map-panel { min-height: 386px; }
   .map-canvas { min-height: 355px; }
   .map-panel .panel-heading { flex-wrap: wrap; }

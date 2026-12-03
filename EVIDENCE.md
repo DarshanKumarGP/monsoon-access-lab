@@ -60,6 +60,11 @@ The split deployment succeeded. A browser refresh then combined the newer HTML w
 - Built a versioned offline scenario file that stores the inputs and identifies the chosen relief plan by its sites. The reader validates inputs before the app changes state. Verified identical generated documents after a round trip and rejection of incompatible files. [Scenario file](src/scenario-file.mjs) · [Tests](test/scenario-file.test.mjs)
 - Checked keyboard preview switching, the review gate, loading an edited scenario, rejection with the previous scenario intact, local dispatch simulation, export controls and the 390-pixel layout in the browser.
 
+## What-if comparison iteration
+
+- Used [Conveyal's baseline comparison method](https://docs.conveyal.com/analysis/regional) as a reference and reused the existing traffic and care-access solver. Ranked one-change alternatives by care reach or disconnected modeled road trips, with threshold-crossing communities explaining the net change. [Comparison model](src/impact.mjs)
+- Cross-checked the default Monsoon reopening, a care-site outage, ranking ties, and the no-recovery-options case. Verified the selected change reproduced the overview count, cleared a review, and fit a 390-pixel browser viewport. [Tests](test/impact.test.mjs)
+
 ## Model and reasoning evidence
 
 The initial research and implementation were performed in the Codex desktop session. Record the model and reasoning-effort label visible in the owner's session alongside any independently verified follow-up settings. This entry does not infer a model, invent an effort setting, or claim an unobserved model switch.

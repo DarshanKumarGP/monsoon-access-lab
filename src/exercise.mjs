@@ -35,24 +35,29 @@ export function scenarioName(settings) {
     ? preset.name : preset.name + " · edited";
 }
 
-export function scenarioAnalysis(settings) {
+export function evaluateAccess(settings) {
   const { closed, shift, threshold } = settings;
   const unavailableCare = new Set(settings.unavailableCare);
   const disruption = { ...analyzeScenario(pilot, closed, shift), unavailableCare };
+  return { disruption, coverage: accessCoverage(pilot, disruption, threshold), heavy: heavyLinks(disruption) };
+}
+
+export function scenarioAnalysis(settings) {
+  const { closed, shift, threshold } = settings;
+  const { disruption, coverage, heavy } = evaluateAccess(settings);
   const baseCoverage = accessCoverage(pilot, normal, threshold);
-  const coverage = accessCoverage(pilot, disruption, threshold);
   const baseline = new Map(baseCoverage.rows.map(row => [row.id, row]));
   const communities = coverage.rows.map(row => {
     const previous = baseline.get(row.id);
     return { ...row, baseline: previous.minutes, lost: previous.covered && !row.covered };
   });
   const alternate = pilot.scenarios.find(item => item.id === (settings.preset === "severe" ? "monsoon" : "severe"));
-  const alternateModel = { ...analyzeScenario(pilot, alternate.closed, shift), unavailableCare };
+  const alternateModel = { ...analyzeScenario(pilot, alternate.closed, shift), unavailableCare: disruption.unavailableCare };
   return {
     disruption, name: scenarioName(settings), baseCoverage, coverage, communities,
     lost: communities.filter(place => place.lost).reduce((sum, place) => sum + place.residents, 0),
-    heavy: heavyLinks(disruption),
-    heavyBeforeShift: shift ? heavyLinks(analyzeScenario(pilot, closed)).length : heavyLinks(disruption).length,
+    heavy,
+    heavyBeforeShift: shift ? heavyLinks(analyzeScenario(pilot, closed)).length : heavy.length,
     incidents: [{ name: scenarioName(settings), model: disruption }, { name: alternate.name, model: alternateModel }]
   };
 }
