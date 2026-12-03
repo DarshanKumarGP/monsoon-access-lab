@@ -1,5 +1,7 @@
 # Codex Evidence Pack
 
+Monsoon Access Lab uses Codex across all eight stages of a tabletop planning tool for East Bengaluru. The evidence below links design decisions, source validation, code, tests, and public release records. [Live app](https://darshankumargp.github.io/monsoon-access-lab/) · [Reviewer walkthrough](DEMO.md) · [Submission links](SUBMISSION.md)
+
 ## Selection and first implementation
 
 | Stage | Codex capability and evidence |
@@ -78,6 +80,17 @@ The split deployment succeeded. A browser refresh then combined the newer HTML w
 
 ## Model and reasoning evidence
 
-The initial research and implementation were performed in the Codex desktop session. Record the model and reasoning-effort label visible in the owner's session alongside any independently verified follow-up settings. This entry does not infer a model, invent an effort setting, or claim an unobserved model switch.
+The saved Codex desktop settings record **`gpt-6.2-sol`** at **high reasoning effort** across the 13 recorded project turns from kickoff through v0.7.1 acceptance on 2–3 December 2026 IST. The record was checked using only the model and effort fields from the project session. The table ties that configuration to the public engineering evidence.
 
-For each follow-up, record the stage, chosen model and effort, why the setting fit the task, affected commit or artifact, and the observed verification result.
+| Stage | Verified model and effort | Task and verification |
+| --- | --- | --- |
+| Understand | `gpt-6.2-sol` · high | Compared the problem with existing transport and resilience tools. Checked usable public sources and their limitations. [Plan](PLAN.md#understand) · [Sources](SOURCES.md) |
+| Plan | `gpt-6.2-sol` · high | Defined one closure state, the offline architecture, and acceptance checks across trips, care, relief, and export. [Plan](PLAN.md#user-workflow-and-acceptance-criteria) |
+| Build | `gpt-6.2-sol` · high | Implemented the first end-to-end exercise and later reused the same model for the what-if comparisons. [First build](https://github.com/DarshanKumarGP/monsoon-access-lab/commit/d689eb5018ff71c87bbb0b4cf44b74ba14692110) · [What-if commit](https://github.com/DarshanKumarGP/monsoon-access-lab/commit/059558a) |
+| Test | `gpt-6.2-sol` · high | Verified closure-aware reroutes, coverage counts, calendar edges, and exact outputs after replay. The accepted release passed 37 tests. [Tests](test) · [Tagged checks](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/47052348730) |
+| Review | `gpt-6.2-sol` · high | Found and fixed 320-pixel overflow. Rechecked keyboard interaction, the 320- and 390-pixel layouts, and offline scenario replay. [Acceptance commit](https://github.com/DarshanKumarGP/monsoon-access-lab/commit/74877f0) |
+| Document | `gpt-6.2-sol` · high | Recorded source dates and assumptions and wrote a walkthrough with expected outcomes. [Sources](SOURCES.md) · [Walkthrough](DEMO.md) |
+| Ship | `gpt-6.2-sol` · high | Verified the hosted exercise and the standalone file's SHA-256 against the tested artifact. [v0.7.1 release](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/tag/v0.7.1) · [Pages run](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/47052348144) |
+| Automate | `gpt-6.2-sol` · high | Used GitHub Actions for reproducible tests, packaging, and deployment. [Checks workflow](.github/workflows/checks.yml) · [Pages workflow](.github/workflows/pages.yml) |
+
+Changes to routing, coverage, and review required tracing the same scenario inputs across several pages and outputs. The project paired the recorded high-effort setting with deterministic model tests, browser walkthroughs, and artifact hashes to verify results.

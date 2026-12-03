@@ -43,3 +43,4 @@ Review and dispatch actions are local exercise states. Both documents carry the 
 - [Build plan](PLAN.md)
 - [Data sources and current validation](SOURCES.md)
 - [Codex Evidence Pack](EVIDENCE.md)
+- [Contest submission links](SUBMISSION.md)
