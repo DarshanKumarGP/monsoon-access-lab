@@ -21,7 +21,7 @@ Allow another two minutes, starting with the default scenario in a fresh tab.
 
 ## Run without a connection
 
-Download the standalone HTML and open it in your browser. The exercise, datasets, and interface are bundled in the file. The map's optional Google reference uses an internet connection. To replay saved inputs, open **Brief** and choose **Load scenario file**. [Offline release](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/latest)
+Download the standalone HTML and open it in your browser. The exercise, datasets, interface, and map worker are bundled in the file. Current weather, detailed online tiles, and the Google reference need an internet connection. To replay saved inputs, open **Brief** and choose **Load scenario file**. [Offline release](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/latest)
 
 ## How to interpret the results
 

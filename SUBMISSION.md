@@ -11,7 +11,9 @@
 | Codex Evidence Pack Link | [Codex Evidence Pack](https://github.com/DarshanKumarGP/monsoon-access-lab/blob/main/EVIDENCE.md) |
 | Live Project URL / Runnable Release Link | [Live project](https://darshankumargp.github.io/monsoon-access-lab/) |
 
-The [v0.7.1 standalone HTML](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/download/v0.7.1/monsoon-access-lab.html) is the runnable release. Its SHA-256 matches the tested build. Run the exercise by opening the downloaded HTML in a browser. [Release details](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/tag/v0.7.1) · [Deployment record](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/47052348144)
+The [v0.8.0 standalone HTML](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/download/v0.8.0/monsoon-access-lab.html) is the runnable release. Its SHA-256 matches the tested build: `96a8a192ffc259c300d22f25921445bab4b54b7bf0187d386c42ca0e491ef910`. Run the exercise by opening the downloaded HTML in a browser. [Release details](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/tag/v0.8.0) · [Deployment record](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/47805348330)
+
+The expansion adds Monitor, locally reviewed disruption reports, optional weather context, and an interactive 2D/3D city explorer. The live build and downloaded artifact were verified on 7 December 2026 after 49 deterministic tests and nine browser tests. [Updated research](RESEARCH.md) · [Current plan](PLAN.md)
 
 ## Review in four minutes
 
