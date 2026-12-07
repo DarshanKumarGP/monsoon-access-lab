@@ -38,7 +38,7 @@ python scripts/prepare_transit_pilot.py bmtc.zip bmrcl.zip src/data/east-timetab
 
 ## Build the extracts
 
-The public app and offline release bundle preprocessed data. They make no tile or raster requests at runtime.
+The public app and offline release bundle preprocessed data for their default maps. The optional detailed city explorer requests online map tiles only after the user selects it.
 
 For dataset preparation, [OpenFreeMap](https://openfreemap.org/) provides dated tiles and published download limits. The project used 42 z14 tiles from the service, within its one-download size and concurrency limits. Use the dataset's dated vector endpoints and the [WorldPop GeoTIFF](https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/IND/ind_ppp_2020_1km_Aggregated_UNadj.tif). The bounding box is west 77.648, south 12.908, east 77.776, north 13.022. Input tile filenames follow `z-x-y.pbf`. The map JSON includes the snapshot and source tile digest.
 
@@ -53,5 +53,13 @@ python scripts/prepare_layers.py --tiles ./tiles --snapshot 20261122_124456_pt -
 The exercise retains a small illustrative topology. Most endpoints use mapped locality coordinates, with approximate anchors for a few endpoints. The road and transit lines between them are model connections. Road closures, traffic, care-site outages, schedules, capacities, resident totals, and relief sites are assumptions. The app keeps modeled residents in its coverage calculations and displays historical WorldPop estimates separately.
 
 Walking uses the exercise network's assumed per-link walking times and treats each selected closure as impassable on foot. The road option uses one drive-time estimate for motor vehicles and covers in-vehicle travel time. Ride pickup delays, fares, availability, pedestrian conditions and flood safety require separate data.
+
+## Optional context in v0.8
+
+Terms and documentation were checked on 4 December 2026. [Open-Meteo](https://open-meteo.com/en/docs) supplies hourly precipitation in millimeters and precipitation probability in percent for the fixed pilot coordinate 12.97, 77.72. The request uses Unix timestamps and Asia/Kolkata. The app validates the returned units, coordinate area, hourly continuity, and next-day coverage. It caches responses locally, limits successful refreshes to one per 15 minutes, and marks snapshots older than six hours as stale. Retrieval time is not a claim about the provider's model run time. The [free endpoint's terms](https://open-meteo.com/en/terms) allow non-commercial use with limits; data uses CC BY 4.0. The optional service must be reassessed before a commercial launch. No forecast is redistributed as a static observation or interpreted as a road-level flood prediction.
+
+The city explorer uses [MapLibre GL JS](https://maplibre.org/) and the [OpenFreeMap public instance](https://openfreemap.org/quick_start/) for optional street and building detail. Live tiles vary over time and are distinct from the pinned bundled extract. Building extrusions use the tile's render_height and render_min_height properties, which depend on the available mapping and derivation. They are not flood heights or validated engineering measurements. Attribution remains visible on the map; package and transitive runtime licenses are included in both release formats.
+
+[NDMA SACHET](https://sachet.ndma.gov.in/) and [IMD](https://mausam.imd.gov.in/) are outbound official-information links. The app does not ingest, reproduce, or send official alerts. User-entered reports are local inputs; example reports are explicitly labeled exercises. Local review does not establish the truth of an incident or an organization's authorization.
 
 The OpenCity clinic and flooding API requests returned HTTP 403, and the first public Overpass endpoints rejected or timed out on the extract. The dated OpenFreeMap tiles supplied the bundled geographic layers. The [Bengaluru Climate Action Plan](https://apps.bbmpgov.in/bcap/PDF/BCAP%20Summary%20Doc_13thJune.pdf#page=23) provides flood susceptibility context. Expanding sourced routing beyond the street pilot requires verifying connected streets, facility classifications, and transit data.

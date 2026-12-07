@@ -1,11 +1,22 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { Activity, CloudRain, FileText, LayoutGrid, LifeBuoy, Route } from "lucide-react";
+import React, { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { Activity, Box, CloudRain, FileText, LayoutGrid, LifeBuoy, Radio, Route } from "lucide-react";
 import { BriefPage, ImpactPage, OverviewPage, ReliefPage, TimetablePage, TravelPage } from "./pages.jsx";
 import { audiences, initialScenario, reliefChoices, scenarioAnalysis, travelChoices } from "./exercise.mjs";
 import { readScenarioFile } from "./scenario-file.mjs";
+import { MonitorPage } from "./Monitor.jsx";
+import { proposedReportSettings, readReports, reportKey, saveReportStore } from "./reports.mjs";
+
+const CityExplorer = lazy(() => import("./CityExplorer.jsx"));
+
+function loadReports() {
+  try { const saved = localStorage.getItem(reportKey); return { reports: saved ? readReports(saved, Date.now(), true) : [], error: "" }; }
+  catch { return { reports: [], error: "Saved reports could not be read. You can continue in this session and export a copy of new reports." }; }
+}
 
 const pages = [
   { id: "overview", label: "Overview", title: "Plan for flood disruptions", icon: LayoutGrid, view: OverviewPage },
+  { id: "monitor", label: "Monitor", title: "From reports to response", icon: Radio, view: MonitorPage },
+  { id: "explore", label: "Explore", title: "See the bigger picture", icon: Box, view: CityExplorer },
   { id: "travel", label: "Travel", title: "Compare ways to travel", icon: Route, view: TravelPage },
   { id: "relief", label: "Relief", title: "Plan where to send teams", icon: LifeBuoy, view: ReliefPage },
   { id: "brief", label: "Brief", title: "Prepare an exercise brief", icon: FileText, view: BriefPage }
@@ -26,6 +37,21 @@ export function App() {
   const [audience, setAudience] = useState(audiences[0]);
   const [review, setReview] = useState(null);
   const [dispatchTime, setDispatchTime] = useState(null);
+  const [reportStore, setReportStore] = useState(loadReports);
+
+  function changeReports(reports) {
+    let error = "";
+    try { localStorage.setItem(reportKey, saveReportStore(reports)); }
+    catch { error = "Reports are kept in this session, but could not be saved on this device. Export a copy before leaving."; }
+    setReportStore({ reports, error });
+  }
+
+  function applyReport(report) {
+    const now = Date.now();
+    const next = proposedReportSettings(settings, report, now);
+    resetReview(() => setSettings(next));
+    changeReports(reportStore.reports.map(r => r.id === report.id ? { ...r, appliedAt: new Date(now).toISOString() } : r));
+  }
 
   useEffect(() => {
     const navigate = () => {
@@ -85,7 +111,7 @@ export function App() {
       </div>
     </header>
     <main className="workspace" id="content">
-      <Page
+      <Suspense fallback={<p className="feedback" role="status">Loading city explorer…</p>}><Page
         title={page.title} settings={settings} analysis={analysis}
         updateSettings={change => resetReview(() => setSettings(change))}
         journey={journey} travel={travel} updateJourney={change => resetReview(() => setJourney(change))}
@@ -95,11 +121,12 @@ export function App() {
         audience={audience} changeAudience={value => resetReview(() => setAudience(value))}
         reviewed={reviewed} dispatched={dispatched}
         loadScenario={loadScenario}
+        reports={reportStore.reports} reportStorageError={reportStore.error} changeReports={changeReports} applyReport={applyReport}
         markReviewed={() => { setReview(reviewKey); setDispatchTime(null); }}
         simulateDispatch={() => {
           if (reviewed && !dispatched && plan.results[0].deployments.length) setDispatchTime(new Date().toISOString());
         }}
-      />
+      /></Suspense>
     </main>
     <footer className="footer">
       <span>Monsoon Access Lab</span>

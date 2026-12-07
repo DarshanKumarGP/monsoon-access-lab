@@ -10,7 +10,16 @@ Allow about four minutes. Start in a fresh tab with the default **Monsoon disrup
 | 4. Review and save | Open **Brief**. Preview **Exercise alert** and **Dispatch brief**, then select **Mark reviewed** and **Simulate dispatch**. Select **Save scenario file** if you want to replay it. | The brief names the same communities and displays the simulated dispatch time in IST. Loading the saved JSON restores the inputs and starts a fresh review. |
 | 5. Test recovery | Return to **Overview**, select **Test what-if changes**, then apply **Reopen Marathahalli Underpass**. Open **Brief** again. | Care coverage rises to **42,200** modeled residents. The edited scenario starts with the alert and brief back in draft. |
 
-## Repeat offline
+## Try the v0.8 expansion
+
+Allow another two minutes, starting with the default scenario in a fresh tab.
+
+1. Open **Monitor**. Select **Try demo reports**. On the Marathahalli Underpass report, enter an exercise review note and choose **Mark locally reviewed**. The preview shows **+6,300** modeled residents within reach of care. Apply it, then check that Overview shows **42,200** within the target and Brief requires a fresh review.
+2. Export the reports if useful. Reimported reports require review. Reports persist on the device, but the exercise resets on reload unless its saved scenario is loaded from Brief.
+3. Open **Explore**, choose **Marathahalli**, select **Load detailed map · online**, then **3D**. Inspect the mapped buildings, try **2D**, and use **Fit whole pilot area**. Use **Compare travel from here** to carry a selected community into Travel.
+4. Optionally load the current forecast in **Monitor**. Values depend on the retrieval time and are forecast context. Missing connectivity leaves the planning exercise usable.
+
+## Run without a connection
 
 Download the standalone HTML and open it in your browser. The exercise, datasets, and interface are bundled in the file. The map's optional Google reference uses an internet connection. To replay saved inputs, open **Brief** and choose **Load scenario file**. [Offline release](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/latest)
 

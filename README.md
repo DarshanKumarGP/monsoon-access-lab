@@ -16,6 +16,20 @@ npm run dev
 
 Open the local URL printed by Vite. Run `npm run build` to produce the static site in `dist` and the offline HTML file in `releases`.
 
+## Information desk and city explorer
+
+**Monitor** adds context and a report-to-decision workflow. Load an optional 24-hour rainfall forecast from Open-Meteo, or open the official SACHET and IMD information pages. Forecasts show retrieval time, hourly values, and freshness. They do not automatically close roads or imply a safe route. The free weather endpoint is for this non-commercial educational demo.
+
+Choose **Try demo reports**, then review the Marathahalli Underpass reopening. Enter a review note to see the impact preview. At the default scenario and 15-minute care target, applying it brings 6,300 modeled residents back within reach of care. Travel, Relief, and Brief immediately use the changed scenario; the brief must be reviewed again. Reports older than six hours cannot be applied without a new observation.
+
+Reports and review notes stay on this device. Export reports for handoff; imports always require a new local review. The exercise itself starts from its preset after reload. Save its inputs from **Brief** to resume the same scenario. Local review is not authenticated verification, and dismissal does not reverse an applied change.
+
+**Explore** adds a separate interactive city map. Select a neighborhood, choose **Load detailed map · online**, and switch to **3D** to see mapped building heights. Use **2D**, **Fit whole pilot area**, fullscreen, and the standard-map fallback as needed. **Compare travel from here** carries the selected community into Travel. The bundled map and all exercise calculations remain available offline. Building geometry provides context; it does not represent flood depths or verified road conditions.
+
+## Browser checks
+
+After `npm run build`, run `npm run test:browser`. On Windows the test configuration uses installed Google Chrome. On other platforms first run `npx playwright install chromium`. CI installs Chromium and runs the same tests before publishing. The suite checks report review and shared-scenario changes, weather/cache/failure handling, map controls, 320-pixel layouts, imported text, and the standalone HTML with external requests blocked.
+
 ## Demonstration
 
 For a four-minute path with expected results, use the [reviewer walkthrough](DEMO.md).
@@ -41,6 +55,8 @@ The relief planner enumerates every combination within the one- or two-site limi
 Review and dispatch actions are local exercise states. Both documents carry the exercise label. The versioned JSON scenario file carries the exercise inputs and selected relief sites. Review and simulated dispatch status are session-local. Scenario files are read in the browser.
 
 - [Build plan](PLAN.md)
+- [Expansion research and product sequence](RESEARCH.md)
+- [Security and privacy boundaries](SECURITY.md)
 - [Data sources and current validation](SOURCES.md)
 - [Codex Evidence Pack](EVIDENCE.md)
 - [Contest submission links](SUBMISSION.md)

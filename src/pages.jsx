@@ -97,6 +97,7 @@ export function OverviewPage({ title, analysis, settings, updateSettings }) {
   const [layer, setLayer] = useState("access");
   return <>
     <PageHeading title={title} copy="Choose a scenario to see which trips still work, who loses access to care, and where relief can help." analysis={analysis} overview />
+    <div className="start-strip"><div><span className="eyebrow">A CONNECTED PLANNING WORKSPACE</span><strong>Understand the situation. Choose your next move.</strong></div><a href="#/monitor"><Radio size={17} />Review reports</a><a href="#/explore"><Layers3 size={17} />Explore the city</a></div>
     <a className="button-secondary timetable-link" href="#/overview/impact"><GitCompareArrows size={16} aria-hidden="true" />Test what-if changes</a>
     <div className="stats" aria-live="polite">
       <Stat icon={HeartPulse} tone="mint" title="Within reach of care" value={number(analysis.coverage.covered)} help={"Of " + number(analysis.coverage.total) + " modeled residents"} />

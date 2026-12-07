@@ -1,5 +1,20 @@
 # Monsoon Access Lab build plan
 
+## Expansion after the accepted baseline
+
+The first plan reached v0.7.1 acceptance. On 4 December 2026 the owner authorized research and expansion. [Product research and delivery sequence](RESEARCH.md) now governs the next iterations while retaining the original acceptance criteria below.
+
+| Target | Iteration | Exit criteria | Status |
+| --- | --- | --- | --- |
+| 4–7 December | v0.8 information to decision | Optional timestamped forecast, locally reviewed reports with impact preview, shared-scenario application, optional 3D explorer, responsive layout, failure handling, tested build and public deployment | Implementation and local acceptance complete; publishing |
+| 7–10 December | Shared coordination | Optional self-hosted backend with roles, validated writes, concurrency and audit tests; free standalone path preserved | Planned |
+| 11–13 December | Geographic depth | Larger licensed street sample and mode-specific constraints, explicit coverage, reproducible routing checks | Planned |
+| 14–16 December | Response capacity | Resource and facility constraints with clear explanations and verified examples | Planned |
+| 17–19 December | Acceptance and demonstration | User walkthrough, mobile/keyboard/performance review, security checks, release and updated evidence | Planned |
+| 20–28 December | Buffer and submission | Resolve findings and verify all submission links before the planned 29 December deadline | Reserved |
+
+Dates are targets, not completion claims. Research-dependent features may be narrowed to preserve a reliable deliverable.
+
 ## Understand
 
 When monsoon road closures disrupt a city, incident coordinators need to know which trips still work, which communities lose access to essential services, and where a limited relief team could help. The same closures can shift congestion onto alternate roads and break bus services while leaving reachable metro connections intact.

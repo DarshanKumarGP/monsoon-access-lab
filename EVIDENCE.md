@@ -1,5 +1,15 @@
 # Codex Evidence Pack
 
+## v0.8 expansion, 4–7 December 2026
+
+- **Understand and Plan:** Compared documented capabilities of Flood Hub, SACHET, Ushahidi, Conveyal, Google Maps, OpenFreeMap, and Open-Meteo. Recorded cost, data, trust, accessibility, and operational limits. The updated sequence prioritizes information-to-decision, then shared coordination, broader routing, and response capacity. [Research](RESEARCH.md) · [Plan](PLAN.md)
+- **Build:** Added a dedicated Monitor page, optional forecast retrieval with validation and caching, a persistent local report register, explicit review, an impact preview, and application to the existing shared scenario. Added a lazy-loaded MapLibre city explorer with 2D/3D controls, optional mapped buildings, neighborhood selection, fullscreen, and standard-map fallback. [Monitor](src/Monitor.jsx) · [Report model](src/reports.mjs) · [Explorer](src/CityExplorer.jsx)
+- **Test and Review:** All 49 deterministic tests and nine production-browser tests passed on 7 December. Browser checks cover the report-to-brief flow, entry/export, expired reports, unavailable storage, forecast loading/cache/failure, camera transitions, 320-pixel layouts, unsafe imported text, unavailable WebGL, and the standalone file with external requests blocked. Review found and fixed water-ring conversion, a transient stale-forecast label, and interrupted neighborhood camera transitions. [Unit tests](test) · [Browser acceptance tests](e2e/expansion.spec.js)
+- **Real-service checks:** On 7 December, fetched a current Open-Meteo forecast and loaded OpenFreeMap style and vector tiles successfully. Inspected desktop and 390-pixel screenshots of actual building extrusions. No page errors or content-policy violations were observed during that check. Live availability is not a service guarantee.
+- **Document and Automate:** Updated the walkthrough, provenance, privacy boundaries, and agent instructions. Added browser tests to both CI and the Pages publishing gate. Packaging now includes a generated content security policy, a self-contained map worker, and transitive runtime license notices. [Security](SECURITY.md) · [Walkthrough](DEMO.md) · [Workflows](.github/workflows)
+
+The earlier model-setting evidence below remains scoped to the recorded December 2–3 turns. No additional model identifier or reasoning-effort setting is inferred for this expansion.
+
 Monsoon Access Lab uses Codex across all eight stages of a tabletop planning tool for East Bengaluru. The evidence below links design decisions, source validation, code, tests, and public release records. [Live app](https://darshankumargp.github.io/monsoon-access-lab/) · [Reviewer walkthrough](DEMO.md) · [Submission links](SUBMISSION.md)
 
 ## Selection and first implementation

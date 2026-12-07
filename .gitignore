@@ -3,3 +3,6 @@ dist-offline/
 releases/
 node_modules/
 *.log
+test-results/
+playwright-report/
+.qa/
