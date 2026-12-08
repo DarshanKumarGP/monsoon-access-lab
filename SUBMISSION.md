@@ -11,9 +11,11 @@
 | Codex Evidence Pack Link | [Codex Evidence Pack](https://github.com/DarshanKumarGP/monsoon-access-lab/blob/main/EVIDENCE.md) |
 | Live Project URL / Runnable Release Link | [Live project](https://darshankumargp.github.io/monsoon-access-lab/) |
 
-The [v0.8.0 standalone HTML](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/download/v0.8.0/monsoon-access-lab.html) is the runnable release. Its SHA-256 matches the tested build: `96a8a192ffc259c300d22f25921445bab4b54b7bf0187d386c42ca0e491ef910`. Run the exercise by opening the downloaded HTML in a browser. [Release details](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/tag/v0.8.0) · [Deployment record](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/47805348330)
+The [v0.9.1 standalone HTML](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/download/v0.9.1/monsoon-access-lab.html) runs by opening it in a browser. Its downloaded SHA-256 matches the tested build: `0d98cebbc46b44f7333ab44fd73322e0424c0531c8cc620a7175784887b1ebdf`.
 
-The expansion adds Monitor, locally reviewed disruption reports, optional weather context, and an interactive 2D/3D city explorer. The live build and downloaded artifact were verified on 7 December 2026 after 49 deterministic tests and nine browser tests. [Updated research](RESEARCH.md) · [Current plan](PLAN.md)
+For authenticated sharing, download the [v0.9.1 team server](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/download/v0.9.1/monsoon-team-server.tar.gz). Extract it and follow [the setup guide](COORDINATION.md); Node.js 24.16 or newer is required, with no npm install or paid service needed for the prebuilt archive. Its downloaded SHA-256 is `6eaf19d8f1d2d652a4d7120b426233dbdf6701dc35e48dd6aba5d32d894961a2`. GitHub Pages and the HTML remain standalone. [Release details](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/tag/v0.9.1) · [Deployment record](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/48014156098)
+
+The expansion includes Monitor, optional forecast context, the 2D/3D explorer, and an optional shared workspace with roles, independent review, revision conflict handling, decision history and backup/restore. The live build and both downloaded artifacts were verified on 8 December 2026 after **56 Node tests and 14 browser tests**. The downloaded server was initialized and authenticated in a clean directory. [Updated research](RESEARCH.md) · [Current plan](PLAN.md)
 
 ## Review in four minutes
 

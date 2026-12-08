@@ -40,7 +40,7 @@ The acceptance path is three distinct accounts: report, independent review, coor
 
 ## Architecture and trust
 
-Retain React/Vite and the independently tested routing model. Keep weather, reports, and map feature preparation in separate modules. Optional remote services must fail without breaking the planning workflow. Reports remain on the device unless the user exports them. Apply a report only after local review and a fresh impact preview; preserve other closures and invalidate reviewed briefs after changes. No GPS, personal contacts, tracking, API secrets, or automated messaging is needed for this slice.
+Retain React/Vite and the independently tested routing model. Keep weather, reports, and map feature preparation in separate modules. Optional remote services must fail without breaking the planning workflow. Monitor reports remain on the device unless exported; Team observations are deliberately submitted to the authenticated server. Apply a report only after review and a fresh impact preview; preserve other closures and invalidate reviewed briefs after changes. No GPS, personal contacts, tracking, API secrets, or automated messaging is needed for these iterations.
 
 Use a separate explorer for richer geography, leaving task maps focused on decisions. 3D building heights describe mapped structures, not simulated flood depths. Clearly distinguish forecast context, static geography, user-entered reports, and synthetic exercise results.
 

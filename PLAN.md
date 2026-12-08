@@ -7,7 +7,7 @@ The first plan reached v0.7.1 acceptance. On 4 December 2026 the owner authorize
 | Target | Iteration | Exit criteria | Status |
 | --- | --- | --- | --- |
 | 4–7 December | v0.8 information to decision | Optional timestamped forecast, locally reviewed reports with impact preview, shared-scenario application, optional 3D explorer, responsive layout, failure handling, tested build and public deployment | Complete, 7 December 2026 |
-| 7–10 December | v0.9 shared coordination | Optional self-hosted backend with roles, validated writes, concurrency and audit tests; free standalone path preserved | Implemented and locally verified, 8 December 2026; publication verification follows |
+| 7–10 December | v0.9 shared coordination | Optional self-hosted backend with roles, validated writes, concurrency and audit tests; free standalone path preserved | Complete; v0.9.1 live app and runnable server verified, 8 December 2026 |
 | 11–13 December | Geographic depth | Larger licensed street sample and mode-specific constraints, explicit coverage, reproducible routing checks | Planned |
 | 14–16 December | Response capacity | Resource and facility constraints with clear explanations and verified examples | Planned |
 | 17–19 December | Acceptance and demonstration | User walkthrough, mobile/keyboard/performance review, security checks, release and updated evidence | Planned |
