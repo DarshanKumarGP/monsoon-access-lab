@@ -10,6 +10,7 @@ test("reports preview impact, update the shared exercise, reset brief review and
   await page.getByRole("link", { name: "Monitor", exact: true }).click();
   await page.getByRole("button", { name: "Try demo reports" }).click();
   const card = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Marathahalli Underpass" }) });
+  await expect(card.getByLabel("What did you check?")).toBeVisible({ timeout: 5000 });
   await expect(card.getByRole("button", { name: "Apply to exercise" })).toHaveCount(0);
   await card.getByLabel("What did you check?").fill("Reviewed the demo reopening against the exercise.");
   await card.getByRole("button", { name: "Mark locally reviewed" }).click();
