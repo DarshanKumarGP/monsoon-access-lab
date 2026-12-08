@@ -21,7 +21,7 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
-      - run: test -s dist/index.html && test -s releases/monsoon-access-lab.html
+      - run: test -s dist/index.html && test -s releases/monsoon-access-lab.html && test -s releases/monsoon-team-server.tar.gz
 
   release:
     runs-on: ubuntu-latest
@@ -37,8 +37,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Attach runnable HTML to the tagged release
-        run: gh release create "$RELEASE_TAG" --verify-tag --generate-notes releases/monsoon-access-lab.html
+      - name: Attach standalone app and runnable team server to the tagged release
+        run: gh release create "$RELEASE_TAG" --verify-tag --generate-notes releases/monsoon-access-lab.html releases/monsoon-team-server.tar.gz
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}

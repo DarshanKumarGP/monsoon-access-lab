@@ -6,3 +6,9 @@ node_modules/
 test-results/
 playwright-report/
 .qa/
+coordination-data/
+*.sqlite
+*.sqlite-*
+*.db
+.env
+.env.*

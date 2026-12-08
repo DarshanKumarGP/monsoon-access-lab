@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useEffect, useMemo, useState } from "react";
-import { Activity, Box, CloudRain, FileText, LayoutGrid, LifeBuoy, Radio, Route } from "lucide-react";
+import { Activity, Box, CloudRain, FileText, LayoutGrid, LifeBuoy, Radio, Route, Users } from "lucide-react";
 import { BriefPage, ImpactPage, OverviewPage, ReliefPage, TimetablePage, TravelPage } from "./pages.jsx";
 import { audiences, initialScenario, reliefChoices, scenarioAnalysis, travelChoices } from "./exercise.mjs";
 import { readScenarioFile } from "./scenario-file.mjs";
@@ -7,6 +7,7 @@ import { MonitorPage } from "./Monitor.jsx";
 import { proposedReportSettings, readReports, reportKey, saveReportStore } from "./reports.mjs";
 
 const CityExplorer = lazy(() => import("./CityExplorer.jsx"));
+const CoordinationPage = lazy(() => import("./Coordination.jsx").then(module => ({ default: module.CoordinationPage })));
 
 function loadReports() {
   try { const saved = localStorage.getItem(reportKey); return { reports: saved ? readReports(saved, Date.now(), true) : [], error: "" }; }
@@ -16,6 +17,7 @@ function loadReports() {
 const pages = [
   { id: "overview", label: "Overview", title: "Plan for flood disruptions", icon: LayoutGrid, view: OverviewPage },
   { id: "monitor", label: "Monitor", title: "From reports to response", icon: Radio, view: MonitorPage },
+  { id: "coordinate", label: "Team", title: "Coordinate a shared response", icon: Users, view: CoordinationPage },
   { id: "explore", label: "Explore", title: "See the bigger picture", icon: Box, view: CityExplorer },
   { id: "travel", label: "Travel", title: "Compare ways to travel", icon: Route, view: TravelPage },
   { id: "relief", label: "Relief", title: "Plan where to send teams", icon: LifeBuoy, view: ReliefPage },
@@ -111,7 +113,7 @@ export function App() {
       </div>
     </header>
     <main className="workspace" id="content">
-      <Suspense fallback={<p className="feedback" role="status">Loading city explorer…</p>}><Page
+      <Suspense fallback={<p className="feedback" role="status">Loading workspace…</p>}><Page
         title={page.title} settings={settings} analysis={analysis}
         updateSettings={change => resetReview(() => setSettings(change))}
         journey={journey} travel={travel} updateJourney={change => resetReview(() => setJourney(change))}

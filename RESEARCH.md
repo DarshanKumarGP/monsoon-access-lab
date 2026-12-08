@@ -24,6 +24,14 @@ These comparisons are based on public documentation, not hands-on benchmarking o
 
 ## Delivery sequence
 
+### Shared coordination decision, 8 December 2026
+
+Use Node's built-in SQLite instead of a mandatory hosted database. The [Node 24.16 SQLite API](https://nodejs.org/download/release/v24.16.0/docs/api/sqlite.html) provides transactions and consistent backups without a native npm dependency. Synchronous database operations are bounded for a small team (500 reports, 50 accounts); this design is not intended for citywide ingestion. Keep the frontend and API on one origin; public Pages continues to offer the standalone experience.
+
+Following [OWASP session guidance](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), use HttpOnly same-site cookies with expiry and revocation, rather than storing authentication tokens in browser storage. [OWASP CSRF guidance](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) informs exact-origin validation plus a session token on writes. The chosen scrypt parameters are one of the equivalent settings in [OWASP password storage guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). These are design references, not a security certification.
+
+The acceptance path is three distinct accounts: report, independent review, coordinator preview/application, then explicit scenario loading and brief invalidation. Include competing writes, failed connections, revoked accounts, persistence, recovery, and a runnable server artifact. A second person reviews the source; no report becomes verified merely because it was entered by a logged-in user.
+
 1. **Information to decision, v0.8:** Monitor page, forecast context, local report register, impact preview, reviewed application, city explorer, and responsive navigation. Check invalid input, stale information, cache failures, report lifecycle, unchanged core outputs, online/offline fallback, and mobile layouts.
 2. **Shared coordination:** Optional self-hosted Node/SQLite service behind a repository interface. Add authenticated roles, server-side validation, optimistic concurrency, rate limits, audit records, backup/restore, and tests before sharing records between users. Keep the static demo and standalone release. A local browser register is not a multi-user backend or secure audit trail.
 3. **Geographic depth:** Expand the sourced street graph and mode restrictions, align transit access with street paths, show data coverage boundaries, and add a dated facility status workflow. Proceed only with reproducible, licensed inputs and topology tests.

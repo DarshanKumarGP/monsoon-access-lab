@@ -6,7 +6,7 @@ Monsoon Access Lab is a tabletop planning tool for disruptions to roads and esse
 
 Open the [live app](https://darshankumargp.github.io/monsoon-access-lab/), or download the standalone `monsoon-access-lab.html` from a GitHub Release and open it directly. The file includes its scripts, styles, fonts, and map data. In the source checkout, `site/index.html` links to these entry points.
 
-For development, install Node.js 22 or newer and run:
+For development, install Node.js 24.16 or newer and run:
 
 ~~~sh
 npm ci
@@ -15,6 +15,12 @@ npm run dev
 ~~~
 
 Open the local URL printed by Vite. Run `npm run build` to produce the static site in `dist` and the offline HTML file in `releases`.
+
+## Shared coordination
+
+**Team** adds an optional, free Node.js/SQLite service with individual accounts, reporter/reviewer/coordinator/admin roles, independent report review, shared planning scenarios, revision conflicts, and an attributed decision history. Apply a reviewed observation to the team scenario, then deliberately load it into your planning pages. Your brief returns to draft. The public Pages site and offline HTML stay standalone; shared authentication and storage run on the optional server.
+
+After building, run `npm run coordination:init` once, save the generated admin password privately, then run `npm run coordination`. Open `http://127.0.0.1:4174/#/coordinate`. The prebuilt `monsoon-team-server.tar.gz` release also runs directly with Node, without npm dependencies. See the [team setup, roles, backup and recovery guide](COORDINATION.md) for local and remote operation. Remote sharing requires an operator-managed HTTPS host; this is not provisioned by Pages.
 
 ## Information desk and city explorer
 

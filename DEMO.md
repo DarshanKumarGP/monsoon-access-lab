@@ -1,5 +1,18 @@
 # Reviewer walkthrough
 
+## Optional shared-team demonstration (v0.9)
+
+First follow the [team setup guide](COORDINATION.md). Use three separate browser profiles or private sessions with reporter, reviewer and coordinator accounts. This workflow runs on the optional team server, not GitHub Pages.
+
+1. Reporter: open **Team → Submit observation**, select **Marathahalli Underpass**, choose **Available again**, keep the current observation time, and enter a clearly labeled exercise note. Submit it. The shared scenario remains at **35,900** residents within care reach.
+2. Reviewer: **Refresh team**, record a decision note and **Review report**. The preview shows **+6,300** residents; the reviewer cannot apply it. A report's author cannot review their own report.
+3. Coordinator: **Refresh team** and **Apply to team scenario**. Revision advances to **2**, covering **42,200** residents. Choose **Load team scenario** to update local planning pages and return the brief to draft. Refreshing alone does not change the local exercise.
+4. Open **History** to see the different authors of the submission, review and application. In **All** reports, inspect the applied record. Show a competing edit from another coordinator: the older action is rejected until its view is refreshed.
+
+The public **Team** page explains the same workflow and links the runnable setup. It does not present a simulated login as real multi-user storage.
+
+## Core four-minute walkthrough
+
 Allow about four minutes. Start in a fresh tab with the default **Monsoon disruption** scenario, a 15-minute care target, and zero modeled transit uptake. [Open Monsoon Access Lab](https://darshankumargp.github.io/monsoon-access-lab/)
 
 | Step | Action | Expected result |

@@ -1,5 +1,16 @@
 # Codex Evidence Pack
 
+## v0.9 shared coordination, 8 December 2026
+
+- **Understand and Plan:** Followed the authorized optional self-hosted service iteration. Checked Node 24.16 SQLite, OWASP sessions, CSRF and password-storage guidance. Chose a same-origin server and preserved the public static/offline path without a paid service. [Research](RESEARCH.md#shared-coordination-decision-8-december-2026) · [Operating guide](COORDINATION.md)
+- **Build:** Added reporter/reviewer/coordinator/admin accounts, independent review, expiry enforcement, shared scenario publication/application, revision checks, attributed history, password/session lifecycle, account disable, bounded requests, and console backup/restore. Browser access goes through a repository module. Local Monitor records remain separate. [Server](server) · [Team page](src/Coordination.jsx) · [Repository client](src/coordination-client.mjs)
+- **Test:** All **56 Node tests** and **14 browser tests** passed locally on 8 December. New checks cover three independent signed-in sessions, stale revisions, source text rendered inertly, server authorization, self-review rejection, stale reports, sessions/CSRF/origin/Host, size/rate limits, persistence and recovery. An injected audit failure proves scenario/report writes roll back together. Audit pagination retains older events. [Server tests](test/coordination.test.mjs) · [Browser tests](e2e/coordination.spec.js)
+- **Review:** Browser acceptance caught a password-change navigation state left on Account; sign-in now starts in Reports and clears password fields. Inspected desktop and 320-pixel team layouts. A dropped request retains the user's draft and asks for refresh before retry. Existing routing, local reports, weather, maps and offline checks still pass. Runtime dependency audit found zero known vulnerabilities on this date.
+- **Document and Automate:** Added role/setup/recovery documentation and security boundaries. Build produces a standalone HTML and a team-server archive from an explicit source allowlist. A browser test extracts the archive into a clean directory and signs in without npm install. CI and Pages retain their test gates, and release automation attaches both runnable artifacts.
+- **Ship:** Local build and acceptance complete; GitHub deployment and release verification will be recorded after publishing.
+
+No new model identifier or reasoning-effort setting is inferred for this iteration; earlier verified settings remain scoped to their recorded turns.
+
 ## v0.8 expansion, 4–7 December 2026
 
 - **Understand and Plan:** Compared documented capabilities of Flood Hub, SACHET, Ushahidi, Conveyal, Google Maps, OpenFreeMap, and Open-Meteo. Recorded cost, data, trust, accessibility, and operational limits. The updated sequence prioritizes information-to-decision, then shared coordination, broader routing, and response capacity. [Research](RESEARCH.md) · [Plan](PLAN.md)
