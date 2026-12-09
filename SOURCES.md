@@ -10,6 +10,22 @@
 
 Road, water, locality and mapped care derivatives in `src/data/openstreetmap-east.json` are distributed under ODbL 1.0. WorldPop data remain in their own file under the source terms. The repository MIT license covers the application code.
 
+## Multimodal street coverage, 9 December 2026
+
+The two independently clipped OpenStreetMap API downloads contain Marathahalli and Hoodi. The December 9 graphs contain respectively 587 and 712 distinct routable way IDs. Separate rows for each permitted mode can reference the same way. Both minimized inputs in `data-sources/` and the derived `src/data/*-modes.json` databases are available under ODbL 1.0. Sources: [Marathahalli bounding box](https://api.openstreetmap.org/api/0.6/map?bbox=77.688,12.948,77.705,12.963), [Hoodi bounding box](https://api.openstreetmap.org/api/0.6/map?bbox=77.702,12.981,77.722,13.001), [OpenStreetMap attribution and license](https://www.openstreetmap.org/copyright).
+
+The minimized inputs retain coordinates, shared node references, way IDs and selected routing tags. Raw download SHA-256 values are embedded in both the minimized and generated files. To rebuild from the checked-in snapshots, run:
+
+```sh
+python scripts/prepare_multimodal.py marathahalli
+python scripts/prepare_multimodal.py hoodi
+python scripts/test_multimodal.py
+```
+
+The importer clips at node boundaries and preserves intersections by OSM node identity. Mode-specific permissions take precedence over general access tags. Default motor-vehicle one-way rules apply to bicycles unless overridden and pedestrians follow explicit foot-direction rules. Applicable conditional access/direction rules are excluded conservatively. Barrier nodes without modeled permission split paths. Local permissions, turn restrictions, sidewalk continuity, gradients, direction-specific access tags and live hazards are outside this model. See [OSM access](https://wiki.openstreetmap.org/wiki/Key:access) and [OSM one-way tagging](https://wiki.openstreetmap.org/wiki/Key:oneway).
+
+Each endpoint uses the nearest eligible street node within 120 m. Dotted endpoint links are straight-line walking estimates. Each run compares paths within one boundary. Hoodi offers three mapped bus stops and two mapped metro entrances as candidate destinations. It chooses the least estimated walking time under each closure. These approach estimates end at the stop or entrance. The dated KR Puram to Pattandur Agrahara timetable continues to model the separate scheduled ride. Sai Kripa Nursing Home is an OSM clinic point. The optional time-stamped availability observation is entered by the user for this browser session. An observed service change affects only the facility note.
+
 ## Marathahalli street routing pilot
 
 The [OpenStreetMap API map extract](https://api.openstreetmap.org/api/0.6/map?bbox=77.688,12.948,77.705,12.963) was retrieved on 2 December 2026. The resulting graph contains 500 mapped ways and 1,600 coordinates under [ODbL 1.0](https://www.openstreetmap.org/copyright). The snapshot checksum is stored in `src/data/marathahalli-streets.json`. Source versions change over time.

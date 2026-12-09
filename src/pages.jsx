@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Activity, BusFront, CarFront, CircleCheck, Clock3, CloudRain, Download, FileText, Footprints, GitCompareArrows, HeartPulse, Layers3, Radio, Route, ShieldCheck, TrainFront, TriangleAlert } from "lucide-react";
 import { pilot } from "../site/data/east-bengaluru.mjs";
 import { MapPanel } from "./MapPanel.jsx";
-import { StreetPilot } from "./StreetPilot.jsx";
+const StreetPilot = React.lazy(() => import("./StreetPilot.jsx").then(module => ({ default: module.StreetPilot })));
 import { Timetable } from "./Timetable.jsx";
 import { Impact } from "./Impact.jsx";
 import { TripDetails } from "./TripDetails.jsx";
@@ -136,6 +136,7 @@ export function TravelPage({ title, analysis, settings, updateSettings, journey,
   const active = travel.routes.find(route => route.id === mode && route.path) ?? travel.preference;
   return <>
     <PageHeading title={title} copy="Check a modeled trip and see what happens when more people choose transit." analysis={analysis} />
+    <a className="button-secondary timetable-link" href="#/travel/streets">Explore mapped street routes</a>
     <a className="button-secondary timetable-link" href="#/travel/timetables"><TrainFront size={16} aria-hidden="true" />Compare scheduled bus and metro</a>
     <div className="map-workspace">
       <MapPanel analysis={analysis} layer="traffic" shownRoute={active?.path} />
@@ -168,7 +169,15 @@ export function TravelPage({ title, analysis, settings, updateSettings, journey,
       <Stat icon={TrainFront} tone="blue" title="Modeled trips moved to transit" value={number(analysis.disruption.diverted)} help="Assumes enough transit capacity" />
     </div>
     <TripDetails analysis={analysis} travel={travel} journey={journey} active={active} />
-    <StreetPilot />
+    <React.Suspense fallback={<p>Loading street routes…</p>}><StreetPilot /></React.Suspense>
+  </>;
+}
+
+export function StreetPage({title}) {
+  return <>
+    <PageHeading title={title} copy="Compare a street trip before and after a closure in Marathahalli or Hoodi." />
+    <a className="timetable-back" href="#/travel">Back to travel exercise</a>
+    <React.Suspense fallback={<p>Loading street routes…</p>}><StreetPilot /></React.Suspense>
   </>;
 }
 

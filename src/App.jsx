@@ -1,6 +1,6 @@
 import React, { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Activity, Box, CloudRain, FileText, LayoutGrid, LifeBuoy, Radio, Route, Users } from "lucide-react";
-import { BriefPage, ImpactPage, OverviewPage, ReliefPage, TimetablePage, TravelPage } from "./pages.jsx";
+import { BriefPage, ImpactPage, OverviewPage, ReliefPage, StreetPage, TimetablePage, TravelPage } from "./pages.jsx";
 import { audiences, initialScenario, reliefChoices, scenarioAnalysis, travelChoices } from "./exercise.mjs";
 import { readScenarioFile } from "./scenario-file.mjs";
 import { MonitorPage } from "./Monitor.jsx";
@@ -23,11 +23,12 @@ const pages = [
   { id: "relief", label: "Relief", title: "Plan where to send teams", icon: LifeBuoy, view: ReliefPage },
   { id: "brief", label: "Brief", title: "Prepare an exercise brief", icon: FileText, view: BriefPage }
 ];
+const streetPage = { id: "travel/streets", section: "travel", label: "Street routes", title: "Explore mapped street routes", view: StreetPage };
 const timetables = { id: "travel/timetables", section: "travel", label: "Timetables", title: "Compare scheduled transit", view: TimetablePage };
 const impact = { id: "overview/impact", section: "overview", label: "What-if", title: "Test what-if changes", view: ImpactPage };
 
 function readPage() {
-  return [...pages, timetables, impact].find(page => "#/" + page.id === window.location.hash) ?? pages[0];
+  return [...pages, streetPage, timetables, impact].find(page => "#/" + page.id === window.location.hash) ?? pages[0];
 }
 
 export function App() {

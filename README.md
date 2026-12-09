@@ -16,6 +16,10 @@ npm run dev
 
 Open the local URL printed by Vite. Run `npm run build` to produce the static site in `dist` and the offline HTML file in `releases`.
 
+## Mapped street routes
+
+Open [Travel → Explore mapped street routes](https://darshankumargp.github.io/monsoon-access-lab/#/travel/streets). Choose Marathahalli or Hoodi and compare driving, cycling, or walking with a closure. In Hoodi, choose a bus or metro approach to compare reachable stops on foot. The dashed line is the edge of the extract. The map and calculations also work in the offline release. [Data and reproduction](SOURCES.md#multimodal-street-coverage-9-december-2026)
+
 ## Shared coordination
 
 **Team** adds an optional, free Node.js/SQLite service with individual accounts, reporter/reviewer/coordinator/admin roles, independent report review, shared planning scenarios, revision conflicts, and an attributed decision history. Apply a reviewed observation to the team scenario, then deliberately load it into your planning pages. Your brief returns to draft. The public Pages site and offline HTML stay standalone; shared authentication and storage run on the optional server.

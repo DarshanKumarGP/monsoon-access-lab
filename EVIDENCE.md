@@ -1,5 +1,12 @@
 # Codex Evidence Pack
 
+## Geographic depth, 9 December 2026
+
+- Retrieved two OpenStreetMap API extracts, kept minimized snapshots and documented their bounds, date, license and transformation. Added reproducible checks for graph generation and mode permission precedence. [Source record](SOURCES.md#multimodal-street-coverage-9-december-2026)
+- Added independent walking, cycling and driving graphs, evaluated multiple transit access destinations by walking time, and exposed dated facility observations. Each selectable closure removes every eligible segment of that way. Baseline and disruption use the same endpoint snapping policy. [Routing model](src/area-routing.mjs)
+- Verified all 61 Node tests and both Python preparation tests. Browser coverage includes the 390-pixel offline view, the direct street page, mode and area switching, map expansion, facility history within a tab and the no-route case. [Geographic tests](test/geographic-depth.test.mjs) · [Browser tests](e2e/geography.spec.js)
+- Codex used the existing routing model, the OpenStreetMap documentation, a local build, and GitHub's test and deployment workflows. Added CI checks to regenerate both extracts from the pinned data before publishing.
+
 ## Coordination follow-up, 9 December 2026
 
 Added a public and offline walkthrough of the underpass report handoff using the existing report and care-access models. The optional shared server records a per-account submission reference in the same SQLite transaction as the report and audit event. A browser test delivered a report to the server, dropped its reply and retried the open draft. The team register and audit log each retained one submission for that draft. Additional checks covered server restart, cross-account use and changed content. All 57 Node tests and 14 browser tests passed locally before publication, including the offline walkthrough and packaged server sign-in. [Server tests](test/coordination.test.mjs) · [Browser acceptance](e2e/coordination.spec.js)

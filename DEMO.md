@@ -1,5 +1,11 @@
 # Reviewer walkthrough
 
+## Street routing demonstration
+
+Open **Travel → Explore mapped street routes**. For the default Marathahalli closure, switch between Drive (4.9 to 9.8 minutes), Walk (20.2 minutes both ways through the comparison), and Cycle (10.8 to 16.6 minutes). Each uses its own eligible street graph.
+
+Select **Hoodi**, keep the clinic as origin and choose **Walk to a metro entrance**. The normal result reaches Garudacharpalya entrance A in about 4.1 minutes. Switch to bus access for an 11-minute walk to Bhoruka Steel. Choose **Whitefield Road near the clinic** to see a disconnected approach. The result is bounded by the extract. A different route may exist outside it.
+
 ## Optional shared-team demonstration (v0.9)
 
 On the [public Team page](https://darshankumargp.github.io/monsoon-access-lab/#/coordinate), choose **Submit example report**, **Review example report**, then **Apply example reopening**. The preview adds 6,300 modeled residents within 15 minutes of care. Applying it takes walkthrough coverage from 35,900 to 42,200. **Restart walkthrough** resets the example.

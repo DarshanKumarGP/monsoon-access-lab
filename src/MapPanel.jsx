@@ -65,9 +65,16 @@ function layoutLabels(instance, group) {
 
 function addOverlay(group, analysis, layer, shownRoute, relief, streetTrip, streetView) {
   if (streetTrip) {
-    const { normal, disruption, closed, endpoints } = streetTrip;
+    const { normal, disruption, closed } = streetTrip;
     const route = streetView === "normal" ? normal : disruption;
-    if (route) {
+    const endpoints = [streetTrip.start.place.location, route?.end.place.location ?? streetTrip.endpoints[1]];
+    const names = [streetTrip.start.place.name, route?.end.place.name ?? streetTrip.endpointNames[1]];
+    L.polyline(streetTrip.streets, { color: "#719298", weight: 1.4, opacity: .65, interactive: false }).addTo(group);
+    L.rectangle(streetTrip.bounds, { color: "#e2bb7c", weight: 2, dashArray: "7 5", fill: false, interactive: false }).addTo(group);
+    if (route && endpoints[0] !== endpoints[1]) {
+      for (const [point, node] of [[endpoints[0], route.coordinates[0]], [endpoints[1], route.coordinates.at(-1)]]) {
+        L.polyline([point,node], { color: "#f1ead7", weight: 3, dashArray: "2 4", interactive: false }).addTo(group);
+      }
       L.polyline(route.coordinates, { color: "#0d1c34", weight: 10, interactive: false }).addTo(group);
       L.polyline(route.coordinates, { color: tones.detour, weight: 5.5, interactive: false }).addTo(group);
     }
@@ -76,7 +83,7 @@ function addOverlay(group, analysis, layer, shownRoute, relief, streetTrip, stre
     }
     endpoints.forEach((point, index) => {
       if (index && point === endpoints[0]) return;
-      const name = streetTrip.endpointNames[index];
+      const name = names[index];
       addPoint(group, point, name, index ? "#f3f8ff" : tones.detour, index ? "B" : "A").bindPopup(element("strong", name));
     });
     return;
@@ -198,7 +205,7 @@ function MapSurface({ analysis, layer, setLayer, shownRoute, relief, map, initia
     addOverlay(overlay.current, analysis, layer, shownRoute, relief, streetTrip, streetView);
     layoutLabels(handle.instance, overlay.current);
   }, [analysis, layer, shownRoute, relief, streetTrip, streetView]);
-  const title = streetTrip ? "Marathahalli street map" : "East Bengaluru";
+  const title = streetTrip ? streetTrip.areaName + " street map" : "East Bengaluru";
   const legend = {
     streets: [
       ...((streetView === "normal" ? streetTrip?.normal : streetTrip?.disruption) ?
@@ -220,7 +227,7 @@ function MapSurface({ analysis, layer, setLayer, shownRoute, relief, map, initia
     <div className="panel-heading">
       <div className="title-with-icon"><MapIcon size={18} /><div><h2 id={headingId}>{title}</h2>
         <p>{googleMode ? "Google Maps reference · Marathahalli · online" : streetTrip ?
-          "OpenStreetMap roads · modeled drive times." : relief ? relief.name + " · access after deployment." :
+          "OpenStreetMap · " + streetTrip.profile + " routes within the dashed boundary." : relief ? relief.name + " · access after deployment." :
           referenceText[layer] ?? referenceText.exercise}</p></div></div>
       <div className="map-actions">
         {setLayer && <select className="map-select" aria-label="Map layer" disabled={googleMode} value={layer} onChange={event => setLayer(event.target.value)}>
@@ -249,9 +256,9 @@ function MapSurface({ analysis, layer, setLayer, shownRoute, relief, map, initia
         <span key={label}><i style={{ "--swatch": tone }} />{label}</span>)}
       </div>}
       <div className="map-actions">
-        <button className="text-button" type="button" aria-pressed={googleMode} onClick={toggleGoogle}>
+        {streetTrip?.areaName !== "Hoodi" && <button className="text-button" type="button" aria-pressed={googleMode} onClick={toggleGoogle}>
           {googleMode ? "Back to exercise map" : "Google reference · Marathahalli"}
-        </button>
+        </button>}
         <a className="google-map-link" href={googleUrl} target="_blank" rel="noreferrer" title="Open the exercise map area in a new tab for geographic reference">
           Open this area in Google Maps <ExternalLink size={13} aria-hidden="true" />
         </a>
@@ -286,7 +293,7 @@ export function MapPanel({ analysis, layer, setLayer, shownRoute, relief, street
   }
 
   return <>
-    <section className="panel map-panel" aria-label={streetTrip ? "Marathahalli street map" : "East Bengaluru map"}>
+    <section className="panel map-panel" aria-label={streetTrip ? streetTrip.areaName + " street map" : "East Bengaluru map"}>
       <MapSurface {...props} map={inlineMap} showEmbed={!expanded} expandButton={expandButton} expand={() => {
         expandedFrom.current = readView(inlineMap.current);
         setExpanded(true);
