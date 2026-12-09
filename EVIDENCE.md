@@ -4,6 +4,8 @@
 
 Added a public and offline walkthrough of the underpass report handoff using the existing report and care-access models. The optional shared server records a per-account submission reference in the same SQLite transaction as the report and audit event. A browser test delivered a report to the server, dropped its reply and retried the open draft. The team register and audit log each retained one submission for that draft. Additional checks covered server restart, cross-account use and changed content. All 57 Node tests and 14 browser tests passed locally before publication, including the offline walkthrough and packaged server sign-in. [Server tests](test/coordination.test.mjs) · [Browser acceptance](e2e/coordination.spec.js)
 
+Verified the walkthrough on the public site, matched the downloaded HTML to the local build and signed in to the extracted server. [Deployment](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/48281528202) · [v0.9.2 downloads](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/tag/v0.9.2)
+
 ## v0.9 shared coordination, 8 December 2026
 
 - **Understand and Plan:** Followed the authorized optional self-hosted service iteration. Checked Node 24.16 SQLite, OWASP sessions, CSRF and password-storage guidance. Chose a same-origin server and preserved the public static/offline path without a paid service. [Research](RESEARCH.md#shared-coordination-decision-8-december-2026) · [Operating guide](COORDINATION.md)
