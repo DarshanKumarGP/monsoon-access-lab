@@ -78,7 +78,7 @@ test("conflicts require refresh; failed requests preserve the draft; team pages 
   await expect(page.locator(".team-scenario")).toContainText("REVISION 2");
   await page.getByRole("button", { name: "Submit observation" }).click();
   await page.getByLabel("Observation", { exact: true }).fill("Keep this draft when the connection fails");
-  await page.route("**/api/coordination/reports", route => route.abort());
+  await page.route("**/api/coordination/reports", async route => { await route.fetch(); await route.abort(); });
   await page.getByRole("button", { name: "Submit to team" }).click();
   await expect(page.getByRole("status")).toContainText("Refresh before trying again");
   await expect(page.getByLabel("Observation", { exact: true })).toHaveValue("Keep this draft when the connection fails");
@@ -88,6 +88,12 @@ test("conflicts require refresh; failed requests preserve the draft; team pages 
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (view === "Reports") await page.screenshot({ path: test.info().outputPath("team-mobile.png"), fullPage: true });
   }
+  await page.getByRole("button", { name: "Reports", exact: true }).click();
+  await page.unroute("**/api/coordination/reports");
+  await page.getByRole("button", { name: "Submit to team" }).click();
+  await expect(page.getByRole("status")).toContainText("Observation submitted");
+  expect(store.snapshot("coordinator").reports.filter(r => r.note === "Keep this draft when the connection fails")).toHaveLength(1);
+  expect(store.audit("coordinator").filter(e => e.action === "report.submitted")).toHaveLength(2);
 });
 
 test("admin provisions and disables accounts; password changes revoke sessions; local publication is explicit", async ({ page }) => {
@@ -129,6 +135,15 @@ test("public and offline Team pages honestly explain the optional server and pre
   await page.goto(pathToFileURL(path.resolve("releases/monsoon-access-lab.html")).href + "#/coordinate");
   await expect(page.getByRole("heading", { name: "A free server you control" })).toBeVisible();
   await expect(page.getByRole("status")).toContainText("offline file works independently");
+  const demo = page.getByRole("region", { name: "Rehearse a team handoff" });
+  await demo.getByRole("button", { name: "Submit example report" }).click();
+  await expect(demo).toContainText("35,900");
+  await demo.getByRole("button", { name: "Review example report" }).click();
+  await expect(demo).toContainText("+6,300");
+  await demo.getByRole("button", { name: "Apply example reopening" }).click();
+  await expect(demo).toContainText("42,200");
+  await demo.getByRole("button", { name: "Restart walkthrough" }).click();
+  await expect(demo).toContainText("35,900");
   await page.getByRole("link", { name: "Overview", exact: true }).click();
   await expect(page.getByLabel("Marathahalli Underpass", { exact: true })).toBeChecked();
 });

@@ -48,7 +48,7 @@ node server/manage.mjs add-user fieldreporter reporter
 4. Teammates choose **Refresh team** to fetch the latest snapshot. **Load team scenario** replaces local closures, care availability, transit uptake and the care target. Travel, Relief and Brief recalculate; the brief returns to draft. Trip selection, relief choice and audience remain local. There is no background overwrite or automatic dispatch.
 5. A coordinator can deliberately **Publish local scenario**, with a reason and a before/after coverage comparison. The server checks the scenario revision. A conflicting change produces a refresh message, preserving the newer decision. Compare the refreshed snapshot before submitting again.
 
-Snapshots do not stream automatically. A connection failure may occur after a write committed: refresh before retrying. Reports and scenarios carry revisions to protect existing records; fresh report submission does not provide an exactly-once delivery guarantee. The pilot caps the register at 500 reports and 50 accounts. Use a new server/database for a new exercise rather than deleting its history.
+Snapshots do not stream automatically. A connection failure may occur after a write committed: refresh before retrying. Retrying an unchanged draft in the open Team page reuses its submission reference. If the first request reached the server, the retry returns the saved report and records a single submission event. Editing the observation or starting again after navigation can create a new submission. The pilot caps the register at 500 reports and 50 accounts. Use a new server/database for a new exercise rather than deleting its history.
 
 ## Share with remote teammates
 

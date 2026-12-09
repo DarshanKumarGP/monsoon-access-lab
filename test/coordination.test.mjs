@@ -177,3 +177,20 @@ test("secure origins use a host-only Secure session cookie; remote HTTP is refus
   const response = await rawFetch("http://127.0.0.1:" + server.address().port + "/api/coordination/login", { method: "POST", headers: { Host: "team.example.org", Origin: "https://team.example.org", "Content-Type": "application/json" }, body: JSON.stringify(accounts.admin) });
   assert.equal(response.status, 200); assert.match(response.headers.get("set-cookie"), /^__Host-mal-session=.*; Secure$/);
 });
+
+test("submission receipts survive restart, isolate accounts and reject changed content", async t => {
+  const { store, filename, input } = await fixture(t);
+  const draft = { ...input(), requestKey: "sample-submission-001" };
+  const first = store.submit("reporter", draft);
+  store.decide("reviewer", first.id, { revision: 1, action: "review", note: "Checked observation" });
+  const reopened = new CoordinationStore(filename);
+  try {
+    const retry = reopened.submit("reporter", draft);
+    assert.equal(retry.id, first.id);
+    assert.equal(retry.revision, 2);
+    fails(() => reopened.submit("reporter", { ...draft, note: "Different observation" }), 409);
+    fails(() => reopened.submit("reporter", { ...draft, requestKey: "" }), 400);
+    assert.notEqual(reopened.submit("reviewer", draft).id, first.id);
+    assert.equal(reopened.audit("admin").filter(e => e.action === "report.submitted").length, 2);
+  } finally { reopened.close(); }
+});

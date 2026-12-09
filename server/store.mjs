@@ -40,6 +40,10 @@ export class CoordinationStore {
       CREATE TABLE IF NOT EXISTS users (username TEXT PRIMARY KEY, role TEXT NOT NULL, password TEXT NOT NULL, disabled INTEGER NOT NULL DEFAULT 0);
       CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, username TEXT NOT NULL REFERENCES users(username), csrf TEXT NOT NULL, expires INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS reports (id TEXT PRIMARY KEY, revision INTEGER NOT NULL, document TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS submission_receipts (
+        actor TEXT NOT NULL REFERENCES users(username), request_key TEXT NOT NULL,
+        report_id TEXT NOT NULL REFERENCES reports(id), PRIMARY KEY(actor, request_key)
+      );
       CREATE TABLE IF NOT EXISTS scenario (id INTEGER PRIMARY KEY CHECK(id=1), revision INTEGER NOT NULL, document TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY AUTOINCREMENT, time TEXT NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL, target TEXT NOT NULL, detail TEXT NOT NULL);
       CREATE TRIGGER IF NOT EXISTS audit_no_update BEFORE UPDATE ON audit BEGIN SELECT RAISE(ABORT, 'Audit entries cannot be changed'); END;
@@ -159,9 +163,21 @@ export class CoordinationStore {
   submit(actor, input) {
     return this.transaction(() => {
       this.authorize(actor);
-      requireThat(this.db.prepare("SELECT COUNT(*) AS n FROM reports").get().n < 500, 409, "The pilot register is full (500 reports). Export a backup before starting a new exercise server.");
+      const key = input.requestKey;
       const report = { ...createReport(input, this.now(), randomUUID()), author: actor, reviewer: null, appliedBy: null };
+      if (key !== undefined) {
+        requireThat(typeof key === "string" && /^[a-zA-Z0-9_-]{16,80}$/.test(key), 400, "Invalid submission reference.");
+        const receipt = this.db.prepare("SELECT report_id FROM submission_receipts WHERE actor=? AND request_key=?").get(actor, key);
+        if (receipt) {
+          const existing = this.report(receipt.report_id);
+          const sameObservation = ["assetId", "condition", "source", "observedAt", "note"].every(field => existing[field] === report[field]);
+          requireThat(sameObservation, 409, "This submission reference already belongs to a different observation.");
+          return existing;
+        }
+      }
+      requireThat(this.db.prepare("SELECT COUNT(*) AS n FROM reports").get().n < 500, 409, "The pilot register is full (500 reports). Export a backup before starting a new exercise server.");
       this.db.prepare("INSERT INTO reports VALUES (?,1,?)").run(report.id, JSON.stringify(report));
+      if (key !== undefined) this.db.prepare("INSERT INTO submission_receipts VALUES (?,?,?)").run(actor, key, report.id);
       this.log(actor, "report.submitted", report.id, { assetId: report.assetId, condition: report.condition });
       return this.report(report.id);
     });

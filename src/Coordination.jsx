@@ -1,9 +1,11 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { ArrowRight, CheckCheck, ClipboardList, History, LockKeyhole, RefreshCw, Send, ShieldCheck, Users } from "lucide-react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowRight, ClipboardList, History, LockKeyhole, RefreshCw, Users } from "lucide-react";
 import { createTeamRepository } from "./coordination-client.mjs";
 import { canReview, canCoordinate, roles } from "./coordination-model.mjs";
 import { reportAssets, reportSources, reportPreview, isReportStale } from "./reports.mjs";
 import { evaluateAccess, formatDispatchTime, namedClosures, whole } from "./exercise.mjs";
+
+import { HandoffDemo } from "./HandoffDemo.jsx";
 
 const guide = "https://github.com/DarshanKumarGP/monsoon-access-lab/blob/main/COORDINATION.md";
 const assets = new Map(reportAssets.map(a => [a.id, a]));
@@ -70,6 +72,22 @@ export function CoordinationPage({ title, settings, updateSettings }) {
     catch (error) { failure(error); return false; }
     finally { setBusy(false); }
   }
+  const submission = useRef(null);
+  async function submitObservation(event) {
+    event.preventDefault();
+    const observation = { ...form, observedAt: new Date(form.observedAt + ":00+05:30").toISOString() };
+    const signature = JSON.stringify([user.username, observation]);
+    if (submission.current?.signature !== signature) {
+      submission.current = { signature, key: crypto.randomUUID() };
+    }
+    const saved = await run("reports", { ...observation, requestKey: submission.current.key },
+      "Observation submitted. Another team member must review it before application.");
+    if (saved) {
+      submission.current = null;
+      setAdding(false);
+      setForm({ ...form, note: "" });
+    }
+  }
   async function signIn(event) {
     event.preventDefault(); setBusy(true); setMessage("");
     try { const result = await repository.request("login", login); setUser(result.user); setTab("reports"); setLogin({ username: "", password: "" }); setPasswords({ currentPassword: "", password: "" }); await refresh(); }
@@ -83,10 +101,7 @@ export function CoordinationPage({ title, settings, updateSettings }) {
     <div className="page-heading"><div><div className="overline">EAST BENGALURU / TEAM WORKSPACE</div><h1 id="page-title" tabIndex={-1}>{title}</h1><p>One shared scenario. Separate responsibilities. A record of every decision.</p></div><span className="status-tag"><Users size={15} />{user ? user.username + " · " + user.role : connection === "available" ? "Team server available" : "Standalone workspace"}</span></div>
     {message && <p className="feedback team-feedback" role="status">{message}</p>}
     {!user && <div className="team-intro">
-      <section className="panel team-welcome"><span className="feature-icon"><Users size={28} /></span><h2>Turn individual reports into a team decision</h2><p>The optional team server keeps reports and a common planning scenario together. Your local Monitor reports remain on this device until you deliberately submit an observation here.</p>
-        <ol className="team-steps"><li><Send size={20} /><div><strong>Report an observation</strong><span>A reporter adds the place, condition and source.</span></div></li><li><ShieldCheck size={20} /><div><strong>Get a second review</strong><span>Another team member records what they checked.</span></div></li><li><CheckCheck size={20} /><div><strong>Apply with context</strong><span>A coordinator previews impact and updates the shared plan.</span></div></li></ol>
-        <p className="source-note">All outputs remain planning exercises. The app does not send alerts or dispatch real responders.</p>
-      </section>
+      <HandoffDemo />
       <section className="panel team-setup">{connection === "available" ? <><LockKeyhole size={26} /><h2>Sign in to your team</h2><p>Use the account provided by this server's administrator.</p><form onSubmit={signIn}><label htmlFor="team-username">Username</label><input id="team-username" required autoComplete="username" maxLength={32} value={login.username} onChange={e => setLogin({ ...login, username: e.target.value })} /><label htmlFor="team-password">Password</label><input id="team-password" type="password" required autoComplete="current-password" maxLength={128} value={login.password} onChange={e => setLogin({ ...login, password: e.target.value })} /><button className="button-primary" disabled={busy}>Sign in</button></form></> : <><LockKeyhole size={26} /><h2>A free server you control</h2><p>This public version has no shared account database. Run the optional Node.js team server to coordinate between signed-in team members.</p><pre className="team-commands">npm ci{"\n"}npm run build{"\n"}npm run coordination:init{"\n"}npm run coordination</pre><p className="source-note">Open the printed server address, then sign in with the generated admin account. No paid API or cloud account is required.</p><a className="official-link" href={guide} target="_blank" rel="noreferrer">Open team setup guide <ArrowRight size={16} /></a><button className="button-secondary" disabled={busy} onClick={connect}>{busy ? "Checking server…" : "Check for team server"}</button></>}
       </section>
     </div>}
@@ -99,7 +114,7 @@ export function CoordinationPage({ title, settings, updateSettings }) {
         </section>
         <section className="panel report-register"><div className="register-heading"><div><span className="eyebrow">SHARED WITH THIS TEAM</span><h2>Team reports</h2><p>{snapshot.reports.filter(r => r.status === "pending").length} awaiting review · {snapshot.reports.length} reports in this exercise</p></div><button className="button-primary" disabled={busy} aria-expanded={adding} onClick={() => { setAdding(!adding); setForm(f => ({ ...f, observedAt: localTime() })); }}>{adding ? "Close report form" : "Submit observation"}</button></div>
           <div className="segmented" role="group" aria-label="Filter team reports">{[["active", "Active"], ["pending", "Needs review"], ["all", "All"]].map(([id, label]) => <button key={id} aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>)}</div>
-          {adding && <form className="report-form" onSubmit={async e => { e.preventDefault(); if (await run("reports", { ...form, observedAt: new Date(form.observedAt + ":00+05:30").toISOString() }, "Observation submitted. Another team member must review it before application.")) { setAdding(false); setForm({ ...form, note: "" }); } }}><div className="input-pair"><div><label htmlFor="team-asset">Road or care site</label><select id="team-asset" value={form.assetId} onChange={e => setForm({ ...form, assetId: e.target.value })}>{reportAssets.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></div><div><label htmlFor="team-condition">Reported condition</label><select id="team-condition" value={form.condition} onChange={e => setForm({ ...form, condition: e.target.value })}><option value="blocked">Unavailable</option><option value="restored">Available again</option></select></div></div><div className="input-pair"><div><label htmlFor="team-source">Source type</label><select id="team-source" value={form.source} onChange={e => setForm({ ...form, source: e.target.value })}>{reportSources.map(s => <option key={s}>{s}</option>)}</select></div><div><label htmlFor="team-time">Observed at (IST)</label><input id="team-time" required type="datetime-local" value={form.observedAt} onChange={e => setForm({ ...form, observedAt: e.target.value })} /></div></div><label htmlFor="team-observation">Observation</label><textarea id="team-observation" required maxLength={500} rows={3} value={form.note} onChange={e => setForm({ ...form, note: e.target.value })} placeholder="Record the condition and source. Leave out private personal information." /><button className="button-primary" disabled={busy}>Submit to team</button></form>}
+          {adding && <form className="report-form" onSubmit={submitObservation}><div className="input-pair"><div><label htmlFor="team-asset">Road or care site</label><select id="team-asset" value={form.assetId} onChange={e => setForm({ ...form, assetId: e.target.value })}>{reportAssets.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></div><div><label htmlFor="team-condition">Reported condition</label><select id="team-condition" value={form.condition} onChange={e => setForm({ ...form, condition: e.target.value })}><option value="blocked">Unavailable</option><option value="restored">Available again</option></select></div></div><div className="input-pair"><div><label htmlFor="team-source">Source type</label><select id="team-source" value={form.source} onChange={e => setForm({ ...form, source: e.target.value })}>{reportSources.map(s => <option key={s}>{s}</option>)}</select></div><div><label htmlFor="team-time">Observed at (IST)</label><input id="team-time" required type="datetime-local" value={form.observedAt} onChange={e => setForm({ ...form, observedAt: e.target.value })} /></div></div><label htmlFor="team-observation">Observation</label><textarea id="team-observation" required maxLength={500} rows={3} value={form.note} onChange={e => setForm({ ...form, note: e.target.value })} placeholder="Record the condition and source. Leave out private personal information." /><button className="button-primary" disabled={busy}>Submit to team</button></form>}
           <div className="report-grid">{reports.map(report => <TeamReport key={report.id + ":" + report.revision} report={report} scenario={snapshot.scenario} user={user} busy={busy} run={run} now={Math.max(now, Date.now())} />)}</div>{!reports.length && <div className="empty-register"><ClipboardList size={32} /><h3>No reports in this view</h3><p>Submit an observation or choose All to see previous decisions.</p></div>}
         </section>
       </>}

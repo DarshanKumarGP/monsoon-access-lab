@@ -2,6 +2,8 @@
 
 ## Optional shared-team demonstration (v0.9)
 
+On the [public Team page](https://darshankumargp.github.io/monsoon-access-lab/#/coordinate), choose **Submit example report**, **Review example report**, then **Apply example reopening**. The preview adds 6,300 modeled residents within 15 minutes of care. Applying it takes walkthrough coverage from 35,900 to 42,200. **Restart walkthrough** resets the example.
+
 First follow the [team setup guide](COORDINATION.md). Use three separate browser profiles or private sessions with reporter, reviewer and coordinator accounts. This workflow runs on the optional team server, not GitHub Pages.
 
 1. Reporter: open **Team → Submit observation**, select **Marathahalli Underpass**, choose **Available again**, keep the current observation time, and enter a clearly labeled exercise note. Submit it. The shared scenario remains at **35,900** residents within care reach.
