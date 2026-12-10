@@ -1,5 +1,12 @@
 # Codex Evidence Pack
 
+## Response capacity, 10 December 2026
+
+- **Understand and plan.** A community can be within the travel target while all reachable slots are taken. The [planned iteration](PLAN.md) connects travel time to demand, clinic outages, team availability and a pooled supply of outreach kits. [Assumptions](SOURCES.md#response-capacity-assumptions)
+- **Build.** Codex used the existing road graph, React planning pages and offline packaging. A [maximum-flow allocator](src/capacity.mjs) evaluates each candidate in both scenarios and checks the value of 25 more kits. Brief and saved scenarios use the same model. Reopening a file recalculates results and requires fresh review.
+- **Test and review.** [Hand-calculated cases](test/capacity.test.mjs) cover competition for clinic slots, shared supplies and inaccessible communities. An independent local enumeration of 960 small instances matched the maximum served count in every case. It varied all subsets of one clinic and two mobile sites for two communities with two requests each, clinic slots from zero to two, and shared kits from zero to four. The mobile sites held one and two slots respectively.
+- **Browser review.** The first [browser check](e2e/capacity.spec.js) assumed one team on startup. The existing exercise starts with two. Updated the test and [walkthrough](DEMO.md#response-capacity) to exercise both counts explicitly. Checked review invalidation, dispatch gating, capacity file round trips and 320-pixel standalone use with external requests blocked.
+
 ## Geographic depth, 9 December 2026
 
 - Retrieved two OpenStreetMap API extracts, kept minimized snapshots and documented their bounds, date, license and transformation. Added reproducible checks for graph generation and mode permission precedence. [Source record](SOURCES.md#multimodal-street-coverage-9-december-2026)

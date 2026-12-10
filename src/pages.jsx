@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Activity, BusFront, CarFront, CircleCheck, Clock3, CloudRain, Download, FileText, Footprints, GitCompareArrows, HeartPulse, Layers3, Radio, Route, ShieldCheck, TrainFront, TriangleAlert } from "lucide-react";
 import { pilot } from "../site/data/east-bengaluru.mjs";
+import { CapacityControls, CapacityDetails } from "./CapacityPanel.jsx";
 import { MapPanel } from "./MapPanel.jsx";
 const StreetPilot = React.lazy(() => import("./StreetPilot.jsx").then(module => ({ default: module.StreetPilot })));
 import { Timetable } from "./Timetable.jsx";
@@ -189,26 +190,30 @@ export function TimetablePage({ title }) {
   </>;
 }
 
-export function ReliefPage({ title, settings, analysis, budget, changeBudget, plans, plan, planIndex, selectPlan }) {
+export function ReliefPage({ title, settings, analysis, budget, changeBudget, capacity, changeCapacity, plans, plan, planIndex, selectPlan }) {
   const [inspection, setInspection] = useState(0);
   const outcome = plan.results[inspection];
+  const requestRows = new Map(outcome.allocation?.rows.map(row => [row.id, row]));
   const mapAnalysis = { ...analysis, disruption: analysis.incidents[inspection].model };
   const ordered = [...outcome.communities].sort((a, b) =>
     Number(b.restored) - Number(a.restored) || Number(a.covered) - Number(b.covered) || a.name.localeCompare(b.name));
   return <>
-    <PageHeading title={title} copy="Choose how many teams are available and compare how many people each plan brings within reach of care." analysis={analysis} />
+    <PageHeading title={title} copy="Compare outreach sites across two flood scenarios. Inspect either case on the map. The brief uses the active scenario." analysis={analysis} />
+    <CapacityControls {...{ capacity, changeCapacity, budget, changeBudget, outcome }} threshold={settings.threshold} sites={plan.sites} />
     <div className="map-workspace">
       <MapPanel analysis={mapAnalysis} layer="relief" relief={outcome} />
       <section className="panel inner-panel">
         <div className="panel-heading tight title-with-icon"><HeartPulse size={18} /><h2>Compare relief plans</h2></div>
+        {capacity ? <p className="muted">Plans favor the most requests served in the worst case, then the best average, then fewer teams. The map shows geographic reach.</p> : <>
         <label htmlFor="budget">Available teams</label>
         <select id="budget" value={budget} onChange={event => changeBudget(+event.target.value)}><option value="1">1 team</option><option value="2">2 teams</option></select>
-        <p className="muted">Plans favor reaching more people in the worst scenario tested. Both scenarios use the selected care-site outages.</p>
+        <p className="muted">Plans favor reaching more people in the worst scenario tested. Both scenarios use the selected care-site outages.</p></>}
         <div className="relief-list" aria-live="polite">{plans.map((option, index) => <button type="button" key={option.sites.join(",")} className="relief-choice"
           aria-pressed={planIndex === index} onClick={() => selectPlan(index)}>
           <span>{index === 0 ? "Recommended plan" : "Alternative plan"}</span>
           <strong>{option.sites.map(id => places.get(id)).join(" + ") || "Existing care sites"}</strong>
-          <small>{number(option.worstCovered)} within reach in worst case · {number(option.averageCovered)} on average</small>
+          {capacity ? <small>{option.worstServed} served in worst case · {option.averageServed} on average</small> :
+            <small>{number(option.worstCovered)} within reach in worst case · {number(option.averageCovered)} on average</small>}
           {option.longestDispatch !== null && <small>{minutes(option.longestDispatch)} longest dispatch</small>}
         </button>)}</div>
         <div className="section-gap">
@@ -220,8 +225,9 @@ export function ReliefPage({ title, settings, analysis, budget, changeBudget, pl
         <a className="button-primary wide-button" href="#/brief">Prepare brief for this plan</a>
       </section>
     </div>
+    {capacity && <CapacityDetails outcome={outcome} plan={plan} />}
     <section className="panel inner-panel section-gap">
-      <div className="panel-heading tight"><div><h2>How the selected plan performs</h2><p>Modeled residents within {settings.threshold} minutes of care. Each community is counted once.</p></div></div>
+      <div className="panel-heading tight"><div><h2>{capacity ? "Geographic reach of selected sites" : "How the selected plan performs"}</h2><p>Modeled residents within {settings.threshold} minutes of care. Each community is counted once.</p></div></div>
       <div className="table-scroll" tabIndex={0} aria-label="Scrollable relief outcomes">
         <table><thead><tr><th scope="col">Scenario</th><th scope="col">Without plan</th><th scope="col">With plan</th>
           <th scope="col">Additional people reached</th><th scope="col">Reachable outreach sites</th></tr></thead>
@@ -235,11 +241,14 @@ export function ReliefPage({ title, settings, analysis, budget, changeBudget, pl
         <p aria-live="polite">{outcome.name} · {number(outcome.total - outcome.covered)} modeled residents still outside the target</p></div></div>
       <div className="table-scroll" tabIndex={0} aria-label="Scrollable community relief outcomes">
         <table><thead><tr><th scope="col">Community</th><th scope="col">Without plan</th><th scope="col">With plan</th>
-          <th scope="col">Result</th><th scope="col">Modeled residents</th></tr></thead>
+          <th scope="col">Result</th><th scope="col">Modeled residents</th>
+          {capacity && <><th scope="col">Served / requests</th><th scope="col">Unmet</th></>}</tr></thead>
           <tbody>{ordered.map(place => <tr key={place.id}><th scope="row">{place.name}</th>
             <td>{careMinutes(place.before)}</td><td>{careMinutes(place.minutes)}</td>
             <td className={place.restored ? "relief-gained" : undefined}>{place.restored ? "Newly within target" :
-              place.covered ? "Already within target" : "Outside target"}</td><td>{number(place.residents)}</td></tr>)}</tbody></table>
+              place.covered ? "Already within target" : "Outside target"}</td><td>{number(place.residents)}</td>
+            {capacity && <><td>{requestRows.get(place.id).served} / {requestRows.get(place.id).requests}</td>
+              <td>{requestRows.get(place.id).unmet}</td></>}</tr>)}</tbody></table>
       </div>
     </section>
   </>;
@@ -281,7 +290,7 @@ function ScenarioHandoff({ snapshot, loadScenario }) {
   }
   return <section className="panel inner-panel section-gap" aria-labelledby="handoff-heading">
     <div className="panel-heading tight"><div><h2 id="handoff-heading">Save or reopen this exercise</h2>
-      <p>A scenario file carries the closures, trip, team budget, and selected relief plan. Loading a file replaces the active exercise and starts a fresh review.</p></div></div>
+      <p>A scenario file carries the closures, trip, team budget, capacity assumptions when enabled, and selected relief plan. Loading a file replaces the active exercise and starts a fresh review.</p></div></div>
     <div className="handoff-actions">
       <button className="button-secondary" type="button" onClick={() => {
         downloadFile("monsoon-exercise-scenario.json", "application/json", snapshot);

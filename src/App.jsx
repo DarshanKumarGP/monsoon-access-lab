@@ -35,6 +35,7 @@ export function App() {
   const [page, setPage] = useState(readPage);
   const [settings, setSettings] = useState(initialScenario);
   const [journey, setJourney] = useState({ from: "mara", to: "itpl" });
+  const [capacity, setCapacity] = useState(null);
   const [budget, setBudget] = useState(2);
   const [planIndex, setPlanIndex] = useState(0);
   const [audience, setAudience] = useState(audiences[0]);
@@ -71,9 +72,9 @@ export function App() {
 
   const analysis = useMemo(() => scenarioAnalysis(settings), [settings]);
   const travel = useMemo(() => travelChoices(analysis, journey.from, journey.to), [analysis, journey]);
-  const plans = useMemo(() => reliefChoices(analysis, settings.threshold, budget), [analysis, settings.threshold, budget]);
+  const plans = useMemo(() => reliefChoices(analysis, settings.threshold, budget, capacity), [analysis, settings.threshold, budget, capacity]);
   const plan = plans[planIndex] ?? plans[0];
-  const reviewKey = JSON.stringify([settings, journey, budget, planIndex, audience]);
+  const reviewKey = JSON.stringify([settings, journey, budget, planIndex, audience, capacity]);
   const reviewed = review === reviewKey;
   const dispatched = reviewed ? dispatchTime : null;
 
@@ -88,6 +89,7 @@ export function App() {
     resetReview(() => {
       setSettings(next.settings);
       setJourney(next.journey);
+      setCapacity(next.capacity ?? null);
       setBudget(next.budget);
       setPlanIndex(next.planIndex);
       setAudience(next.audience);
@@ -119,7 +121,12 @@ export function App() {
         updateSettings={change => resetReview(() => setSettings(change))}
         journey={journey} travel={travel} updateJourney={change => resetReview(() => setJourney(change))}
         budget={budget} changeBudget={value => resetReview(() => { setBudget(value); setPlanIndex(0); })}
-        plans={plans} plan={plan} planIndex={planIndex}
+        capacity={capacity} changeCapacity={value => resetReview(() => {
+          setCapacity(value);
+          if (!value && budget === 0) setBudget(1);
+          setPlanIndex(0);
+        })}
+        plans={plans} plan={plan} planIndex={plans.indexOf(plan)}
         selectPlan={value => resetReview(() => setPlanIndex(value))}
         audience={audience} changeAudience={value => resetReview(() => setAudience(value))}
         reviewed={reviewed} dispatched={dispatched}

@@ -373,3 +373,32 @@ tbody th { font-weight: 600; }
   .segmented { max-width: 100%; flex-wrap: wrap; } .segmented button { padding: .45rem; }
   .city-toolbar select { max-width: none; } .city-canvas { min-height: 380px; }
 }
+
+.capacity-panel { margin-bottom: .95rem; }
+.capacity-heading, .capacity-switch, .capacity-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.capacity-heading { justify-content: space-between; }
+.capacity-heading h3 { margin: 0; font-size: 1rem; }
+.capacity-switch { padding: .22rem; background: var(--field); border: 1px solid var(--line); border-radius: .6rem; gap: .2rem; }
+.capacity-switch button { flex: auto; color: var(--muted); background: transparent; border: 1px solid transparent; padding: .52rem .72rem; border-radius: .42rem; font-size: .87rem; font-weight: 620; }
+.capacity-switch button[aria-pressed=true] { color: var(--mint); background: #233832; border-color: #477465; }
+.capacity-inputs, .site-usage { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: .8rem; margin: 1rem 0; }
+.capacity-inputs > div { display: flex; flex-direction: column; justify-content: end; min-width: 0; }
+.capacity-inputs label { font-size: .8rem; }
+.shift-summary { border-top: 1px solid var(--line); padding-top: 1rem; font-size: .89rem; font-variant-numeric: tabular-nums; }
+.shift-summary .capacity-heading span, .site-usage span { color: var(--muted); font-size: .85rem; }
+.capacity-track { overflow: hidden; display: flex; background: var(--field); border-radius: 1rem; height: .7rem; margin: .72rem 0; }
+.capacity-track i:first-child { background: var(--mint); }
+.capacity-track i:nth-child(2) { background: var(--amber); }
+.capacity-track i:last-child { background: #a4c6ff; }
+.capacity-legend { column-gap: 1.15rem; }
+.capacity-legend strong, .site-usage strong { color: var(--mint); }
+.capacity-legend span { color: var(--amber); }
+.capacity-legend span + span { color: #a4c6ff; }
+.capacity-legend b { margin-left: auto; }
+.capacity-note p, .capacity-panel > p { font-size: .86rem; margin: .62rem 0 0; color: var(--muted); line-height: 1.5; }
+.site-usage > div { display: grid; gap: .4rem; border-left: 2px solid #477465; padding: .35rem .7rem; }
+@media (max-width: 570px) {
+  .capacity-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .capacity-inputs select { padding-right: .4rem; }
+  .capacity-legend b { margin-left: 0; }
+}

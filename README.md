@@ -16,6 +16,16 @@ npm run dev
 
 Open the local URL printed by Vite. Run `npm run build` to produce the static site in `dist` and the offline HTML file in `releases`.
 
+## Response capacity
+
+Open [Relief](https://darshankumargp.github.io/monsoon-access-lab/#/relief) and choose **Response capacity**. Set the number of teams, requests per 1,000 residents, clinic slots, slots per team and shared kits for one illustrative shift. Compare the recommended sites and an alternative when available. The scenario selector changes the map and breakdown. The dispatch brief always uses the active scenario.
+
+The planner rounds demand up per community. It assigns each request at most once through an integer maximum-flow model. Only open clinics and depot-reachable outreach sites within the selected travel time can serve that community. Every assignment uses a slot and each outreach assignment also consumes one kit from the shared supply. The model repeats the allocation with 25 extra kits at the same sites to test what more stock could change.
+
+Plans maximize the lower of the two served totals, then the average, then favor fewer teams and the geographic ranking. Unmet requests are split between those with no site in range and those with insufficient capacity within reach. Tied allocations can serve different communities. The model does not assign clinical priority, predict real demand or track stock across shifts. [Worked example](DEMO.md#response-capacity) · [Assumptions](SOURCES.md#response-capacity-assumptions)
+
+Capacity settings stay in the local exercise. Save a version 2 scenario file from Brief to share them. Opening it recomputes the allocation and clears review. Geographic-only files remain version 1 and can still be opened.
+
 ## Mapped street routes
 
 Open [Travel → Explore mapped street routes](https://darshankumargp.github.io/monsoon-access-lab/#/travel/streets). Choose Marathahalli or Hoodi and compare driving, cycling, or walking with a closure. In Hoodi, choose a bus or metro approach to compare reachable stops on foot. The dashed line is the edge of the extract. The map and calculations also work in the offline release. [Data and reproduction](SOURCES.md#multimodal-street-coverage-9-december-2026)
@@ -60,7 +70,7 @@ The map includes a dated OpenStreetMap street and water extract, community-mappe
 
 The road model assigns a fixed set of trip volumes to shortest-time paths and recomputes link travel times over 12 rounds. A link is marked heavily loaded at 85% of its assumed capacity. Bus ride times include road delays and a one-minute stop allowance per segment. Metro rail times are fixed, and closures can still affect station access walks. Each transit option boards one service and adds half its modeled headway.
 
-The relief planner enumerates every combination within the one- or two-site limit. It includes each site only in scenarios where the depot can reach it. It ranks plans by worst-case population coverage, average coverage, fewer teams, and then shorter maximum dispatch time. Each community's population is counted once. The map and community table show changes for the inspected scenario. The brief covers the active exercise scenario. A site's hours and service capacity are outside this geographic model.
+In Geographic reach mode the relief planner enumerates every combination within the one- or two-site limit. It includes each site only in scenarios where the depot can reach it. It ranks plans by worst-case population coverage, average coverage, fewer teams, and then shorter maximum dispatch time. Each community's population is counted once. The map and community table show changes for the inspected scenario. The brief covers the active exercise scenario. A site's hours and service capacity are outside this geographic model.
 
 Review and dispatch actions are local exercise states. Both documents carry the exercise label. The versioned JSON scenario file carries the exercise inputs and selected relief sites. Review and simulated dispatch status are session-local. Scenario files are read in the browser.
 

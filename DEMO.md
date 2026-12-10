@@ -1,5 +1,12 @@
 # Reviewer walkthrough
 
+## Response capacity
+
+1. Start a fresh [Relief exercise](https://darshankumargp.github.io/monsoon-access-lab/#/relief). Choose **Response capacity** and change **Available teams** to **1 team**. The two clinics serve 270 of 527 estimated requests. One team adds 100.
+2. Select **2 teams**. Each has 100 slots, but the shared stock contains 150 kits. Outreach can add at most 150 requests. The recommended plan reaches that limit, serving 420 in total and leaving 107 unmet.
+3. Inspect the other scenario. The same 107 unmet requests now include 49 outside the travel target and 58 lacking capacity. Check the site usage and community rows. Increasing stock to 175 raises the served total to 445.
+4. Set kits to zero. Only the clinics remain. Prepare and review the brief. Simulation stays disabled because there is no outreach assignment. Save the scenario and reopen it to verify a fresh review is required.
+
 ## Street routing demonstration
 
 Open **Travel → Explore mapped street routes**. For the default Marathahalli closure, switch between Drive (4.9 to 9.8 minutes), Walk (20.2 minutes both ways through the comparison), and Cycle (10.8 to 16.6 minutes). Each uses its own eligible street graph.

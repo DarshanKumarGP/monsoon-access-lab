@@ -128,6 +128,8 @@ function addOverlay(group, analysis, layer, shownRoute, relief, streetTrip, stre
       element("p", "Modeled access to care: " + minutes(place.minutes)));
     if (relief) {
       popup.append(element("p", "Without this plan: " + minutes(place.before)));
+      const row = relief.allocation?.rows.find(r => r.id === place.id);
+      if (row) popup.append(element("p", row.served + " of " + row.requests + " requests served this shift."));
       if (place.restored) popup.append(element("p", "Newly within the travel-time target."));
       if (outreach) popup.append(element("p", "Reachable outreach site in this scenario."));
     }
@@ -227,7 +229,7 @@ function MapSurface({ analysis, layer, setLayer, shownRoute, relief, map, initia
     <div className="panel-heading">
       <div className="title-with-icon"><MapIcon size={18} /><div><h2 id={headingId}>{title}</h2>
         <p>{googleMode ? "Google Maps reference · Marathahalli · online" : streetTrip ?
-          "OpenStreetMap · " + streetTrip.profile + " routes within the dashed boundary." : relief ? relief.name + " · access after deployment." :
+          "OpenStreetMap · " + streetTrip.profile + " routes within the dashed boundary." : relief ? relief.name + (relief.allocation ? " · geographic reach of selected sites." : " · access after deployment.") :
           referenceText[layer] ?? referenceText.exercise}</p></div></div>
       <div className="map-actions">
         {setLayer && <select className="map-select" aria-label="Map layer" disabled={googleMode} value={layer} onChange={event => setLayer(event.target.value)}>

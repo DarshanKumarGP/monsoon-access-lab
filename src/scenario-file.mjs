@@ -1,3 +1,4 @@
+import { readCapacity } from "./capacity.mjs";
 import { pilot } from "../site/data/east-bengaluru.mjs";
 import { audiences, exerciseLimits, places, reliefChoices, scenarioAnalysis } from "./exercise.mjs";
 
@@ -19,10 +20,10 @@ export function serializeScenario({ settings, journey, budget, plan, audience })
   const { preset, closed, unavailableCare, shift, threshold } = settings;
   const { from, to } = journey;
   return JSON.stringify({
-    kind, version: 1, network: pilot.id,
+    kind, version: plan.capacity ? 2 : 1, network: pilot.id,
     settings: { preset, closed, unavailableCare, shift, threshold },
     journey: { from, to },
-    relief: { budget, sites: [...plan.sites].sort() },
+    relief: { budget, capacity: plan.capacity, sites: [...plan.sites].sort() },
     audience
   }, null, 2) + "\n";
 }
@@ -35,7 +36,7 @@ export function readScenarioFile(source) {
   } catch {
     throw new Error("This file does not contain valid JSON.");
   }
-  if (parsed?.kind !== kind || parsed.network !== pilot.id || parsed.version !== 1) {
+  if (parsed?.kind !== kind || parsed.network !== pilot.id || ![1, 2].includes(parsed.version)) {
     throw new Error("Choose a compatible Monsoon Access Lab scenario file.");
   }
   const { settings, journey, relief, audience } = parsed;
@@ -47,14 +48,19 @@ export function readScenarioFile(source) {
   if (!places.has(journey?.from) || !places.has(journey?.to) || !audiences.includes(audience)) {
     throw new Error("The scenario contains an unknown trip location or review team.");
   }
-  if (![1, 2].includes(relief?.budget) || !validIds(relief.sites, outreachIds) || relief.sites.length > relief.budget) {
+  if (parsed.version === 1 && relief?.capacity !== undefined) {
+    throw new Error("Capacity settings require a version 2 scenario file.");
+  }
+  const capacity = parsed.version === 2 ? readCapacity(relief?.capacity) : null;
+  const budgets = capacity ? [0, 1, 2] : [1, 2];
+  if (!budgets.includes(relief?.budget) || !validIds(relief.sites, outreachIds) || relief.sites.length > relief.budget) {
     throw new Error("The scenario contains an invalid relief plan.");
   }
   const { preset, closed, unavailableCare, shift, threshold } = settings;
   const exerciseSettings = { preset, closed, unavailableCare, shift, threshold };
   const planKey = [...relief.sites].sort().join(",");
-  const plans = reliefChoices(scenarioAnalysis(exerciseSettings), threshold, relief.budget);
+  const plans = reliefChoices(scenarioAnalysis(exerciseSettings), threshold, relief.budget, capacity);
   const planIndex = plans.findIndex(plan => [...plan.sites].sort().join(",") === planKey);
   if (planIndex < 0) throw new Error("These outreach sites are unavailable in this exercise version.");
-  return { settings: exerciseSettings, journey: { from: journey.from, to: journey.to }, budget: relief.budget, planIndex, audience };
+  return { settings: exerciseSettings, journey: { from: journey.from, to: journey.to }, budget: relief.budget, planIndex, audience, ...(capacity ? { capacity } : {}) };
 }

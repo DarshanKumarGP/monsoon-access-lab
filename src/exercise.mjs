@@ -1,3 +1,4 @@
+import { capacityChoices, capacityBrief } from "./capacity.mjs";
 import { pilot } from "../site/data/east-bengaluru.mjs";
 import { accessCoverage, analyzeScenario, extractPath, rankReliefPlans, roadGraph, shortestPaths, transitOption, validateNetwork } from "../site/model.mjs";
 
@@ -89,8 +90,10 @@ export function normalTravelChoices(from, to) {
   return travelChoices({ disruption: normal }, from, to);
 }
 
-export function reliefChoices(analysis, threshold, budget) {
-  return rankReliefPlans(pilot, analysis.incidents, threshold, budget).slice(0, 2);
+export function reliefChoices(analysis, threshold, budget, capacity = null) {
+  const slots = capacity && budget === 0 ? 1 : budget;
+  const ranked = rankReliefPlans(pilot, analysis.incidents, threshold, slots);
+  return capacity ? capacityChoices(ranked, analysis.incidents, threshold, budget, capacity) : ranked.slice(0, 2);
 }
 
 function careOutages(settings) {
@@ -126,7 +129,9 @@ export function makeBrief({ settings, analysis, travel, journey, plan, audience,
     "Care access: " + whole.format(analysis.lost) + " modeled residents newly outside " + settings.threshold + " minutes.",
     "Trip from " + places.get(journey.from) + " to " + places.get(journey.to) + ": " +
       (alternative ? alternative.label + " · " + minutes(alternative.path.minutes) : "No modeled route"), "",
-    "Relief deployment", ...(dispatch.length ? dispatch : ["No reachable site selected for this scenario."]),
+    ...capacityBrief(plan),
+    "Relief deployment", ...(dispatch.length ? dispatch : [plan.capacity ? "No outreach assignment for this shift." : "No reachable site selected for this scenario."]),
+    ...(plan.capacity ? ["Potential geographic reach of selected sites, before slot limits"] : []),
     "Additional modeled residents within target: " + whole.format(outcome.restored),
     "Communities newly within target: " + (restored.join(", ") || "None"),
     "Modeled residents still outside target: " + whole.format(outcome.total - outcome.covered), "",
