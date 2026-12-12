@@ -23,7 +23,7 @@ Try the [mapped street routes](https://darshankumargp.github.io/monsoon-access-l
 
 ## Guided demonstration
 
-[Start the guided exercise](https://darshankumargp.github.io/monsoon-access-lab/#/demo) or [watch the 48-second captioned video](https://darshankumargp.github.io/monsoon-access-lab/walkthrough.mp4). The [video release download](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/download/v0.12.1/walkthrough.mp4) matched the live video and local recording. Its SHA-256 is \`fed0a371185a68f46c368646a5fa1a3b2acac32aa834b0c92f6fa90d9173b5e8\`. [Acceptance record](ACCEPTANCE.md)
+[Start the guided exercise](https://darshankumargp.github.io/monsoon-access-lab/#/demo) or [watch the 48-second captioned video](https://darshankumargp.github.io/monsoon-access-lab/walkthrough.mp4). The [video release download](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/download/v0.12.1/walkthrough.mp4) matched the live video and local recording. Its SHA-256 is `fed0a371185a68f46c368646a5fa1a3b2acac32aa834b0c92f6fa90d9173b5e8`. [Acceptance record](ACCEPTANCE.md)
 
 ## Review in four minutes
 
