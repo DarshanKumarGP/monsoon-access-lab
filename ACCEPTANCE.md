@@ -1,6 +1,6 @@
 # Acceptance and demonstration
 
-The acceptance candidate is v0.12.1. The [guided exercise](https://darshankumargp.github.io/monsoon-access-lab/#/demo) takes a first-time visitor through four decisions. The [48-second video](https://darshankumargp.github.io/monsoon-access-lab/walkthrough.mp4) and [transcript](DEMO.md#video-transcript) cover the same example. Each runs without an account or paid API.
+The verified acceptance release is [v0.12.1](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/tag/v0.12.1). The [guided exercise](https://darshankumargp.github.io/monsoon-access-lab/#/demo) takes a first-time visitor through four decisions. The [48-second video](https://darshankumargp.github.io/monsoon-access-lab/walkthrough.mp4) and [transcript](DEMO.md#video-transcript) cover the same example. Each runs without an account or paid API.
 
 ## What the walkthrough revealed
 

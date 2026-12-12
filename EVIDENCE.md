@@ -12,6 +12,8 @@
 
 **Automate.** [Build budgets](scripts/check-budgets.mjs) run on every production build. Browser checks cover keyboard focus after navigation, map dismissal, 320-pixel offline use, preserving a reviewed brief through a tour, recovery, actual downloads and loading the video only on request. See the [acceptance record](ACCEPTANCE.md) for scope and remaining limitations.
 
+**Ship and verify, 12 December 2026.** [Commit 7229520](https://github.com/DarshanKumarGP/monsoon-access-lab/commit/722952014204a2ad4fb65d570f7a3e7cd92e9050) passed 70 Node tests, 22 browser tests and two data checks locally and in [Linux CI](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/48960572622). The [Pages deployment](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/48960572610) and [tagged release](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/48960572741) succeeded. The public script matched the tested build and the tour showed 445 of 527 requests with 175 kits. Verified 48-second video playback and seeking on Pages, compared the video download with the local file, and signed in to a fresh extracted server. The offline HTML matched the SHA-256 from both local builds. [Release and checksums](SUBMISSION.md#submission-links)
+
 ## Response capacity, 10 December 2026
 
 - **Understand and plan.** A community can be within the travel target while all reachable slots are taken. The [planned iteration](PLAN.md) connects travel time to demand, clinic outages, team availability and a pooled supply of outreach kits. [Assumptions](SOURCES.md#response-capacity-assumptions)
