@@ -95,7 +95,7 @@ function CityMap({ analysis, updateJourney }) {
 }
 
 export default function CityExplorer({ title, analysis, updateJourney }) {
-  useEffect(() => { document.getElementById("page-title")?.focus({ preventScroll: true }); }, []);
+
   return <><div className="page-heading"><div><div className="overline">EAST BENGALURU / SPATIAL EXPLORER</div><h1 id="page-title" tabIndex={-1}>{title}</h1><p>Explore the city's streets and buildings. See your exercise in its geographic context.</p></div><span className="status-tag">{analysis.disruption.closed.size} exercise closures</span></div>
     <CityMap analysis={analysis} updateJourney={updateJourney} /><div className="explorer-notes"><div><h2>A closer look at the city</h2><p>Choose a neighborhood, load the detailed map, and switch to 3D. Drag to explore. Fit whole pilot area returns to the overview. The bundled map works offline.</p></div><div><h2>Read the layers correctly</h2><p>Buildings are mapped context. Heights depend on available data. Colored connections are simplified exercise links; they do not trace surveyed streets or show flood depth.</p><a href="https://openfreemap.org/" target="_blank" rel="noreferrer">Map data and attribution <ExternalLink size={13} /></a></div></div></>;
 }

@@ -23,12 +23,19 @@ const pages = [
   { id: "relief", label: "Relief", title: "Plan where to send teams", icon: LifeBuoy, view: ReliefPage },
   { id: "brief", label: "Brief", title: "Prepare an exercise brief", icon: FileText, view: BriefPage }
 ];
+const demoPage = { id: "demo", section: "overview", label: "Guided exercise", view: lazy(() => import("./Walkthrough.jsx")) };
 const streetPage = { id: "travel/streets", section: "travel", label: "Street routes", title: "Explore mapped street routes", view: StreetPage };
 const timetables = { id: "travel/timetables", section: "travel", label: "Timetables", title: "Compare scheduled transit", view: TimetablePage };
 const impact = { id: "overview/impact", section: "overview", label: "What-if", title: "Test what-if changes", view: ImpactPage };
 
 function readPage() {
-  return [...pages, streetPage, timetables, impact].find(page => "#/" + page.id === window.location.hash) ?? pages[0];
+  return [...pages, demoPage, streetPage, timetables, impact].find(page => "#/" + page.id === window.location.hash) ?? pages[0];
+}
+
+// Wait for the route's Suspense boundary to resolve before moving focus.
+function RouteFocus() {
+  useEffect(() => { document.getElementById("page-title")?.focus({ preventScroll: true }); }, []);
+  return null;
 }
 
 export function App() {
@@ -67,7 +74,6 @@ export function App() {
   }, []);
   useEffect(() => {
     document.title = page.label + " · Monsoon Access Lab";
-    document.getElementById("page-title")?.focus({ preventScroll: true });
   }, [page]);
 
   const analysis = useMemo(() => scenarioAnalysis(settings), [settings]);
@@ -100,7 +106,7 @@ export function App() {
   return <>
     <a className="skip-link" href="#page-title" onClick={event => {
       event.preventDefault();
-      document.getElementById("page-title").focus();
+      document.getElementById("page-title")?.focus();
     }}>Skip to content</a>
     <header className="topbar">
       <div className="header-inner">
@@ -116,7 +122,7 @@ export function App() {
       </div>
     </header>
     <main className="workspace" id="content">
-      <Suspense fallback={<p className="feedback" role="status">Loading workspace…</p>}><Page
+      <Suspense fallback={<p className="feedback" role="status">Loading workspace…</p>}><RouteFocus key={page.id} /><Page key={page.id}
         title={page.title} settings={settings} analysis={analysis}
         updateSettings={change => resetReview(() => setSettings(change))}
         journey={journey} travel={travel} updateJourney={change => resetReview(() => setJourney(change))}

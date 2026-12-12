@@ -129,7 +129,7 @@ export function makeBrief({ settings, analysis, travel, journey, plan, audience,
     "Care access: " + whole.format(analysis.lost) + " modeled residents newly outside " + settings.threshold + " minutes.",
     "Trip from " + places.get(journey.from) + " to " + places.get(journey.to) + ": " +
       (alternative ? alternative.label + " · " + minutes(alternative.path.minutes) : "No modeled route"), "",
-    ...capacityBrief(plan),
+    ...(plan.capacity ? capacityBrief(plan) : ["Geographic reach only. Team slots and outreach supplies have not been checked.", ""]),
     "Relief deployment", ...(dispatch.length ? dispatch : [plan.capacity ? "No outreach assignment for this shift." : "No reachable site selected for this scenario."]),
     ...(plan.capacity ? ["Potential geographic reach of selected sites, before slot limits"] : []),
     "Additional modeled residents within target: " + whole.format(outcome.restored),

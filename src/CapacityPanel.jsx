@@ -19,7 +19,7 @@ export function CapacityControls({ capacity, changeCapacity, budget, changeBudge
         <button type="button" aria-pressed={!!capacity} onClick={() => !capacity && changeCapacity(defaults)}>Response capacity</button>
       </div>
     </div>
-    {!a ? <p className="muted">Compare travel times, or choose Response capacity to see how many requests teams can serve in one shift.</p> : <>
+    {!a ? <p className="muted">Geographic reach counts residents near a site. Choose Response capacity to set team slots and kits and count requests served.</p> : <>
       <p className="muted">One simulated shift. Each request needs one slot within {threshold} minutes. Outreach also uses one kit per request. All inputs are illustrative.</p>
       <div className="capacity-inputs">
         <div><label htmlFor="budget">Available teams</label>

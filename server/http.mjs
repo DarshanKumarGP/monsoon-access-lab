@@ -51,7 +51,7 @@ export function createCoordinationServer({ store, origin, staticRoot = path.reso
         const relative = decodeURIComponent(route).replace(/^\/+/, "") || "index.html";
         const filename = path.resolve(staticRoot, relative);
         if (!filename.startsWith(path.resolve(staticRoot) + path.sep) || relative.split(/[\\/]/).some(p => p.startsWith("."))) throw new HttpError(404, "Not found.");
-        const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".txt": "text/plain" };
+        const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".mp4": "video/mp4", ".txt": "text/plain" };
         const type = types[path.extname(filename)];
         if (!type) throw new HttpError(404, "Not found.");
         let contents;

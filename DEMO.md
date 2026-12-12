@@ -1,5 +1,24 @@
 # Reviewer walkthrough
 
+## Start here
+
+[Take the guided exercise](https://darshankumargp.github.io/monsoon-access-lab/#/demo) or [watch the 48-second captioned recording](https://darshankumargp.github.io/monsoon-access-lab/walkthrough.mp4). The four chapters use the planning model. Switch chapters with the numbered buttons, or use **Next**, **Back** and **Restart tour**. The tour keeps its changes separate from the active exercise, reports and brief. All four chapters work in the offline HTML. The video is a separate download.
+
+### Video transcript
+
+| Time | Decision and result |
+| --- | --- |
+| 0:00 | Three road closures put 6,300 more residents beyond a 15-minute trip to care. |
+| 0:06 | The modeled Marathahalli to ITPL road trip increases from 20.3 to 31.9 minutes. |
+| 0:12 | The metro option takes 32 minutes, including walking and waiting. |
+| 0:18 | Two teams share 150 kits. Together with the clinics they serve 420 of 527 requests. |
+| 0:24 | Increasing stock to 175 kits serves 445 requests and leaves 82 unmet. |
+| 0:30 | Compare which single road reopening restores access for the most residents. |
+| 0:36 | Reopening Marathahalli Underpass brings 6,300 residents back within reach. |
+| 0:42 | In the main exercise, review the plan and draft brief before exporting it. |
+
+For the full coordinator workflow, use the main app and follow the four-minute walkthrough below.
+
 ## Response capacity
 
 1. Start a fresh [Relief exercise](https://darshankumargp.github.io/monsoon-access-lab/#/relief). Choose **Response capacity** and change **Available teams** to **1 team**. The two clinics serve 270 of 527 estimated requests. One team adds 100.

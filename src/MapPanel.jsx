@@ -215,7 +215,8 @@ function MapSurface({ analysis, layer, setLayer, shownRoute, relief, map, initia
       ...(streetView === "disrupted" && streetTrip?.closed.length ? [["Simulated closure", tones.closed]] : [])
     ],
     traffic: [["Closed road", tones.closed], ["Heavy modeled traffic", tones.loss],
-      ...(shownRoute?.mode === "walk" ? [["Walking route", tones.walk]] : [])],
+      ...(shownRoute ? [[{ drive: "Road route", walk: "Walking route", metro: "Metro ride", bus: "Bus ride" }[shownRoute.mode], tones[shownRoute.mode]]] : []),
+      ...(shownRoute?.ride ? [["Walk to or from transit", "#d5e8e6"]] : [])],
     access: [["Care access lost", tones.loss], ["Exercise care site", tones.access], ["Closed road", tones.closed],
       ...(analysis?.disruption.unavailableCare.size ? [["Care site out of service", tones.closed]] : [])],
     relief: [["Reachable outreach site", tones.relief], ["Newly within target", tones.restored], ["Already within target", tones.access],

@@ -1,5 +1,15 @@
 # Codex Evidence Pack
 
+## Acceptance and demonstration, December 2026
+
+**Understand and review.** During a task to check two teams with 175 kits, the project owner reached the geographic plan and its draft brief. That view showed 52,700 residents within reach and did not answer the supply question. The owner did not identify a professional responder role or confirm the final request count. This was a first-time user walkthrough, with no independent field validation.
+
+**Build.** Added a guided exercise that calls the existing care, travel, supply and recovery models. Changes stay inside the tour. A geographic plan and its exported brief now identify the missing capacity check. The Brief page can open Relief directly in capacity mode. Transit maps label the selected ride and connecting walks. Fixed heading focus on lazy-loaded routes and released the sticky navigation at narrower widths or short viewport heights.
+
+**Demonstrate.** [Interactive exercise](https://darshankumargp.github.io/monsoon-access-lab/#/demo), [48-second captioned video](https://darshankumargp.github.io/monsoon-access-lab/walkthrough.mp4) and [text transcript](DEMO.md#video-transcript). Codex used Playwright to capture eight states of the production app and FFmpeg to encode them. The recorder and [browser acceptance tests](e2e/acceptance.spec.js) are in the repository. Video tools are build-time only.
+
+**Automate.** [Build budgets](scripts/check-budgets.mjs) run on every production build. Browser checks cover keyboard focus after navigation, map dismissal, 320-pixel offline use, preserving a reviewed brief through a tour, recovery, actual downloads and loading the video only on request. See the [acceptance record](ACCEPTANCE.md) for scope and remaining limitations.
+
 ## Response capacity, 10 December 2026
 
 - **Understand and plan.** A community can be within the travel target while all reachable slots are taken. The [planned iteration](PLAN.md) connects travel time to demand, clinic outages, team availability and a pooled supply of outreach kits. [Assumptions](SOURCES.md#response-capacity-assumptions)

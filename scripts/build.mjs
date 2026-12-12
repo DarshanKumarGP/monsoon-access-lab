@@ -43,4 +43,5 @@ await mkdir(releaseDirectory, { recursive: true });
 const licensedHtml = html + "\n<!-- Bundled component licenses\n" + notices.replaceAll("-->", "--&gt;") + "\n-->\n";
 await writeFile(new URL("monsoon-access-lab.html", releaseDirectory), licensedHtml, "utf8");
 console.log("Built the web app in dist and the standalone HTML in releases.");
+await import("./check-budgets.mjs");
 await import("./package-team.mjs");

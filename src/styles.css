@@ -402,3 +402,42 @@ tbody th { font-weight: 600; }
   .capacity-inputs select { padding-right: .4rem; }
   .capacity-legend b { margin-left: 0; }
 }
+
+/* Guided exercise and keyboard navigation */
+html { scroll-padding-top: 5.5rem; }
+@media (max-width: 1100px), (max-height: 540px) {
+  .topbar { position: static; }
+  html { scroll-padding-top: .75rem; }
+}
+.start-strip .tour-link { background: var(--mint); color: #10291f; padding: .6rem .9rem; border-radius: .48rem; font-weight: 675; text-decoration: none; }
+.tour-top, .tour-actions, .tour-card dl div, .brief-goal { display: flex; align-items: center; justify-content: space-between; gap: .7rem; flex-wrap: wrap; }
+.tour-top a, .brief-goal a { color: var(--mint); text-underline-offset: .2rem; }
+.tour-top, .tour-hint, .tour-card p, .brief-goal { color: var(--muted); line-height: 1.52; }
+.tour-top { font-size: .88rem; }
+.walkthrough h1 { font-size: clamp(2rem, 3.8vw, 3.4rem); margin: .65rem 0 .5rem; }
+.chapters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; margin: 1.3rem 0 1rem; }
+.chapters button { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; border: 1px solid var(--line); background: var(--panel); border-radius: .5rem; color: var(--muted); font-size: .92rem; font-weight: 650; }
+.chapters button span { font-size: .77rem; font-variant-numeric: tabular-nums; }
+.chapters [aria-current], .chapters button:hover { background: #1d3b32; border-color: #69b795; color: var(--mint); }
+.tour-body { display: grid; gap: 1rem; grid-template-columns: minmax(310px, .55fr) minmax(0, 1fr); }
+.tour-card { padding: clamp(1rem, 1.6vw, 1.6rem); display: flex; flex-direction: column; align-items: flex-start; }
+.tour-card > strong { color: var(--mint); font-size: clamp(2rem, 3.8vw, 3.6rem); letter-spacing: -.052em; margin: .75rem 0 .2rem; }
+.tour-card h2 { font-size: 1.18rem; }
+.tour-card p { font-size: .93rem; margin: .9rem 0; }
+.tour-card dl { margin: .4rem 0; width: 100%; font-size: .9rem; }
+.tour-card dl div { border-top: 1px solid var(--line); padding: .68rem 0; }
+.tour-card dd { margin: 0; font-weight: 700; }
+.tour-card .button-secondary { text-align: left; }
+.tour-actions { width: 100%; margin-top: auto; padding-top: 1rem; }
+.tour-actions .text-button { display: flex; align-items: center; gap: .35rem; min-height: 44px; }
+.tour-actions .button-primary { margin-left: auto; }
+.tour-end { margin-top: 1rem; }
+.brief-goal { margin-bottom: 1rem; padding: .8rem 1rem; background: var(--panel); border-left: 3px solid var(--mint); font-size: .92rem; }
+.brief-goal strong { color: var(--text); }
+@media (max-width: 780px) {
+  .tour-body { grid-template-columns: minmax(0, 1fr); }
+  .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+  .chapters button { padding: .7rem .5rem; gap: .45rem; font-size: .82rem; }
+  .tour-actions { gap: .35rem; }
+  .tour-actions .button-primary { padding-inline: .55rem; }
+}

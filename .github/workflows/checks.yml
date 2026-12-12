@@ -39,7 +39,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Attach standalone app and runnable team server to the tagged release
-        run: gh release create "$RELEASE_TAG" --verify-tag --generate-notes releases/monsoon-access-lab.html releases/monsoon-team-server.tar.gz
+        run: gh release create "$RELEASE_TAG" --verify-tag --generate-notes releases/monsoon-access-lab.html releases/monsoon-team-server.tar.gz public/walkthrough.mp4
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}

@@ -2,6 +2,8 @@
 
 Monsoon Access Lab is a tabletop planning tool for disruptions to roads and essential services. Changing a road closure recalculates road, bus and metro trips, congestion estimates, access to primary care, and relief-site options.
 
+**New here?** [Try the four-step flood exercise](https://darshankumargp.github.io/monsoon-access-lab/#/demo) or [watch the captioned demo](https://darshankumargp.github.io/monsoon-access-lab/walkthrough.mp4). See the difference between being near a clinic and finding an available slot, then test where additional kits or a road reopening could help. The tour keeps your current exercise unchanged. [Transcript and reviewer tasks](DEMO.md)
+
 ## Run the exercise
 
 Open the [live app](https://darshankumargp.github.io/monsoon-access-lab/), or download the standalone `monsoon-access-lab.html` from a GitHub Release and open it directly. The file includes its scripts, styles, fonts, and map data. In the source checkout, `site/index.html` links to these entry points.

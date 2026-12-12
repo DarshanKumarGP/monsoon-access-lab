@@ -4,7 +4,8 @@ import { pilot } from "../site/data/east-bengaluru.mjs";
 import { CapacityControls, CapacityDetails } from "./CapacityPanel.jsx";
 import { MapPanel } from "./MapPanel.jsx";
 const StreetPilot = React.lazy(() => import("./StreetPilot.jsx").then(module => ({ default: module.StreetPilot })));
-import { Timetable } from "./Timetable.jsx";
+const Timetable = React.lazy(() => import("./Timetable.jsx").then(module => ({ default: module.Timetable })));
+import { defaults } from "./capacity.mjs";
 import { Impact } from "./Impact.jsx";
 import { TripDetails } from "./TripDetails.jsx";
 import { audiences, careMinutes, compareCareTimes, exerciseLimits, formatDispatchTime, initialScenario, makeAlert, makeBrief, minutes, places, whole } from "./exercise.mjs";
@@ -98,7 +99,7 @@ export function OverviewPage({ title, analysis, settings, updateSettings }) {
   const [layer, setLayer] = useState("access");
   return <>
     <PageHeading title={title} copy="Choose a scenario to see which trips still work, who loses access to care, and where relief can help." analysis={analysis} overview />
-    <div className="start-strip"><div><span className="eyebrow">A CONNECTED PLANNING WORKSPACE</span><strong>Understand the situation. Choose your next move.</strong></div><a href="#/monitor"><Radio size={17} />Review reports</a><a href="#/explore"><Layers3 size={17} />Explore the city</a></div>
+    <div className="start-strip"><div><span className="eyebrow">FIRST VISIT?</span><strong>Follow one flood scenario through four decisions.</strong></div><a href="#/demo" className="tour-link">Start guided exercise</a><a href="#/monitor"><Radio size={17} />Review reports</a><a href="#/explore"><Layers3 size={17} />Explore the city</a></div>
     <a className="button-secondary timetable-link" href="#/overview/impact"><GitCompareArrows size={16} aria-hidden="true" />Test what-if changes</a>
     <div className="stats" aria-live="polite">
       <Stat icon={HeartPulse} tone="mint" title="Within reach of care" value={number(analysis.coverage.covered)} help={"Of " + number(analysis.coverage.total) + " modeled residents"} />
@@ -207,7 +208,8 @@ export function ReliefPage({ title, settings, analysis, budget, changeBudget, ca
         {capacity ? <p className="muted">Plans favor the most requests served in the worst case, then the best average, then fewer teams. The map shows geographic reach.</p> : <>
         <label htmlFor="budget">Available teams</label>
         <select id="budget" value={budget} onChange={event => changeBudget(+event.target.value)}><option value="1">1 team</option><option value="2">2 teams</option></select>
-        <p className="muted">Plans favor reaching more people in the worst scenario tested. Both scenarios use the selected care-site outages.</p></>}
+        <p className="muted">Plans favor reaching more people in the worst scenario. These counts measure proximity only.</p>
+        <button type="button" className="button-secondary wide-button" onClick={() => changeCapacity(defaults)}>Check team slots and kits</button></>}
         <div className="relief-list" aria-live="polite">{plans.map((option, index) => <button type="button" key={option.sites.join(",")} className="relief-choice"
           aria-pressed={planIndex === index} onClick={() => selectPlan(index)}>
           <span>{index === 0 ? "Recommended plan" : "Alternative plan"}</span>
@@ -303,7 +305,7 @@ function ScenarioHandoff({ snapshot, loadScenario }) {
   </section>;
 }
 
-export function BriefPage({ title, analysis, settings, travel, journey, plan, budget, audience, changeAudience, reviewed,
+export function BriefPage({ title, analysis, settings, travel, journey, plan, budget, changeCapacity, audience, changeAudience, reviewed,
   dispatched, markReviewed, simulateDispatch, loadScenario }) {
   const [preview, setPreview] = useState("brief");
   const [downloaded, setDownloaded] = useState(null);
@@ -318,6 +320,15 @@ export function BriefPage({ title, analysis, settings, travel, journey, plan, bu
   const snapshot = serializeScenario({ settings, journey, budget, plan, audience });
   return <>
     <PageHeading title={title} copy="Review an exercise alert and a dispatch brief for the selected scenario." analysis={analysis} />
+    <div className="brief-goal">
+      {plan.capacity ? <><span><strong>Response capacity</strong> · {plan.results[0].allocation.served} of {plan.results[0].allocation.total} requests served in the active scenario</span>
+        <a href="#/relief">Edit capacity</a></> : <>
+        <span><strong>Geographic reach only</strong> · This plan counts residents near care. Team slots and kits have not been checked.</span>
+        <button type="button" className="button-secondary" onClick={() => {
+          changeCapacity(defaults);
+          window.location.hash = "#/relief";
+        }}>{reviewed ? "Start new capacity draft" : "Plan with slots and kits"}</button></>}
+    </div>
     <div className="brief-grid">
       <section className="panel inner-panel">
         <div className="panel-heading tight title-with-icon"><Radio size={18} /><h2>Review &amp; export</h2></div>
