@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import React, { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Activity, Box, CloudRain, FileText, LayoutGrid, LifeBuoy, Radio, Route, Users } from "lucide-react";
 import { BriefPage, ImpactPage, OverviewPage, ReliefPage, StreetPage, TimetablePage, TravelPage } from "./pages.jsx";
 import { audiences, initialScenario, reliefChoices, scenarioAnalysis, travelChoices } from "./exercise.mjs";
@@ -34,7 +34,7 @@ function readPage() {
 
 // Wait for the route's Suspense boundary to resolve before moving focus.
 function RouteFocus() {
-  useEffect(() => { document.getElementById("page-title")?.focus({ preventScroll: true }); }, []);
+  useLayoutEffect(() => { document.getElementById("page-title")?.focus({ preventScroll: true }); }, []);
   return null;
 }
 

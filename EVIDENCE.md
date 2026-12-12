@@ -8,6 +8,8 @@
 
 **Demonstrate.** [Interactive exercise](https://darshankumargp.github.io/monsoon-access-lab/#/demo), [48-second captioned video](https://darshankumargp.github.io/monsoon-access-lab/walkthrough.mp4) and [text transcript](DEMO.md#video-transcript). Codex used Playwright to capture eight states of the production app and FFmpeg to encode them. The recorder and [browser acceptance tests](e2e/acceptance.spec.js) are in the repository. Video tools are build-time only.
 
+**Cross-platform review.** The first tagged candidate passed locally, but the Linux browser check failed when opening the map by keyboard immediately after leaving the tour. Both pages contained the same expand button. Moved the heading focus to the route layout effect and updated the test to wait for the destination heading and Tab through the actual controls. The failed candidate was not deployed.
+
 **Automate.** [Build budgets](scripts/check-budgets.mjs) run on every production build. Browser checks cover keyboard focus after navigation, map dismissal, 320-pixel offline use, preserving a reviewed brief through a tour, recovery, actual downloads and loading the video only on request. See the [acceptance record](ACCEPTANCE.md) for scope and remaining limitations.
 
 ## Response capacity, 10 December 2026

@@ -76,8 +76,15 @@ test("keyboard map, route focus, travel comparison, export and recovery", async 
   await page.keyboard.press("Enter");
   await expect(heading).toHaveText("Can the metro help?");
   await nav(page, "Overview").click();
+  // Both routes have an Expand map button. Wait for the Overview route to
+  // finish the keyboard handoff so we cannot operate the outgoing tour map.
+  await expect(heading).toHaveText("Plan for flood disruptions");
+  await expect(heading).toBeFocused();
   const expand = button(page, "Expand map");
-  await expand.focus();
+  for (let key = 0; key < 24 && !await expand.evaluate(el => el === document.activeElement); key++) {
+    await page.keyboard.press("Tab");
+  }
+  await expect(expand).toBeFocused();
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();

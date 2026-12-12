@@ -1,6 +1,6 @@
 # Acceptance and demonstration
 
-The acceptance candidate is v0.12.0. The [guided exercise](https://darshankumargp.github.io/monsoon-access-lab/#/demo) takes a first-time visitor through four decisions. The [48-second video](https://darshankumargp.github.io/monsoon-access-lab/walkthrough.mp4) and [transcript](DEMO.md#video-transcript) cover the same example. Each runs without an account or paid API.
+The acceptance candidate is v0.12.1. The [guided exercise](https://darshankumargp.github.io/monsoon-access-lab/#/demo) takes a first-time visitor through four decisions. The [48-second video](https://darshankumargp.github.io/monsoon-access-lab/walkthrough.mp4) and [transcript](DEMO.md#video-transcript) cover the same example. Each runs without an account or paid API.
 
 ## What the walkthrough revealed
 
@@ -26,12 +26,12 @@ The build rejects initial JavaScript and CSS above 320 KiB gzipped, a single Jav
 
 | Release candidate measurement | Result |
 | --- | ---: |
-| Initial JavaScript and CSS, gzip | 295,196 bytes |
-| Largest JavaScript chunk, gzip | 543,899 bytes |
-| Standalone HTML including offline data | 3,799,294 bytes |
+| Initial JavaScript and CSS, gzip | 295,212 bytes |
+| Largest JavaScript chunk, gzip | 543,900 bytes |
+| Standalone HTML including offline data | 3,799,300 bytes |
 | Captioned video, loaded only on request | 1,396,777 bytes |
 
-In five fresh headless Chrome contexts at a 390 × 844 viewport on localhost, the first Overview map marker and populated care total appeared after 1,470, 1,055, 794, 716 and 820 milliseconds. The median was **820 ms**. This is a local lab measurement. It does not predict mobile-network latency or field performance.
+In five fresh headless Chrome contexts at a 390 × 844 viewport on localhost, the first Overview map marker and populated care total appeared after 899, 1,299, 843, 874 and 962 milliseconds. The median was **899 ms**. This is a local lab measurement. It does not predict mobile-network latency or field performance.
 
 On 12 December 2026, `npm audit` returned zero known vulnerabilities in the dependency tree. The application tests exercise specific security controls. No independent penetration test, screen-reader certification or real disaster-response drill was performed. See [security boundaries](SECURITY.md).
 
