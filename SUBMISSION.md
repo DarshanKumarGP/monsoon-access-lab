@@ -17,17 +17,11 @@ For authenticated sharing, download the [v0.12.1 team server](https://github.com
 
 The expansion includes Monitor, optional forecast context, the 2D/3D explorer, and an optional shared workspace with roles, independent review, revision conflict handling, decision history and backup/restore. The live build and all three downloaded artifacts were verified on 12 December 2026 after **70 Node tests, 22 browser tests and two data-preparation tests**. The downloaded server was initialized and authenticated in a clean directory. [Updated research](RESEARCH.md) · [Current plan](PLAN.md)
 
-Open [Relief](https://darshankumargp.github.io/monsoon-access-lab/#/relief) and choose **Response capacity**. Increase shared kits from 150 to 175 to see how a supply change affects one modeled shift. [Worked example](DEMO.md#response-capacity)
+## Review the entry
 
-Try the [mapped street routes](https://darshankumargp.github.io/monsoon-access-lab/#/travel/streets) to compare driving, cycling and walking in Marathahalli and Hoodi. Hoodi also models walking access to sampled bus stops and metro entrances.
+[Start the guided exercise](https://darshankumargp.github.io/monsoon-access-lab/#/demo), [watch the 48-second video](https://darshankumargp.github.io/monsoon-access-lab/walkthrough.mp4) or [read the transcript](DEMO.md#video-transcript). In the default exercise, two teams with 175 kits serve 445 of 527 modeled requests. The [release video](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/download/v0.12.1/walkthrough.mp4) has SHA-256 `fed0a371185a68f46c368646a5fa1a3b2acac32aa834b0c92f6fa90d9173b5e8`.
 
-## Guided demonstration
-
-[Start the guided exercise](https://darshankumargp.github.io/monsoon-access-lab/#/demo) or [watch the 48-second captioned video](https://darshankumargp.github.io/monsoon-access-lab/walkthrough.mp4). The [video release download](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/download/v0.12.1/walkthrough.mp4) matched the live video and local recording. Its SHA-256 is `fed0a371185a68f46c368646a5fa1a3b2acac32aa834b0c92f6fa90d9173b5e8`. [Acceptance record](ACCEPTANCE.md)
-
-## Review in four minutes
-
-Follow the [reviewer walkthrough](DEMO.md) for the default Monsoon disruption. It covers a trip comparison, a one-team relief plan, a reviewed brief, and a recovery action. The walkthrough gives the expected modeled results at every step.
+The public repository was created on 2 December 2026, after the reported 29 November workshop. Its source, commit history, AGENTS.md, tests and operating instructions are public. The [judging guide](EVIDENCE.md#reviewer-guide) maps the five workshop criteria to artifacts. The [acceptance record](ACCEPTANCE.md) covers user feedback, release tests and the limits of the exercise.
 
 - [Project instructions and setup](README.md)
 - [Repository instructions for Codex](AGENTS.md)

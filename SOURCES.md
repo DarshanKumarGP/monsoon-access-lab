@@ -78,7 +78,7 @@ The city explorer uses [MapLibre GL JS](https://maplibre.org/) and the [OpenFree
 
 [NDMA SACHET](https://sachet.ndma.gov.in/) and [IMD](https://mausam.imd.gov.in/) are outbound official-information links. The app does not ingest, reproduce, or send official alerts. User-entered reports are local inputs; example reports are explicitly labeled exercises. Local review does not establish the truth of an incident or an organization's authorization.
 
-The OpenCity clinic and flooding API requests returned HTTP 403, and the first public Overpass endpoints rejected or timed out on the extract. The dated OpenFreeMap tiles supplied the bundled geographic layers. The [Bengaluru Climate Action Plan](https://apps.bbmpgov.in/bcap/PDF/BCAP%20Summary%20Doc_13thJune.pdf#page=23) provides flood susceptibility context. Expanding sourced routing beyond the street pilot requires verifying connected streets, facility classifications, and transit data.
+The OpenCity clinic and flooding API requests returned HTTP 403, and the first public Overpass endpoints rejected or timed out on the extract. The dated OpenFreeMap tiles supplied the bundled geographic layers. WRI India describes the city's urban flooding risks and its work with BBMP on the [Bengaluru Climate Action and Resilience Plan](https://wri-india.org/initiatives/bengaluru-climate-action-and-resilience-plan-bcap). Expanding sourced routing beyond the street pilot requires verifying connected streets, facility classifications, and transit data.
 
 ## Response capacity assumptions
 

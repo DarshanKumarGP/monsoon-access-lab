@@ -42,7 +42,7 @@ After building, run `npm run coordination:init` once, save the generated admin p
 
 **Monitor** adds context and a report-to-decision workflow. Load an optional 24-hour rainfall forecast from Open-Meteo, or open the official SACHET and IMD information pages. Forecasts show retrieval time, hourly values, and freshness. They do not automatically close roads or imply a safe route. The free weather endpoint is for this non-commercial educational demo.
 
-Choose **Try demo reports**, then review the Marathahalli Underpass reopening. Enter a review note to see the impact preview. At the default scenario and 15-minute care target, applying it brings 6,300 modeled residents back within reach of care. Travel, Relief, and Brief immediately use the changed scenario; the brief must be reviewed again. Reports older than six hours cannot be applied without a new observation.
+Choose **Try demo reports**, then review the Marathahalli Underpass reopening. Enter a review note and choose **Mark locally reviewed** to see the impact preview. At the default scenario and 15-minute care target, applying it brings 6,300 modeled residents back within reach of care. Travel, Relief, and Brief immediately use the changed scenario; the brief must be reviewed again. Reports older than six hours cannot be applied without a new observation.
 
 Reports and review notes stay on this device. Export reports for handoff; imports always require a new local review. The exercise itself starts from its preset after reload. Save its inputs from **Brief** to resume the same scenario. Local review is not authenticated verification, and dismissal does not reverse an applied change.
 
@@ -52,19 +52,9 @@ Reports and review notes stay on this device. Export reports for handoff; import
 
 After `npm run build`, run `npm run test:browser`. On Windows the test configuration uses installed Google Chrome. On other platforms first run `npx playwright install chromium`. CI installs Chromium and runs the same tests before publishing. The suite checks report review and shared-scenario changes, weather/cache/failure handling, map controls, 320-pixel layouts, imported text, and the standalone HTML with external requests blocked.
 
-## Demonstration
+## Reviewer walkthrough
 
-For a four-minute path with expected results, use the [reviewer walkthrough](DEMO.md).
-
-1. In **Overview**, choose Monsoon disruption. Change a road closure or take an exercise care site out of service. At the default 15-minute target, the unedited scenario moves 6,300 modeled residents outside the target. Use the table’s **Change** column to see small travel-time differences or lost access. Open **Population** or **Mapped care** to inspect sourced reference data. Use **Expand map** for a larger exercise view and **Fit all points** to reset the framing. **Open this area in Google Maps** opens the current viewport in Google.
-2. In **Travel**, compare road, walking, bus and metro options. The comparison shows normal and active times and names closed links that the normal route used. Select a mode to see its path and how its minutes break down. In **Test a street closure**, choose two streets in Marathahalli, then switch between **Normal route** and **With closure** on the map.
-3. In **Relief**, compare worst-case and average coverage for the recommended plan and its alternative. Use **Inspect scenario on map** to see where each plan restores access and which communities remain outside the target. Switch to one team to see what changes.
-4. In **Brief**, choose the intended review team and inspect **Exercise alert** and **Dispatch brief**. Mark them reviewed to download the selected text. You can simulate dispatch if a site is reachable. Changing the scenario, trip, plan or review team returns both documents to draft.
-5. Use **Save scenario file** to share the exercise inputs with another reviewer. They can open the live app or the standalone HTML, go to **Brief**, and select **Load scenario file**. The exercise recalculates locally and both previews start in draft.
-
-For a timetable example, open **Travel → Compare scheduled bus and metro**. On 2 December 2026 at 08:20 IST, the bundled sample estimates arrival near ITPL at 08:52 by BMTC bus 304-K and 09:03 by Purple Line metro. Simulate a bus boarding suspension to compare the remaining option. The timetable is a separate corridor exercise that runs offline.
-
-From **Overview**, open **Test what-if changes** to compare a recovery action or additional outage against the active exercise. With the default scenario, reopening the modeled Marathahalli Underpass link brings 6,300 residents in Seetharampalya and Munnekollal within 15 minutes of care. You can inspect other options before applying one to the shared exercise.
+Follow the [four-minute walkthrough](DEMO.md#core-four-minute-walkthrough) to compare a road trip, select a relief site, review a brief and test a road reopening. The [capacity example](DEMO.md#response-capacity) checks how many requests two teams can serve with 175 kits. A dispatch simulation requires a reviewed brief and an assigned outreach team.
 
 ## Model and data
 

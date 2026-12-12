@@ -32,7 +32,7 @@ Open **Travel → Explore mapped street routes**. For the default Marathahalli c
 
 Select **Hoodi**, keep the clinic as origin and choose **Walk to a metro entrance**. The normal result reaches Garudacharpalya entrance A in about 4.1 minutes. Switch to bus access for an 11-minute walk to Bhoruka Steel. Choose **Whitefield Road near the clinic** to see a disconnected approach. The result is bounded by the extract. A different route may exist outside it.
 
-## Optional shared-team demonstration (v0.9)
+## Optional shared-team demonstration
 
 On the [public Team page](https://darshankumargp.github.io/monsoon-access-lab/#/coordinate), choose **Submit example report**, **Review example report**, then **Apply example reopening**. The preview adds 6,300 modeled residents within 15 minutes of care. Applying it takes walkthrough coverage from 35,900 to 42,200. **Restart walkthrough** resets the example.
 
@@ -57,7 +57,7 @@ Allow about four minutes. Start in a fresh tab with the default **Monsoon disrup
 | 4. Review and save | Open **Brief**. Preview **Exercise alert** and **Dispatch brief**, then select **Mark reviewed** and **Simulate dispatch**. Select **Save scenario file** if you want to replay it. | The brief names the same communities and displays the simulated dispatch time in IST. Loading the saved JSON restores the inputs and starts a fresh review. |
 | 5. Test recovery | Return to **Overview**, select **Test what-if changes**, then apply **Reopen Marathahalli Underpass**. Open **Brief** again. | Care coverage rises to **42,200** modeled residents. The edited scenario starts with the alert and brief back in draft. |
 
-## Try the v0.8 expansion
+## Reports, maps and recovery
 
 Allow another two minutes, starting with the default scenario in a fresh tab.
 

@@ -1,5 +1,15 @@
 # Codex Evidence Pack
 
+## Reviewer guide
+
+| Judging criterion | Points in workshop brief | Evidence to inspect |
+| --- | ---: | --- |
+| Lifecycle coverage and depth | 30 | The [eight-stage record](#selection-and-first-implementation) traces the initial problem through delivery. [Acceptance](ACCEPTANCE.md) records the later user walkthrough, fixes and release checks. |
+| Codex capability use and fit | 25 | Codex worked with repository instructions, edited the shared planning model, ran browser checks, captured the demonstration and inspected Actions logs to resolve a Linux keyboard failure. [Instructions](AGENTS.md) · [Acceptance iteration](#acceptance-and-demonstration-december-2026) |
+| Model and reasoning-effort discipline | 20 | The [model and effort record](#model-and-reasoning-evidence) ties verified settings for 13 early turns to specific tasks and checks. Later entries document the work observed in those iterations. |
+| Working result and engineering craft | 15 | Run the [guided exercise](https://darshankumargp.github.io/monsoon-access-lab/#/demo), inspect the [tests](test) or replay the [offline release](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/tag/v0.12.1). |
+| Problem worth solving and originality | 10 | One flooded corridor can disrupt both travel and access to care. The same road closures drive the trip comparison, site selection and shift-capacity estimate. [Problem and research](RESEARCH.md) · [Worked example](DEMO.md#response-capacity) |
+
 ## Acceptance and demonstration, December 2026
 
 **Understand and review.** During a task to check two teams with 175 kits, the project owner reached the geographic plan and its draft brief. That view showed 52,700 residents within reach and did not answer the supply question. The owner did not identify a professional responder role or confirm the final request count. This was a first-time user walkthrough, with no independent field validation.

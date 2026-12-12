@@ -12,7 +12,7 @@ The first plan reached v0.7.1 acceptance. On 4 December 2026 the owner authorize
 | 11–13 December | Geographic depth | Larger licensed street sample and mode-specific constraints, explicit coverage, reproducible routing checks | Complete, v0.10.0 verified 10 December 2026 |
 | 14–16 December | Response capacity | Resource and facility constraints with clear explanations and verified examples | Complete, v0.11.0 verified 10 December 2026 |
 | 17–19 December | Acceptance and demonstration | User walkthrough, mobile/keyboard/performance review, security checks, release and updated evidence | Complete, v0.12.1 verified 12 December 2026 |
-| 20–28 December | Buffer and submission | Resolve findings and verify all submission links before the planned 29 December deadline | Reserved |
+| 20–28 December | Buffer and submission | Resolve findings and verify all submission links before the planned 29 December deadline | Submission package prepared and links checked. The entrant sends the form. |
 
 Dates are targets, not completion claims. Research-dependent features may be narrowed to preserve a reliable deliverable.
 
