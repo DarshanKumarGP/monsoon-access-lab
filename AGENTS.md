@@ -1,8 +1,8 @@
 # Monsoon Access Lab
 
-Run `npm test` before committing application or data changes. Use `npm run dev` to preview the browser app and `npm run build` to create the static site.
+Use Node.js 24.16 or newer and install dependencies with `npm ci`. Run `npm test` before committing application or data changes. Use `npm run dev` to preview the browser app and `npm run build` to create the static site.
 
-For UI or packaging changes, build and run `npm run test:browser` before committing. Keep optional remote services out of deterministic acceptance tests and verify the standalone HTML with external requests blocked. Preserve the report review boundary, source labels, offline map fallback, and generated content security policy.
+For UI or packaging changes, build and run `npm run test:browser` before committing. For data pipeline changes run `python -B scripts/test_multimodal.py`. Check dry, wet, missing and stale weather, and check new controls at phone, tablet and desktop widths. Keep optional remote services out of deterministic acceptance tests and verify the standalone HTML with external requests blocked. Preserve the report review boundary, source labels, offline map fallback, and generated content security policy.
 
 Keep calculations in the application model and have the interface read from it. Apply closures consistently to routing, transit, access and dispatch. Cover incorrect and incomplete inputs with tests.
 

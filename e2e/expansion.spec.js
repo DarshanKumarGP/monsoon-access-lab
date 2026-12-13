@@ -56,7 +56,16 @@ test("dry and wet refreshes update current conditions, chart and hourly table to
   await expect(panel.getByLabel("Hourly chart")).toHaveValue("temperature");
   await expect(panel.locator("svg[role=img] circle")).toHaveCount(24);
   await panel.getByLabel("Hourly chart").selectOption("rain");
-  await expect(panel.locator("rect[height='0']")).toHaveCount(24);
+  await expect(panel.getByText("Precipitation is 0 mm in each of the 24 forecast hours.")).toBeVisible();
+  const plot = panel.locator("svg[role=img]");
+  await expect(plot.locator("circle[cy='97'][r='2.5']")).toHaveCount(24);
+  await panel.getByLabel("Hourly chart").selectOption("probability");
+  await expect(plot.locator("polyline")).toHaveCSS("stroke-width", "2px");
+  await expect(plot.locator("polyline")).toHaveCSS("stroke", "rgb(129, 230, 186)");
+  await expect(plot.locator("circle").first()).toBeVisible();
+  await expect(plot.locator("circle[cy='97']")).toHaveCount(24);
+  await expect(panel.getByText("Rain chance is 0% in each of the 24 forecast hours.")).toBeVisible();
+  await panel.getByLabel("Hourly chart").selectOption("rain");
   await panel.getByText("View hourly values").click();
   const rows = panel.locator("tbody tr");
   await expect(rows).toHaveCount(24);
@@ -80,6 +89,30 @@ test("dry and wet refreshes update current conditions, chart and hourly table to
   await panel.getByRole("button", {name:"Load current forecast"}).click();
   await expect(panel).toContainText("Could not load a current forecast");
   await expect(panel.locator("svg[role=img]")).toHaveCount(0);
+});
+
+test("mixed forecasts preserve dry hours, light rain and peak probability across chart and table", async ({ page }) => {
+  const raw = forecastFixture(true);
+  raw.hourly.precipitation[2] = 0.04;
+  raw.hourly.precipitation_probability[2] = 1;
+  raw.hourly.precipitation_probability[3] = 100;
+  await page.clock.install({time: new Date((raw.current.time + 60) * 1000)});
+  await page.route("https://api.open-meteo.com/**", route => route.fulfill({json: raw}));
+  await page.goto("/#/monitor");
+  const panel = page.getByRole("region", {name: "Weather outlook"});
+  await panel.getByRole("button", {name: "Load current forecast"}).click();
+  await expect(panel).toContainText("0.04 mm of precipitation forecast");
+  const plot = panel.getByRole("img", {name: /by hour/});
+  await expect(plot.locator("circle[cy='97']")).toHaveCount(23);
+  await expect(plot.locator("rect")).toBeVisible();
+  expect(Number(await plot.locator("rect").getAttribute("height"))).toBeGreaterThan(30);
+  await panel.getByText("View hourly values").click();
+  await expect(panel.locator("tbody tr").nth(1)).toContainText("0.04 mm");
+  await panel.getByLabel("Hourly chart").selectOption("probability");
+  await expect(plot.locator("circle[cy='3']")).toHaveCount(1);
+  await expect(plot.locator("circle[cy='97']")).toHaveCount(22);
+  await expect(plot.locator("circle").nth(1).locator("title")).toHaveText(/1 %$/);
+  await expect(panel.locator("tbody tr").nth(2)).toContainText("100%");
 });
 
 test("an opted-in rain-only cache upgrades and refreshes automatically while Monitor is visible", async ({page}) => {

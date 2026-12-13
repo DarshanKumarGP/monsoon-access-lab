@@ -138,8 +138,10 @@ export function TravelPage({ title, analysis, settings, updateSettings, journey,
   const active = travel.routes.find(route => route.id === mode && route.path) ?? travel.preference;
   return <>
     <PageHeading title={title} copy="Check a modeled trip and see what happens when more people choose transit." analysis={analysis} />
-    <a className="button-secondary timetable-link" href="#/travel/streets">Explore mapped street routes</a>
-    <a className="button-secondary timetable-link" href="#/travel/timetables"><TrainFront size={16} aria-hidden="true" />Compare scheduled bus and metro</a>
+    <nav className="travel-tools" aria-label="Travel tools">
+      <a className="button-secondary" href="#/travel/streets"><Route size={16} aria-hidden="true" />Explore mapped street routes</a>
+      <a className="button-secondary" href="#/travel/timetables"><TrainFront size={16} aria-hidden="true" />Compare scheduled bus and metro</a>
+    </nav>
     <div className="map-workspace">
       <MapPanel analysis={analysis} layer="traffic" shownRoute={active?.path} />
       <section className="panel inner-panel">

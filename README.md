@@ -40,7 +40,7 @@ After building, run `npm run coordination:init` once, save the generated admin p
 
 ## Information desk and city explorer
 
-**Monitor** adds context and a report-to-decision workflow. Choose **Load current forecast** for modeled temperature, humidity and wind in East Bengaluru. Switch the hourly chart between temperature, precipitation and rain chance, or open the matching 24-row table. A dry outlook shows the temperature curve first. **Refresh forecast** checks the provider immediately. Once enabled, Monitor also checks every 15 minutes while visible. The official SACHET and IMD links provide warning information. The free weather endpoint is for this non-commercial educational demo.
+**Monitor** adds context and a report-to-decision workflow. Choose **Load current forecast** for modeled temperature, humidity and wind in East Bengaluru. Switch the hourly chart between temperature, precipitation and rain chance, or open the matching 24-row table. A dry outlook opens on temperature. Rain chance uses a line with a point for every hour. Precipitation uses bars for wet hours and baseline dots for dry hours. Expand **View hourly values** for exact amounts and times in IST. **Refresh forecast** checks the provider immediately. Once enabled, Monitor also checks every 15 minutes while visible. The official SACHET and IMD links provide warning information. The free weather endpoint is for this non-commercial educational demo.
 
 Choose **Try demo reports**, then review the Marathahalli Underpass reopening. Enter a review note and choose **Mark locally reviewed** to see the impact preview. At the default scenario and 15-minute care target, applying it brings 6,300 modeled residents back within reach of care. Travel, Relief, and Brief immediately use the changed scenario; the brief must be reviewed again. Reports older than six hours cannot be applied without a new observation.
 
@@ -50,7 +50,7 @@ Reports and review notes stay on this device. Export reports for handoff; import
 
 ## Browser checks
 
-After `npm run build`, run `npm run test:browser`. On Windows the test configuration uses installed Google Chrome. On other platforms first run `npx playwright install chromium`. CI installs Chromium and runs the same tests before publishing. The suite checks report review and shared-scenario changes, weather/cache/failure handling, map controls, 320-pixel layouts, imported text, and the standalone HTML with external requests blocked.
+After `npm run build`, run `npm run test:browser`. On Windows the test configuration uses installed Google Chrome. On other platforms first run `npx playwright install chromium`. CI installs Chromium and runs the same tests before publishing. The suite checks report review and shared-scenario changes, weather/cache/failure handling, map controls, Travel action spacing and page widths from 320 to 1,440 pixels, imported text, and the standalone HTML with external requests blocked.
 
 ## Reviewer walkthrough
 

@@ -35,6 +35,12 @@ In five fresh headless Chrome contexts at a 390 × 844 viewport on localhost, th
 
 On 12 December 2026, `npm audit` returned zero known vulnerabilities in the dependency tree. The application tests exercise specific security controls. No independent penetration test, screen-reader certification or real disaster-response drill was performed. See [security boundaries](SECURITY.md).
 
+## Forecast and layout regression checks
+
+The weather acceptance tests cover a fully dry day, wet hours, light precipitation, low and peak probability, cache reuse, failed refresh and recovery from the old forecast cache. They compare visible marks with hourly values and check that a failed first request leaves the chart empty. The responsive suite opens all eleven routes at widths of 320, 390, 768, 1,024 and 1,440 pixels and checks the Travel controls for spacing. [Forecast checks](e2e/expansion.spec.js) · [Layout checks](e2e/layout.spec.js)
+
+On 13 December 2026, the v0.12.3 release candidate passed 71 Node tests, 29 browser tests and two data-preparation tests locally. Screenshots of the offline build at widths of 320, 768 and 1,440 pixels confirmed that both all-zero series painted a visible baseline. A separate check with a seven-hour-old cache and an unavailable provider retained 24 upcoming rows and displayed the stale-data warning. The locked dependency install reported zero known vulnerabilities. The tracked Markdown files passed local target and section-link checks.
+
 ## Reproduce the checks
 
 Use the Node version in [README](README.md) and install the locked dependencies with `npm ci`. Run `python -B scripts/test_multimodal.py`, `npm test`, `npm run build` and `npm run test:browser`. Chrome is used on Windows. On Linux install the Playwright Chromium browser and its prerequisites as in the [CI workflow](.github/workflows/checks.yml). The size checks run inside the build. The registry audit requires a network connection. To compare offline builds, hash `releases/monsoon-access-lab.html` after each of two builds of the same revision.
