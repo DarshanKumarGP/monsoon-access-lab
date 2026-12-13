@@ -28,26 +28,76 @@ test("reports preview impact, update the shared exercise, reset brief review and
   expect(errors).toEqual([]);
 });
 
-test("weather loads only on request, renders a validated forecast, and handles offline failure", async ({ page }) => {
+function forecastFixture(dry) {
+  const start = Math.floor(Date.now() / 3600000) * 3600;
+  return {
+    latitude: 12.97, longitude: 77.72, utc_offset_seconds: 19800,
+    current: { time: start, temperature_2m: dry ? 25 : 22, relative_humidity_2m: 60, wind_speed_10m: 8.1 },
+    current_units: { time: "unixtime", temperature_2m: "°C", relative_humidity_2m: "%", wind_speed_10m: "km/h" },
+    hourly_units: { time: "unixtime", temperature_2m: "°C", precipitation: "mm", precipitation_probability: "%" },
+    hourly: { time: Array.from({ length: 72 }, (_,i) => start + i * 3600),
+      temperature_2m: Array.from({length:72}, (_,i) => (dry ? 24 : 20) + i % 6),
+      precipitation: Array(72).fill(dry ? 0 : 2), precipitation_probability: Array(72).fill(dry ? 0 : 60) }
+  };
+}
+
+test("dry and wet refreshes update current conditions, chart and hourly table together", async ({ page }) => {
   let calls = 0;
   await page.route("https://api.open-meteo.com/**", route => {
     calls++;
-    const now = Math.floor(Date.now() / 3600000) * 3600000;
-    return route.fulfill({ json: { latitude: 12.97, longitude: 77.72, utc_offset_seconds: 19800,
-      hourly_units: { time: "unixtime", precipitation: "mm", precipitation_probability: "%" },
-      hourly: { time: Array.from({ length: 72 }, (_, i) => (now - 12 * 3600000 + i * 3600000) / 1000),
-        precipitation: Array(72).fill(2), precipitation_probability: Array(72).fill(60) } } });
+    if (calls > 2) return route.abort();
+    return route.fulfill({ json: forecastFixture(calls === 1) });
   });
-  await page.goto("/#/monitor"); expect(calls).toBe(0);
-  await page.getByRole("button", { name: "Load current forecast" }).click();
-  await expect(page.getByText("48.0", { exact: false }).first()).toBeVisible();
-  await expect(page.getByText("Forecast cached", { exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Refresh forecast" })).toBeDisabled();
-  await page.reload(); await expect(page.getByText("Forecast cached", { exact: true })).toBeVisible(); expect(calls).toBe(1);
-  await page.evaluate(() => localStorage.removeItem("mal.weather.v1"));
-  await page.unrouteAll(); await page.route("https://api.open-meteo.com/**", route => route.abort());
-  await page.reload(); await page.getByRole("button", { name: "Load current forecast" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Could not load a current forecast" })).toBeVisible();
+  await page.goto("/#/monitor");
+  const panel = page.getByRole("region", {name:"Weather outlook"});
+  expect(calls).toBe(0);
+  await panel.getByRole("button", {name:"Load current forecast"}).click();
+  await expect(panel).toContainText("No precipitation forecast");
+  await expect(panel.getByLabel("Hourly chart")).toHaveValue("temperature");
+  await expect(panel.locator("svg[role=img] circle")).toHaveCount(24);
+  await panel.getByLabel("Hourly chart").selectOption("rain");
+  await expect(panel.locator("rect[height='0']")).toHaveCount(24);
+  await panel.getByText("View hourly values").click();
+  const rows = panel.locator("tbody tr");
+  await expect(rows).toHaveCount(24);
+  await expect(rows.first()).toContainText("25 °C");
+  await panel.getByRole("button", {name:"Refresh forecast"}).click();
+  await expect(panel).toContainText("48.0 mm");
+  await expect(rows.first()).toContainText("21 °C");
+  await expect(rows.first()).toContainText("2 mm");
+  await expect(rows.first()).toContainText("60%");
+  await expect(panel.locator("rect[height='94']")).toHaveCount(24);
+  await panel.getByLabel("Hourly chart").selectOption("probability");
+  await expect(panel.locator("svg[role=img]")).toHaveAccessibleName(/Rain chance/);
+  await page.reload();
+  await expect(panel).toContainText("Saved forecast");
+  expect(calls).toBe(2);
+  await panel.getByRole("button", {name:"Refresh forecast"}).click();
+  await expect(panel).toContainText("Saved · update failed");
+  await expect(panel).toContainText("48.0 mm");
+  await page.evaluate(() => localStorage.removeItem("mal.weather.v2"));
+  await page.reload();
+  await panel.getByRole("button", {name:"Load current forecast"}).click();
+  await expect(panel).toContainText("Could not load a current forecast");
+  await expect(panel.locator("svg[role=img]")).toHaveCount(0);
+});
+
+test("an opted-in rain-only cache upgrades and refreshes automatically while Monitor is visible", async ({page}) => {
+  let calls = 0;
+  const raw = forecastFixture(true);
+  await page.clock.install({time: new Date((raw.current.time + 60) * 1000)});
+  await page.addInitScript(() => localStorage.setItem("mal.weather.v1", JSON.stringify({version:1})));
+  await page.route("https://api.open-meteo.com/**", route => {
+    calls++;
+    return route.fulfill({json: calls === 1 ? raw : forecastFixture(false)});
+  });
+  await page.goto("/#/monitor");
+  const panel = page.getByRole("region", {name:"Weather outlook"});
+  await expect(panel).toContainText("No precipitation forecast");
+  await page.clock.fastForward(16 * 60000);
+  await expect(panel).toContainText("48.0 mm");
+  await expect(panel.getByLabel("Hourly chart")).toHaveValue("rain");
+  expect(calls).toBe(2);
 });
 
 test("the explorer loads its bundled map and supports perspective, focus and standard fallback", async ({ page }) => {

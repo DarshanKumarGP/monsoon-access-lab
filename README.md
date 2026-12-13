@@ -40,7 +40,7 @@ After building, run `npm run coordination:init` once, save the generated admin p
 
 ## Information desk and city explorer
 
-**Monitor** adds context and a report-to-decision workflow. Load an optional 24-hour rainfall forecast from Open-Meteo, or open the official SACHET and IMD information pages. Forecasts show retrieval time, hourly values, and freshness. They do not automatically close roads or imply a safe route. The free weather endpoint is for this non-commercial educational demo.
+**Monitor** adds context and a report-to-decision workflow. Choose **Load current forecast** for modeled temperature, humidity and wind in East Bengaluru. Switch the hourly chart between temperature, precipitation and rain chance, or open the matching 24-row table. A dry outlook shows the temperature curve first. **Refresh forecast** checks the provider immediately. Once enabled, Monitor also checks every 15 minutes while visible. The official SACHET and IMD links provide warning information. The free weather endpoint is for this non-commercial educational demo.
 
 Choose **Try demo reports**, then review the Marathahalli Underpass reopening. Enter a review note and choose **Mark locally reviewed** to see the impact preview. At the default scenario and 15-minute care target, applying it brings 6,300 modeled residents back within reach of care. Travel, Relief, and Brief immediately use the changed scenario; the brief must be reviewed again. Reports older than six hours cannot be applied without a new observation.
 

@@ -10,6 +10,10 @@
 | Working result and engineering craft | 15 | Run the [guided exercise](https://darshankumargp.github.io/monsoon-access-lab/#/demo), inspect the [tests](test) or replay the [offline release](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/tag/v0.12.1). |
 | Problem worth solving and originality | 10 | One flooded corridor can disrupt both travel and access to care. The same road closures drive the trip comparison, site selection and shift-capacity estimate. [Problem and research](RESEARCH.md) · [Worked example](DEMO.md#response-capacity) |
 
+## Weather Monitor follow-up, 13 December 2026
+
+The provider returned zero precipitation and zero rain probability across the inspected 24 hours in East Bengaluru. The previous chart drew a visible bar even for zero and blocked manual refresh for 15 minutes. The updated Monitor retrieves current model conditions and hourly temperature alongside rainfall. It distinguishes fetch time from forecast valid time, draws zero-height precipitation bars, and offers a temperature curve on dry days. Browser checks exercise a dry response, a wet refresh, cached data, service failure, and automatic refresh after upgrading an existing user's cache. [Weather model](src/weather.mjs) · [Browser checks](e2e/expansion.spec.js)
+
 ## Acceptance and demonstration, December 2026
 
 **Understand and review.** During a task to check two teams with 175 kits, the project owner reached the geographic plan and its draft brief. That view showed 52,700 residents within reach and did not answer the supply question. The owner did not identify a professional responder role or confirm the final request count. This was a first-time user walkthrough, with no independent field validation.

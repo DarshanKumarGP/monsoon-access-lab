@@ -283,9 +283,12 @@ tbody th { font-weight: 600; }
 .weather-metrics strong { display: block; font-size: clamp(1.5rem, 2.6vw, 2.5rem); font-variant-numeric: tabular-nums; letter-spacing: -.05em; font-weight: 650; }
 .weather-metrics small { color: var(--muted); font-size: .9rem; font-weight: 450; }
 .weather-metrics span { display: block; color: var(--muted); font-size: .85rem; margin-top: .3rem; }
-.rain-chart { height: 104px; display: flex; align-items: end; gap: 4px; padding: .4rem .2rem 0; border-bottom: 1px solid #426070; background: repeating-linear-gradient(to top, transparent 0 31px, #55707825 32px 33px); }
-.rain-chart > div { height: 100%; flex: 1; display: flex; align-items: end; }
-.rain-chart i { display: block; width: 100%; background: linear-gradient(#9be9e6, #3d8eab); border-radius: .2rem .2rem 0 0; min-height: 2px; }
+.weather-outlook { color: var(--muted); line-height: 1.5; margin: .5rem 0 1rem; }
+.weather-chart-label { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; }
+.weather-chart-label select { width: auto; }
+.forecast-plot { display: flex; gap: .5rem; align-items: stretch; height: 110px; margin: .85rem 0 .35rem; }
+.forecast-plot svg { flex: 1; min-width: 0; }
+.forecast-scale { display: flex; flex-direction: column; justify-content: space-between; font-size: .75rem; color: var(--muted); }
 .chart-axis { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem; color: var(--muted); font-size: .75rem; padding: .5rem 0; }
 .weather-table { margin-top: .7rem; }
 .weather-table .table-scroll { margin-top: .65rem; }

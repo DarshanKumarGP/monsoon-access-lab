@@ -1,52 +1,11 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { CloudRain, Download, ExternalLink, FileCheck2, Plus, Radio, RefreshCw, ShieldCheck } from "lucide-react";
+import { Download, ExternalLink, FileCheck2, Plus, Radio, ShieldCheck } from "lucide-react";
 import { formatDispatchTime, whole } from "./exercise.mjs";
 import { createReport, demoReports, isReportStale, readReports, reportAssets, reportFileLimit, reportLimit, reportPreview, reportSources, reviewReport, serializeReports } from "./reports.mjs";
-import { fetchWeather, readWeatherCache, weatherCacheKey, weatherCooldown, weatherSummary } from "./weather.mjs";
+import { WeatherCard } from "./WeatherCard.jsx";
 
-const hourLabel = time => new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(time);
 const observationTime = time => new Date(time + 19800000).toISOString().slice(0, 16);
 const assets = new Map(reportAssets.map(a => [a.id, a]));
-
-function WeatherCard({ now }) {
-  const [snapshot, setSnapshot] = useState(() => {
-    try { return readWeatherCache(localStorage.getItem(weatherCacheKey)); } catch { return null; }
-  });
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
-  const currentTime = Math.max(now, Date.now());
-  const summary = weatherSummary(snapshot, currentTime);
-  const cooling = snapshot && currentTime - snapshot.fetchedAt < weatherCooldown;
-  async function refresh() {
-    if (loading || cooling) return;
-    setLoading(true); setMessage("");
-    try {
-      const value = await fetchWeather();
-      setSnapshot(value);
-      try { localStorage.setItem(weatherCacheKey, JSON.stringify(value)); }
-      catch { setMessage("Forecast loaded. This browser could not save a cached copy."); }
-    } catch { setMessage("Could not load a current forecast. Check your connection and try again. Any previous data remains labeled below."); }
-    finally { setLoading(false); }
-  }
-  return <section className="panel weather-panel" aria-labelledby="weather-heading">
-    <div className="panel-heading"><div className="title-with-icon"><CloudRain size={22} /><div><h2 id="weather-heading">Rainfall outlook</h2><p>East Bengaluru · hourly forecast context</p></div></div>
-      <span className={"status-tag " + (summary?.stale ? "status-amber" : "")}>{loading ? "Loading" : !snapshot ? "Not loaded" : summary?.stale ? "Stale forecast" : "Forecast cached"}</span>
-    </div>
-    {summary?.complete ? <>
-      <div className="weather-metrics"><div><strong>{summary.total.toFixed(1)}<small> mm</small></strong><span>Next 24 hourly periods</span></div><div><strong>{summary.probability}<small>%</small></strong><span>Highest rain probability</span></div><div><strong>{summary.peak.toFixed(1)}<small> mm</small></strong><span>Wettest hourly period</span></div></div>
-      <div className="rain-chart" role="img" aria-label={"Hourly precipitation. Total " + summary.total.toFixed(1) + " millimeters. Exact values are in the table below."}>
-        {summary.hours.map(h => <div key={h.time} title={hourLabel(h.time) + " IST: " + h.rain + " mm, " + h.probability + "%"}><i style={{ height: Math.max(3, h.rain / Math.max(1, summary.peak) * 100) + "%" }} /></div>)}
-      </div>
-      <div className="chart-axis"><span>{hourLabel(summary.hours[0].time)} IST</span><span>Hourly rainfall · mm</span><span>{hourLabel(summary.hours.at(-1).time)} IST</span></div>
-      <details className="weather-table"><summary>View hourly values</summary><div className="table-scroll" tabIndex={0} aria-label="Hourly forecast values"><table><thead><tr><th>Period ending (IST)</th><th>Precipitation</th><th>Probability</th></tr></thead><tbody>{summary.hours.map(h => <tr key={h.time}><td>{formatDispatchTime(h.time)}</td><td>{h.rain} mm</td><td>{h.probability}%</td></tr>)}</tbody></table></div></details>
-    </> : <div className="weather-empty"><CloudRain size={46} strokeWidth={1.2} /><h3>{snapshot ? "A newer forecast is needed" : "Put the exercise in context"}</h3><p>Load a 24-hour rainfall outlook for the pilot area. The planning tools also work without a connection.</p></div>}
-    <div className="weather-bottom"><button className="button-secondary" type="button" onClick={refresh} disabled={loading || cooling}><RefreshCw size={16} className={loading ? "loading-spin" : undefined} />{loading ? "Loading forecast…" : snapshot ? "Refresh forecast" : "Load current forecast"}</button>
-      {snapshot && <span>Fetched {formatDispatchTime(snapshot.fetchedAt)}{cooling && " · refresh available after 15 minutes"}</span>}
-    </div>
-    {message && <p className="feedback warning-text" role="status">{message}</p>}
-    <p className="source-note">Forecast rain does not establish a flooded or safe road. <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · CC BY 4.0 · optional free service for this non-commercial demo.</p>
-  </section>;
-}
 
 function ReportCard({ report, settings, now, updateReport, applyReport }) {
   const [reviewNote, setReviewNote] = useState("");
