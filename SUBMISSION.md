@@ -15,6 +15,8 @@ Download the [standalone HTML](https://github.com/DarshanKumarGP/monsoon-access-
 
 The [latest release](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/latest) lists the SHA-256 digest of each download. The [acceptance record](ACCEPTANCE.md) describes the checks for the browser app, standalone app and optional team server.
 
+Verified for submission on 13 December 2026. [Tagged v0.12.3 release](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/tag/v0.12.3) · [Deployment](https://github.com/DarshanKumarGP/monsoon-access-lab/actions/runs/49103607446) · [Forecast and layout verification](EVIDENCE.md#forecast-charts-and-responsive-travel-controls-13-december-2026)
+
 ## Review the entry
 
 [Start the guided exercise](https://darshankumargp.github.io/monsoon-access-lab/#/demo), [watch the 48-second video](https://darshankumargp.github.io/monsoon-access-lab/walkthrough.mp4) or [read the transcript](DEMO.md#video-transcript). In the default exercise, two teams with 175 kits serve 445 of 527 modeled requests. The [release video](https://github.com/DarshanKumarGP/monsoon-access-lab/releases/latest/download/walkthrough.mp4) has SHA-256 `fed0a371185a68f46c368646a5fa1a3b2acac32aa834b0c92f6fa90d9173b5e8`.
